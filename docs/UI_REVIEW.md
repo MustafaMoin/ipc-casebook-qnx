@@ -1,0 +1,127 @@
+# UI verification and review
+
+## Current status
+
+**Browser rendering and browser interaction checks: NOT_RUN in the authoring environment.**
+
+The HTML, JavaScript, and CSS implement a real local API client. JavaScript syntax, static element references, ARIA relationships, data contracts, and important logic paths were reviewed. That is not equivalent to executing the interface in a browser.
+
+Automated CSS parsing is **NOT_RUN** because no CSS parser was available. CSS received source review only. `evidence/UI_STATIC_CHECKS.json` distinguishes the executed JavaScript/HTML checks from unrun rendering, keyboard and CSS-parser checks.
+
+The environment did not contain a usable Chromium executable. The attempted browser download was blocked, and the available cloud browser could not connect to the local application. These limits are reported rather than treated as passing tests. The optional browser check below has been provided for a development environment with an installed browser; its inclusion is not a claim that it ran.
+
+Native QNX execution is a separate verification gate. A browser check against synthetic examples does not satisfy it.
+
+## What is implemented
+
+- A responsive local investigation workspace with an explicit source/provenance banner.
+- JSON capture import and exported ZIP replay through the real server.
+- Six labeled example cases supplied by the backend catalog.
+- Saved-run selection and analysis policy budget changes.
+- Request search/filtering and paginated request/finding lists.
+- Application-span SVG timelines using relative `BigInt` timestamp arithmetic, plus an equivalent keyboard-accessible span table.
+- Observed findings, hypotheses, next checks, and source-record navigation.
+- Original-record inspection by JSON pointer, alongside the normalized analyzer view.
+- Comparison of actual API results, including sample counts, compatibility, response checks, telemetry checks, and limitations.
+- Actual original JSON, HTML report, and evidence ZIP downloads.
+- A deterministic explanation guide explicitly labeled as rule-based, with no external LLM call.
+- Empty, loading, import error, incomplete-evidence, unavailable-metric, and inconclusive-comparison states.
+
+The interface does not contain pre-entered benchmark values or fake upload/export actions. All analysis metrics come from the server. Labels such as synthetic, unknown, and not reported remain visible.
+
+## Static checks completed
+
+- JavaScript parses with Node's syntax checker.
+- Literal JavaScript element references resolve to HTML IDs.
+- IDs are unique and ARIA references resolve.
+- Imported strings are assigned through `textContent` or text nodes, including SVG labels and raw JSON.
+- The session token stays in memory; it is not placed in local storage or rendered download links.
+- API locations are constrained to the same origin and the expected API path.
+- Nanosecond timestamps are parsed as `BigInt`; display conversion happens after subtracting the common relative origin.
+- Global capture issues do not retain an unrelated selected span's duration.
+- A finding scoped to a request is labeled when a selected child interval is displayed alongside it.
+- Explicitly linked asynchronous spans are included as dashed background lanes and labeled separately from nested synchronous calls. Their duration is not added to the client request interval.
+- The original-capture download streams the server's preserved raw bytes; it does not pretty-print and reserialize them.
+- Duplicate event IDs produce an explicit ambiguity view with exact source-pointer selection; no original record is silently chosen as authoritative.
+- An indexed event lookup avoids rescanning the full capture for every source link.
+- Runtime-error evidence and analysis outcome remain visible even when recorded request durations are inside budget.
+- Changing the budget invalidates the current in-memory comparison until it is recomputed.
+- Large lists are bounded: requests 30 per page, spans 18 per page, findings 30 per page, quality/event detail lists 60 per page. Large JSON previews explicitly disclose truncation; exported data remains complete.
+
+These are code-level checks, not visual or assistive-technology certification.
+
+## Optional real-browser smoke check
+
+The production application requires only Python's standard library. Playwright is an optional development dependency for this check.
+
+In an environment where browser installation is allowed:
+
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+python scripts/browser_smoke.py
+```
+
+To watch the workflow:
+
+```bash
+python scripts/browser_smoke.py --headed
+```
+
+If Chromium is already installed and its executable path is known:
+
+```bash
+python scripts/browser_smoke.py --browser-executable /absolute/path/to/chromium
+```
+
+The script starts a fresh temporary **real IPC Casebook server** on loopback, opens its UI, and exercises:
+
+1. Empty-state startup and server connection.
+2. Baseline fixture analysis and persistent synthetic labeling.
+3. Finding selection and original source-record inspection.
+4. Keyboard tab navigation and tabular span selection.
+5. Actual policy reanalysis and restoration of the original budget.
+6. The deterministic explanation endpoint.
+7. A baseline/candidate comparison with required work preserved, including a distinctly labeled background-work lane and byte-exact original JSON download.
+8. A fast candidate with dropped work that must fail.
+9. Evidence ZIP download and ZIP reimport.
+10. JSON import with markup-like source text that must remain literal.
+11. A malformed import that must preserve the open investigation.
+12. Whole-page overflow checks at desktop, tablet, and phone widths. Horizontal scrolling inside a trace or data table is expected.
+13. A separately labeled 200% CSS zoom emulation when supported. This does not replace manual browser-native zoom review.
+14. Absence of browser JavaScript exceptions.
+
+By default, it writes screenshots, the downloaded synthetic evidence ZIP, and `browser-smoke-report.json` under `browser_artifacts/`. Use `--artifacts` to choose another directory. The script's exit code is nonzero on failure. Do not mark the UI as browser-tested until this check actually completes and its artifacts have been inspected.
+
+## Manual acceptance checklist
+
+Record the browser/version, operating system, viewport, and result for each check. Use a fresh data directory so earlier cases do not hide empty-state problems.
+
+| Check | Expected behavior | Authoring status |
+| --- | --- | --- |
+| First launch | Clearly explains supported input; import and examples lead to actual work | NOT_RUN in browser |
+| Baseline investigation | Correct API measurements, request selection, visible provenance, no ornamental “health” score | NOT_RUN in browser |
+| Timeline and table | Same spans and durations; missing/invalid endpoints remain incomplete, never guessed | NOT_RUN in browser |
+| Evidence links | Original source records resolve; exact large timestamps stay intact | NOT_RUN in browser |
+| Budget edit | Reanalysis changes findings; errors explain invalid input; comparison is recomputed afterward | NOT_RUN in browser |
+| Functional checks | Missing/dropped work is apparent even when candidate timing improves | NOT_RUN in browser |
+| Different-workload comparison | Unqualified improvement verdict is withheld | NOT_RUN in browser |
+| Incomplete capture | Quality issues and missing intervals remain visible | NOT_RUN in browser |
+| Export/replay | Downloaded ZIP reimports and preserves source labels and supported calculations | NOT_RUN in browser |
+| Keyboard navigation | Visible focus, tab arrows/Home/End, Enter/Space selection, accessible dialogs and close actions | NOT_RUN in browser |
+| Screen reader | Landmarks, headings, names, tables, status messages, and dialog announcement make sense | NOT_RUN |
+| Color/contrast | Text and active states remain readable; meaning does not depend on red/green | NOT_RUN visually |
+| 200% browser zoom | Primary actions, error messages, and source references remain reachable | NOT_RUN |
+| 900px width | Main investigation and evidence remain usable; panels stack coherently | NOT_RUN visually |
+| 390px width | Page does not overflow; trace/table scroll inside their own containers | NOT_RUN visually |
+| Reduced motion | No essential information depends on motion; progress does not simulate a result | NOT_RUN visually |
+| Long source labels | User data wraps/truncates safely; full source remains inspectable | NOT_RUN visually |
+| Offline analysis | After opening the local app, import/analysis/compare/export require no external service | NOT_RUN in browser; API operates locally |
+
+## Distinctive design decisions
+
+The visual treatment is an engineering casebook: warm paper surfaces, a graphite timeline, restrained green accents, and source references where decisions happen. The dominant interface is an investigation, not a collection of generic KPI cards.
+
+The experience must remain useful when it cannot conclude. A clear “inconclusive” result with an actionable next check is part of the product, not an exception to hide.
+
+Before a public demo, inspect real browser screenshots and run the native QNX proof separately. Report any remaining limitation directly in the submission.

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+case-data/
+.ipc-casebook/
+build/
+dist/
+*.egg-info/
+qnx-sample/build/
+qnx-sample/captures/
+*.log
+!evidence/VALIDATION.log
+.DS_Store

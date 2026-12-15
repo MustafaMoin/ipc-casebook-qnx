@@ -1,0 +1,745 @@
+{
+  "schema_version": "casebook.validation.v1",
+  "product_version": "0.1.0",
+  "recorded_at_utc": "2026-12-15T13:13:11.468476+00:00",
+  "recorded_at_pakistan": "2026-12-15T18:13:11.468476+05:00",
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "runtime_dependencies": "Python standard library only",
+    "cc_available": true
+  },
+  "source_sha256": "35ec78425c0d90b8ad306b66a5bfa8e31288d9e9286a69a4739a1aedeb17b211",
+  "source_files": [
+    {
+      "path": "ipc_casebook/__init__.py",
+      "sha256": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed"
+    },
+    {
+      "path": "ipc_casebook/__main__.py",
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+    },
+    {
+      "path": "ipc_casebook/cli.py",
+      "sha256": "f0e59a18898280d35429d47b366dd7c44ccde72498967208c5eee13faf83dea0"
+    },
+    {
+      "path": "ipc_casebook/engine.py",
+      "sha256": "9cbc1ceaa63071c8446f5e0c4cc1efa7838eccbe1e7cd27be0a1e0f12205b7da"
+    },
+    {
+      "path": "ipc_casebook/examples.py",
+      "sha256": "563a7bcf37c36c3766928000d8820ff9fd6707f4bc64792a72f79bac14b83a8a"
+    },
+    {
+      "path": "ipc_casebook/reports.py",
+      "sha256": "c35f4604cb441a68577934e3b2f522dd5a63987a689284b327e3c8c1f1fea43d"
+    },
+    {
+      "path": "ipc_casebook/server.py",
+      "sha256": "60ed69c31f29918235876a148cac7ee04b980f9ad7d8820222d05c111596ff75"
+    },
+    {
+      "path": "ipc_casebook/static/app.js",
+      "sha256": "faec1c493fe60b26f9a94cf6ed0ae40eff724994d733d5f13941a2e4e44cf081"
+    },
+    {
+      "path": "ipc_casebook/static/index.html",
+      "sha256": "3bd1ddedbff4dbe33bf41e3e05334dc14a8789288bf58ae39d49bff5ae04c105"
+    },
+    {
+      "path": "ipc_casebook/static/style.css",
+      "sha256": "1be53f42e66b9472b113b84943ede7c559fe58c927ebfbc1a1135d830735a54a"
+    },
+    {
+      "path": "ipc_casebook/storage.py",
+      "sha256": "f62430dad6af340db645202e65312e1e306983b635aaa8714085312f97ffea63"
+    },
+    {
+      "path": "qnx-sample/Makefile",
+      "sha256": "5893c9a1f357dc23c023758d7536530e9aa7a17892f9a0dfdef57a6dd40937ac"
+    },
+    {
+      "path": "qnx-sample/casebook_demo.c",
+      "sha256": "462640c838cb4f7576ddffa22a935281574a82f47a97fb628a5b11a75245ad7d"
+    },
+    {
+      "path": "qnx-sample/queue.c",
+      "sha256": "0c7dd380f6798268b85042acd41979ac8d7214865e0f9c802295d60017dbc91b"
+    },
+    {
+      "path": "qnx-sample/queue.h",
+      "sha256": "e75801b1a999e89e87bccf87045b80f184b3aff9492e8e9bb2b98048200f1c8f"
+    },
+    {
+      "path": "qnx-sample/queue_host_test.c",
+      "sha256": "77c004d64d68f8a59fda4393539fff4b37eb4ee6a6b94c54acf37dd4b9dc29ab"
+    },
+    {
+      "path": "qnx-sample/run_pair.sh",
+      "sha256": "64eed62cb572be4c295e78a7d9d44f8f078b7aa509d35914ce77fbfd0dd645eb"
+    },
+    {
+      "path": "scripts/browser_smoke.py",
+      "sha256": "e6d9b41657ed17aa299c03f4cb604f173fc49618f94f7121e49b8e0bf15c191d"
+    },
+    {
+      "path": "scripts/build_demo_evidence.py",
+      "sha256": "22e4dbdea7b3f5f39e4ef98f79a9c42917d54ff86ccfd3c296ec1c6b624eed9f"
+    },
+    {
+      "path": "scripts/check_ui_static.py",
+      "sha256": "d880be44b9a6ce1ad8a0921cb7eec23fa2e2a77b5e3ee013c59f94f294c5fc6e"
+    },
+    {
+      "path": "scripts/package_capture.py",
+      "sha256": "ed4f65b1ee4575471474e062d4c1c5cf1ce68054c9ae6cbef06fe486e01c340c"
+    },
+    {
+      "path": "scripts/qnx_doctor.py",
+      "sha256": "aa9beeb3d31abb4ef6192d0923867c6eec1ad0e98af7ca877bf8b0f04b814cca"
+    },
+    {
+      "path": "scripts/validate_release.py",
+      "sha256": "5708903f784252ca10350475fb812d197310eb58d43968b2948f6c6f5bedcd6e"
+    },
+    {
+      "path": "tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/test_api.py",
+      "sha256": "b5469362f753c3c488cc6847b0251926fe9b3edca8afeca746d1763c5b290d07"
+    },
+    {
+      "path": "tests/test_capture_package.py",
+      "sha256": "329db322da6cb4f751a9b5917962d68449589bf12d8d6d54960d76f38dca3cf6"
+    },
+    {
+      "path": "tests/test_cli.py",
+      "sha256": "156be90faf411fda20e0e9da6e4471da59e4aef12ab87737f1b1c698d941ffbc"
+    },
+    {
+      "path": "tests/test_engine.py",
+      "sha256": "3c3c41fefc3842509d75e7df3f70a51b32b43acd3d5003757f96df459dd796ce"
+    },
+    {
+      "path": "tests/test_examples.py",
+      "sha256": "a70a04039883e3bcce6d695ee96221e5392b67805aa2d89fe314e12d1bfd55a1"
+    },
+    {
+      "path": "tests/test_security_extra.py",
+      "sha256": "68748e6a952ccc42c4ceb0be79229fc207dac5dafbbfbd20e09d7cb0a9d48e39"
+    },
+    {
+      "path": "tests/test_storage.py",
+      "sha256": "f5a151db3087e85bb5d1bb1db21cc2a95e69fae85ea3b6a1f447bcacd8753a95"
+    }
+  ],
+  "automated_host_tests": {
+    "status": "PASS",
+    "run": 128,
+    "passed": 128,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 3.6261,
+    "cases": [
+      {
+        "id": "tests.test_api.APITests.test_01_session_security_and_loopback_health",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_api.APITests.test_02_complete_investigation_compare_export_and_replay",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_api.APITests.test_03_negative_examples_remain_negative",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_api.APITests.test_04_pagination_policy_and_raw_capture",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_api.APITests.test_05_invalid_requests_fail_with_controlled_errors",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_api.APITests.test_06_reports_explanations_and_assets",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_capture_package.CapturePackageTests.test_duplicate_event_ids_rejected",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_capture_package.CapturePackageTests.test_duplicate_json_keys_rejected",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_capture_package.CapturePackageTests.test_envelope_integrity_and_exact_timestamps",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_capture_package.CapturePackageTests.test_hash_changes_when_input_changes",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_capture_package.CapturePackageTests.test_invalid_provenance_and_producer_types_are_actionable",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_capture_package.CapturePackageTests.test_limit_rejected_without_truncation",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_capture_package.CapturePackageTests.test_missing_summary_is_preserved_for_core_diagnosis",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_capture_package.CapturePackageTests.test_mixed_clock_rejected",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_capture_package.CapturePackageTests.test_no_runtime_attestation_inferred",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_capture_package.CapturePackageTests.test_nonincreasing_sequence_rejected",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_capture_package.CapturePackageTests.test_output_is_exclusive_and_digest_matches",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_capture_package.CapturePackageTests.test_packaged_fixture_matches_engine_contract",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_capture_package.CapturePackageTests.test_path_traversal_rejected",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_capture_package.CapturePackageTests.test_symlink_source_rejected",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_capture_package.CapturePackageTests.test_uint64_bounds_and_nonfinite_values_rejected",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_capture_package.DoctorAndQueueTests.test_absent_sdk_report_is_honest",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_capture_package.DoctorAndQueueTests.test_portable_queue_on_host",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_cli.CLITests.test_analysis_and_report_are_actual_outputs",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_cli.CLITests.test_bad_input_has_controlled_exit_and_no_traceback",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_cli.CLITests.test_complete_cli_workflow_without_site_packages",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_cli.CLITests.test_doctor_does_not_infer_native_verification",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_cli.CLITests.test_help_and_version_do_not_need_setup",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.ArithmeticTests.test_budget_boundary_is_inclusive",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.ArithmeticTests.test_even_median_preserves_half_nanosecond",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.ArithmeticTests.test_one_nanosecond_over_budget_fails",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.ArithmeticTests.test_p95_is_suppressed_for_small_samples",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.ArithmeticTests.test_p95_nearest_rank",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.ArithmeticTests.test_values_above_javascript_safe_integer_are_exact",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.ArithmeticTests.test_warmup_excludes_only_declared_samples",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.ArithmeticTests.test_zero_duration_is_not_missing",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.ComparisonTests.test_baseline_candidate_pass_with_separate_boot_scopes",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.ComparisonTests.test_changed_expected_response_does_not_fake_preservation",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.ComparisonTests.test_different_budget_needs_reanalysis_not_override",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.ComparisonTests.test_faster_but_incorrect_candidate_fails",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.ComparisonTests.test_half_nanosecond_comparison_is_exact",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.ComparisonTests.test_incomplete_runs_are_not_comparable_even_if_both_incomplete",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.ComparisonTests.test_p95_comparison_without_samples_is_inconclusive",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.ComparisonTests.test_regression_threshold_is_strict_and_uses_maximum",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.ComparisonTests.test_runtime_failure_prevents_fix_verdict",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.ComparisonTests.test_workload_mismatch_cannot_pass",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.ComparisonTests.test_zero_baseline_has_undefined_percentage",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.FunctionalTests.test_equal_telemetry_counts_do_not_hide_duplicate_and_loss",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.FunctionalTests.test_json_boolean_is_not_integer_one",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.FunctionalTests.test_missing_correctness_evidence_abstains",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.FunctionalTests.test_native_response_object_value_crosscheck",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.FunctionalTests.test_optional_sink_payloads_are_checked",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.FunctionalTests.test_separate_response_ledger_cannot_contradict_event",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.FunctionalTests.test_sink_duplicate_or_missing_evidence",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.FunctionalTests.test_telemetry_events_cannot_contradict_success_ledger",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.FunctionalTests.test_wrong_response_fails_even_with_fast_timing",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.LineageTests.test_clipped_child_preserves_overlap_but_warns",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.LineageTests.test_cycle_is_inconclusive_without_recursion",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.LineageTests.test_deferred_work_after_return_is_valid",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.LineageTests.test_immediate_parent_not_only_root_is_checked",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.LineageTests.test_overlapping_children_count_union_not_sum",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.LineageTests.test_smp_reply_return_log_order_is_valid",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.QualityTests.test_clock_domain_mismatch_prevents_subtraction",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.QualityTests.test_complete_independent_breach_survives_partial_capture",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.QualityTests.test_conflicting_event_ids",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.QualityTests.test_declared_loss_remains_visible_when_summary_has_sequence_gap",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.QualityTests.test_dropped_records_prevent_pass",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.QualityTests.test_duplicate_event_ids_are_not_silently_deduplicated",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.QualityTests.test_missing_return_is_not_zero_latency",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.QualityTests.test_missing_summary_prevents_pass",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.QualityTests.test_record_count_mismatch_is_detected",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.QualityTests.test_run_error_cannot_be_hidden_by_good_requests",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.QualityTests.test_sequence_gap_is_detected_even_without_counter",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.QualityTests.test_summary_error_counter_and_manifest_error_block_success",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.QualityTests.test_timestamp_types_and_bounds",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.QualityTests.test_unsupported_schema_abstains",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.QualityTests.test_whole_missing_request_detected_from_manifest",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.RobustnessTests.test_ambiguous_multi_sender_span_is_one_inconclusive_exchange",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.RobustnessTests.test_analysis_is_deterministic_and_does_not_mutate_input",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.RobustnessTests.test_deep_lineage_has_controlled_limit",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.RobustnessTests.test_embedded_fixture_markers_prevent_false_native_verification",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.RobustnessTests.test_findings_reference_original_events",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.RobustnessTests.test_invalid_record_before_duplicate_keeps_source_indices_aligned",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.RobustnessTests.test_policy_changes_create_new_analysis_preserving_capture_digest",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.RobustnessTests.test_policy_validation",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.RobustnessTests.test_producer_limit_is_explicit",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.RobustnessTests.test_structural_bad_inputs_and_nonfinite_values_are_rejected",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.RobustnessTests.test_synthetic_origin_cannot_be_upgraded_by_one_label",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.RobustnessTests.test_unhashable_event_values_have_controlled_outcomes",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_engine.RobustnessTests.test_unhashable_manifest_values_have_controlled_outcomes",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_examples.ExampleTests.test_baseline_candidate_retain_same_response_and_work_ids",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_examples.ExampleTests.test_catalog_and_examples_return_independent_objects",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_examples.ExampleTests.test_catalog_has_six_named_cases",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_examples.ExampleTests.test_every_case_is_explicitly_synthetic",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_examples.ExampleTests.test_expected_diagnostic_outcomes",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_examples.ExampleTests.test_fixture_outputs_are_repeatable",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_examples.ExampleTests.test_unknown_id_is_not_a_path_lookup",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security_extra.EvidenceIntegrityExtraTests.test_bad_capture_manifest_is_a_controlled_input_error",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security_extra.EvidenceIntegrityExtraTests.test_bad_comparison_policy_does_not_persist_captures",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security_extra.EvidenceIntegrityExtraTests.test_bad_descriptor_types_are_controlled_input_errors",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security_extra.EvidenceIntegrityExtraTests.test_both_comparison_revisions_remain_pinned",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security_extra.EvidenceIntegrityExtraTests.test_corrupt_deflate_is_a_controlled_input_error",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security_extra.EvidenceIntegrityExtraTests.test_failed_bundle_does_not_change_existing_analysis_revision",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security_extra.EvidenceIntegrityExtraTests.test_high_compression_ratio_rejected_before_json_processing",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security_extra.EvidenceIntegrityExtraTests.test_original_bytes_not_only_canonical_content_are_protected",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security_extra.EvidenceIntegrityExtraTests.test_saved_analysis_tampering_is_rejected",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security_extra.EvidenceIntegrityExtraTests.test_saved_comparison_tampering_is_rejected",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security_extra.LocalAPIExtraTests.test_active_port_and_origin_are_enforced",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security_extra.LocalAPIExtraTests.test_duplicate_token_and_host_headers_rejected",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security_extra.LocalAPIExtraTests.test_malformed_bundle_uses_400_and_preserves_existing_cases",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security_extra.LocalAPIExtraTests.test_percent_encoded_opaque_run_id_round_trip",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security_extra.LocalAPIExtraTests.test_query_token_is_not_an_authentication_bypass",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security_extra.LocalAPIExtraTests.test_url_dot_segments_are_rejected_before_persistence",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security_extra.NativeRuntimeEvidenceExtraTests.test_collector_error_counters_prevent_successful_summary",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security_extra.NativeRuntimeEvidenceExtraTests.test_manifest_runtime_failure_prevents_successful_fix",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_security_extra.NativeRuntimeEvidenceExtraTests.test_run_end_error_prevents_successful_summary",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_storage.ParserBoundaryTests.test_duplicate_nonfinite_and_invalid_encoding_rejected",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_storage.ParserBoundaryTests.test_duplicate_zip_members_and_symlinks_rejected",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_storage.StorageTests.test_bad_comparison_bundle_does_not_write_runs",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_storage.StorageTests.test_bundle_round_trip_recomputes_exact_analysis",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_storage.StorageTests.test_capture_is_immutable_and_reanalysis_is_versioned",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_storage.StorageTests.test_comparison_bundle_pins_analysis_revisions",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_storage.StorageTests.test_integrity_and_path_attack_rejected",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_storage.StorageTests.test_original_json_bytes_preserved",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_storage.StorageTests.test_raw_tampering_is_detected",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_storage.StorageTests.test_reopen_preserves_saved_evidence",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_storage.StorageTests.test_saved_derived_analysis_is_not_trusted_on_replay",
+        "status": "PASS"
+      },
+      {
+        "id": "tests.test_storage.StorageTests.test_untrusted_report_content_is_escaped",
+        "status": "PASS"
+      }
+    ]
+  },
+  "static_checks": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "compileall",
+        "-q",
+        "ipc_casebook",
+        "scripts",
+        "tests"
+      ],
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 0.0367,
+      "output": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "scripts/check_ui_static.py"
+      ],
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 0.1766,
+      "output": "{\n  \"schema_version\": \"casebook.ui-static.v1\",\n  \"html_ids\": 91,\n  \"checks\": {\n    \"unique_html_ids\": \"PASS\",\n    \"aria_and_label_targets_exist\": \"PASS\",\n    \"no_inline_event_handlers\": \"PASS\",\n    \"no_unsafe_html_assignment_or_eval\": \"PASS\",\n    \"no_remote_script_or_stylesheet_urls\": \"PASS\",\n    \"literal_js_element_ids_exist\": \"PASS\"\n  },\n  \"javascript_syntax\": {\n    \"status\": \"PASS\",\n    \"diagnostic\": \"\"\n  },\n  \"automated_css_parse\": {\n    \"status\": \"NOT_RUN\",\n    \"reason\": \"No CSS parser is available in the recorded development environment; CSS source was manually reviewed.\"\n  },\n  \"rendered_browser\": \"NOT_RUN\",\n  \"keyboard_and_screen_reader\": \"NOT_RUN\",\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "--check",
+        "ipc_casebook/static/app.js"
+      ],
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 0.0852,
+      "output": ""
+    },
+    {
+      "command": [
+        "sh",
+        "-n",
+        "start.sh",
+        "qnx-sample/run_pair.sh"
+      ],
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 0.0029,
+      "output": ""
+    }
+  ],
+  "native_qnx": {
+    "status": "NOT_RUN",
+    "reason": "No native build/target run is performed by this host validation script.",
+    "doctor": {
+      "schema_version": "casebook.doctor.v1",
+      "host_os": "Linux",
+      "host_architecture": "x86_64",
+      "python_version": "3.12.16",
+      "qcc_available": false,
+      "qcc_path": null,
+      "qcc_version": null,
+      "qcc_targets": [],
+      "qemu_x86_64_available": false,
+      "qemu_aarch64_available": false,
+      "native_build_verified": false,
+      "target_execution_verified": false,
+      "issues": [
+        "qcc is absent from PATH. Native compilation and QNX execution are UNVERIFIED. Host replay can still run."
+      ]
+    }
+  },
+  "rendered_browser": {
+    "status": "NOT_RUN",
+    "reason": "Run scripts/browser_smoke.py with an installed supported browser and retain its separate result."
+  },
+  "claims": {
+    "synthetic_fixtures_are_qnx_measurements": false,
+    "qnx_target_verified": false,
+    "ui_visual_review_verified": false,
+    "published": false,
+    "hackathon_submitted": false
+  }
+}

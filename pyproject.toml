@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ipc-casebook"
+version = "0.1.0"
+description = "Offline evidence-led investigation and replay of instrumented QNX IPC captures"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+ipc-casebook = "ipc_casebook.cli:main"
+
+[tool.setuptools]
+packages = ["ipc_casebook"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+ipc_casebook = ["static/*.html", "static/*.css", "static/*.js"]

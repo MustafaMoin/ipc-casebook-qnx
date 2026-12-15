@@ -1,0 +1,262 @@
+{
+  "schema_version": "casebook.comparison.v1",
+  "comparison_id": "comparison-c7c74a38b0fc7d02b7d3de71",
+  "state": "fail",
+  "comparable": true,
+  "compatibility": [
+    {
+      "field": "workload_id",
+      "baseline": "three-deterministic-control-requests-v1",
+      "candidate": "three-deterministic-control-requests-v1",
+      "match": true
+    },
+    {
+      "field": "response_contract",
+      "baseline": "response = input_index * 7 + 3; telemetry completion is separately verified",
+      "candidate": "response = input_index * 7 + 3; telemetry completion is separately verified",
+      "match": true
+    },
+    {
+      "field": "instrumentation_version",
+      "baseline": "casebook.capture.v1",
+      "candidate": "casebook.capture.v1",
+      "match": true
+    },
+    {
+      "field": "target.os",
+      "baseline": "QNX",
+      "candidate": "QNX",
+      "match": true
+    },
+    {
+      "field": "target.version",
+      "baseline": "8.0 (fixture target only)",
+      "candidate": "8.0 (fixture target only)",
+      "match": true
+    },
+    {
+      "field": "target.architecture",
+      "baseline": "x86_64",
+      "candidate": "x86_64",
+      "match": true
+    },
+    {
+      "field": "target.profile",
+      "baseline": "synthetic-ipc-lab-v1",
+      "candidate": "synthetic-ipc-lab-v1",
+      "match": true
+    },
+    {
+      "field": "policy.operation",
+      "baseline": "control.request",
+      "candidate": "control.request",
+      "match": true
+    },
+    {
+      "field": "policy.budget_ns",
+      "baseline": "10000000",
+      "candidate": "10000000",
+      "match": true
+    },
+    {
+      "field": "policy.warmup_count",
+      "baseline": 0,
+      "candidate": 0,
+      "match": true
+    },
+    {
+      "field": "metric_definition",
+      "baseline": "application_msgsend_elapsed_ns",
+      "candidate": "application_msgsend_elapsed_ns",
+      "match": true
+    },
+    {
+      "field": "request_count",
+      "baseline": 3,
+      "candidate": 3,
+      "match": true
+    },
+    {
+      "field": "source_family",
+      "baseline": "synthetic",
+      "candidate": "synthetic",
+      "match": true
+    },
+    {
+      "field": "evidence_quality",
+      "baseline": "pass",
+      "candidate": "pass",
+      "match": true
+    }
+  ],
+  "baseline_run_id": "synthetic-baseline",
+  "candidate_run_id": "synthetic-dropped-work",
+  "baseline_analysis_id": "analysis-d632d04c02712a5c6e76a389",
+  "candidate_analysis_id": "analysis-db84825989bd42cf04c288b1",
+  "source_kind": "synthetic_fixture",
+  "policy": {
+    "operation": "control.request",
+    "budget_ns": "10000000",
+    "nested_min_ns": "1000000",
+    "nested_share_threshold": 0.5,
+    "warmup_count": 0,
+    "comparison_metric": "median_ns",
+    "absolute_tolerance_ns": "1000000",
+    "relative_tolerance": 0.1
+  },
+  "policy_hash": "fdcb4a0530fa9da810332d328b73139edf9a03f2d158989d87dd2684de4b6d2a",
+  "metrics": {
+    "median_ns": {
+      "baseline": "44000000",
+      "candidate": "4000000",
+      "delta_ns": "-40000000",
+      "change_percent": "-90.909090"
+    },
+    "p95_ns": {
+      "baseline": null,
+      "candidate": null,
+      "delta_ns": null,
+      "change_percent": null
+    },
+    "max_ns": {
+      "baseline": "47000000",
+      "candidate": "4500000",
+      "delta_ns": "-42500000",
+      "change_percent": "-90.425531"
+    },
+    "budget_misses": {
+      "baseline": 3,
+      "candidate": 0,
+      "delta": -3
+    },
+    "error_requests": {
+      "baseline": 0,
+      "candidate": 0,
+      "delta": 0
+    },
+    "incomplete_requests": {
+      "baseline": 0,
+      "candidate": 0,
+      "delta": 0
+    },
+    "latency_sample_count": {
+      "baseline": 3,
+      "candidate": 3,
+      "delta": 0
+    }
+  },
+  "functional": {
+    "state": "fail",
+    "responses": {
+      "state": "pass",
+      "baseline_state": "pass",
+      "candidate_state": "pass",
+      "equivalent": true,
+      "changed_ids": []
+    },
+    "telemetry": {
+      "state": "fail",
+      "baseline_state": "pass",
+      "candidate_state": "fail",
+      "changed_expected_ids": [],
+      "baseline_completed": 3,
+      "candidate_completed": 2,
+      "candidate_outstanding_ids": [
+        "item002"
+      ],
+      "candidate_duplicate_ids": {
+        "accepted_ids": [],
+        "completed_ids": [
+          "item001"
+        ],
+        "expected_ids": [],
+        "failed_ids": [],
+        "rejected_ids": []
+      },
+      "candidate_failed_ids": [],
+      "candidate_rejected_ids": [],
+      "payload_comparison_state": "not_applicable",
+      "changed_payload_ids": []
+    }
+  },
+  "findings": [
+    {
+      "analysis_id": "comparison-c7c74a38b0fc7d02b7d3de71",
+      "rule_id": "R004",
+      "rule_version": 1,
+      "severity": "error",
+      "state": "fail",
+      "evidence_class": "observed",
+      "title": "Before/after verification",
+      "observation": "The candidate violates a timing or functional check; faster timing alone does not establish a successful fix.",
+      "hypothesis": null,
+      "next_check": "Review compatibility, sample counts, raw events, response values and work-item accounting together.",
+      "request_id": null,
+      "span_id": null,
+      "event_ids": [
+        "synthetic-baseline:client:0001",
+        "synthetic-baseline:client:0002",
+        "synthetic-baseline:client:0003",
+        "synthetic-baseline:client:0004",
+        "synthetic-baseline:client:0005",
+        "synthetic-baseline:client:0006",
+        "synthetic-baseline:controller:0000",
+        "synthetic-baseline:controller:0004",
+        "synthetic-baseline:controller:0005",
+        "synthetic-baseline:controller:0006",
+        "synthetic-baseline:controller:0010",
+        "synthetic-baseline:controller:0011",
+        "synthetic-baseline:controller:0012",
+        "synthetic-baseline:controller:0016",
+        "synthetic-baseline:controller:0017",
+        "synthetic-dropped-work:client:0001",
+        "synthetic-dropped-work:client:0002",
+        "synthetic-dropped-work:client:0003",
+        "synthetic-dropped-work:client:0004",
+        "synthetic-dropped-work:client:0005",
+        "synthetic-dropped-work:client:0006",
+        "synthetic-dropped-work:controller:0000",
+        "synthetic-dropped-work:controller:0002",
+        "synthetic-dropped-work:controller:0003",
+        "synthetic-dropped-work:controller:0004",
+        "synthetic-dropped-work:controller:0006",
+        "synthetic-dropped-work:controller:0007",
+        "synthetic-dropped-work:controller:0008",
+        "synthetic-dropped-work:controller:0010",
+        "synthetic-dropped-work:controller:0011"
+      ],
+      "metrics": {
+        "comparison_metric": "median_ns",
+        "metric_regression": false,
+        "allowed_delta_ns": "4400000",
+        "baseline": "44000000",
+        "candidate": "4000000",
+        "functional_state": "fail"
+      },
+      "limitations": [
+        "This verdict applies to the recorded workload, not all possible executions.",
+        "Separate boots are valid: only per-run durations, not absolute timestamps, are compared."
+      ],
+      "finding_id": "finding-08613bb8328062481fff5656"
+    }
+  ],
+  "limitations": [
+    "Intervals are observed application-call elapsed time, not pure CPU time or exact kernel SEND/REPLY wait states.",
+    "A nested interval suggests a path to investigate; it does not prove deadlock, priority inversion, or a universal root cause.",
+    "Capture origin and target verification are operator assertions; hashes establish integrity, not authenticity.",
+    "Synthetic fixtures validate host behavior and do not establish a QNX build, target execution, or measured production performance.",
+    "Finite captures and emulator runs do not establish worst-case real-time bounds."
+  ],
+  "execution": {
+    "baseline_state": "pass",
+    "candidate_state": "pass"
+  },
+  "timing": {
+    "state": "pass",
+    "comparison_metric": "median_ns",
+    "metric_regression": false,
+    "allowed_delta_ns": "4400000",
+    "expression": "candidate - baseline > max(absolute_tolerance_ns, baseline * relative_tolerance)"
+  },
+  "content_digest": "b6d1f42a2d15fd335598cbc80416cb7c940f40a1047abac9847acda268651894"
+}

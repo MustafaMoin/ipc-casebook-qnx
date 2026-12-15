@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>IPC Casebook — Slow synchronous telemetry</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f3f3ec;color:#172b24;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:40px auto;padding:36px;background:#fcfcf8;border:1px solid #d8ddd3;border-radius:16px}
+h1{font-size:36px;line-height:1.12;letter-spacing:-1px}h2{margin-top:32px}h4{margin:18px 0 4px}p{margin:8px 0 14px}
+.eyebrow{font:12px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:#456254}.notice{border-left:4px solid #94722e;padding:12px 18px;background:#f2e9d6}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 12px;border-bottom:1px solid #dde1d7;vertical-align:top}th{width:45%;font-weight:500}td{font-family:ui-monospace,monospace}
+article{border:1px solid #d8ddd3;border-radius:12px;padding:20px;margin:16px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace;padding:16px;background:#edf0e8;border-radius:8px}
+summary{cursor:pointer}footer{margin-top:36px;color:#536459;font-size:13px}.states{display:flex;gap:24px;flex-wrap:wrap}
+@media print{body,main{background:white}main{margin:0;padding:0;border:0}article{break-inside:avoid}details{display:block}pre{font-size:10px}}
+@media(max-width:600px){main{margin:0;padding:20px;border:0}h1{font-size:28px}}
+</style></head><body><main><p class="eyebrow">IPC CASEBOOK / EVIDENCE REPORT</p><h1>Slow synchronous telemetry</h1><p class='notice'>Source: <strong>synthetic_fixture</strong>. This report uses synthetic fixture data. It does not demonstrate execution on QNX.</p><div class='states'><p>Timing: <strong>fail</strong></p><p>Capture quality: <strong>pass</strong></p><p>Functional evidence: <strong>pass</strong></p></div><section><h2>Measured summary</h2><p>Nanosecond values are exact decimal strings. Missing metrics remain unavailable. p95 requires the engine's minimum sample count.</p><table><tr><th>budget misses</th><td>3</td></tr><tr><th>budget ns</th><td>10000000</td></tr><tr><th>complete requests</th><td>3</td></tr><tr><th>error requests</th><td>0</td></tr><tr><th>incomplete requests</th><td>0</td></tr><tr><th>latency sample count</th><td>3</td></tr><tr><th>max ns</th><td>47000000</td></tr><tr><th>median ns</th><td>44000000</td></tr><tr><th>metric definition</th><td>application_msgsend_elapsed_ns</td></tr><tr><th>p95 method</th><td>nearest_rank</td></tr><tr><th>p95 min samples</th><td>100</td></tr><tr><th>p95 ns</th><td>Not available</td></tr><tr><th>runtime errors</th><td>0</td></tr><tr><th>sample policy</th><td>Complete successful root requests, excluding the declared warmup_count; errors and incomplete attempts remain in totals.</td></tr><tr><th>state</th><td>fail</td></tr><tr><th>successful requests</th><td>3</td></tr><tr><th>total requests</th><td>3</td></tr><tr><th>warmup requests</th><td>0</td></tr></table></section><section><h2>Findings and reasoning</h2><article><p class='eyebrow'>R001 · fail · observed</p><h3>Request latency budget exceeded</h3><h4>Observed</h4><p>Request req001 took 44000000 ns against a 10000000 ns configured budget.</p><h4>Hypothesis</h4><p>Not available</p><h4>Next check</h4><p>Inspect the linked call interval and correlated nested requests, then verify a reviewed change with the same workload.</p><details><summary>Evidence references and exact metrics</summary><pre>{
+  &quot;event_ids&quot;: [
+    &quot;synthetic-baseline:client:0001&quot;,
+    &quot;synthetic-baseline:client:0002&quot;,
+    &quot;synthetic-baseline:controller:0000&quot;,
+    &quot;synthetic-baseline:controller:0004&quot;,
+    &quot;synthetic-baseline:controller:0005&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;budget_ns&quot;: &quot;10000000&quot;,
+    &quot;duration_ns&quot;: &quot;44000000&quot;,
+    &quot;overrun_ns&quot;: &quot;34000000&quot;
+  },
+  &quot;limitations&quot;: [
+    &quot;Measured application-call elapsed time does not identify a kernel scheduling cause.&quot;
+  ]
+}</pre></details></article><article><p class='eyebrow'>R001 · fail · observed</p><h3>Request latency budget exceeded</h3><h4>Observed</h4><p>Request req002 took 39000000 ns against a 10000000 ns configured budget.</p><h4>Hypothesis</h4><p>Not available</p><h4>Next check</h4><p>Inspect the linked call interval and correlated nested requests, then verify a reviewed change with the same workload.</p><details><summary>Evidence references and exact metrics</summary><pre>{
+  &quot;event_ids&quot;: [
+    &quot;synthetic-baseline:client:0003&quot;,
+    &quot;synthetic-baseline:client:0004&quot;,
+    &quot;synthetic-baseline:controller:0006&quot;,
+    &quot;synthetic-baseline:controller:0010&quot;,
+    &quot;synthetic-baseline:controller:0011&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;budget_ns&quot;: &quot;10000000&quot;,
+    &quot;duration_ns&quot;: &quot;39000000&quot;,
+    &quot;overrun_ns&quot;: &quot;29000000&quot;
+  },
+  &quot;limitations&quot;: [
+    &quot;Measured application-call elapsed time does not identify a kernel scheduling cause.&quot;
+  ]
+}</pre></details></article><article><p class='eyebrow'>R001 · fail · observed</p><h3>Request latency budget exceeded</h3><h4>Observed</h4><p>Request req003 took 47000000 ns against a 10000000 ns configured budget.</p><h4>Hypothesis</h4><p>Not available</p><h4>Next check</h4><p>Inspect the linked call interval and correlated nested requests, then verify a reviewed change with the same workload.</p><details><summary>Evidence references and exact metrics</summary><pre>{
+  &quot;event_ids&quot;: [
+    &quot;synthetic-baseline:client:0005&quot;,
+    &quot;synthetic-baseline:client:0006&quot;,
+    &quot;synthetic-baseline:controller:0012&quot;,
+    &quot;synthetic-baseline:controller:0016&quot;,
+    &quot;synthetic-baseline:controller:0017&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;budget_ns&quot;: &quot;10000000&quot;,
+    &quot;duration_ns&quot;: &quot;47000000&quot;,
+    &quot;overrun_ns&quot;: &quot;37000000&quot;
+  },
+  &quot;limitations&quot;: [
+    &quot;Measured application-call elapsed time does not identify a kernel scheduling cause.&quot;
+  ]
+}</pre></details></article><article><p class='eyebrow'>R002 · pass · observed</p><h3>Substantial nested IPC interval observed</h3><h4>Observed</h4><p>The union of correlated synchronous child intervals occupies 43500000 ns (98.8636%) of this request&#x27;s observed interval.</p><h4>Hypothesis</h4><p>The nested dependency may contribute to response delay. Determine whether its work must complete before the main reply.</p><h4>Next check</h4><p>Review the referenced child operations and preserve response and work-item correctness when evaluating a change.</p><details><summary>Evidence references and exact metrics</summary><pre>{
+  &quot;event_ids&quot;: [
+    &quot;synthetic-baseline:client:0001&quot;,
+    &quot;synthetic-baseline:client:0002&quot;,
+    &quot;synthetic-baseline:controller:0000&quot;,
+    &quot;synthetic-baseline:controller:0002&quot;,
+    &quot;synthetic-baseline:controller:0003&quot;,
+    &quot;synthetic-baseline:controller:0004&quot;,
+    &quot;synthetic-baseline:controller:0005&quot;,
+    &quot;synthetic-baseline:telemetry:0000&quot;,
+    &quot;synthetic-baseline:telemetry:0002&quot;,
+    &quot;synthetic-baseline:telemetry:0003&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;is_release_gate&quot;: false,
+    &quot;overlap_ns&quot;: &quot;43500000&quot;,
+    &quot;parent_duration_ns&quot;: &quot;44000000&quot;,
+    &quot;share&quot;: &quot;0.98863636&quot;,
+    &quot;share_percent&quot;: &quot;98.8636&quot;
+  },
+  &quot;limitations&quot;: [
+    &quot;This is interval occupancy, not CPU time or proof of causality.&quot;,
+    &quot;Overlapping child intervals are counted once.&quot;
+  ]
+}</pre></details></article><article><p class='eyebrow'>R002 · pass · observed</p><h3>Substantial nested IPC interval observed</h3><h4>Observed</h4><p>The union of correlated synchronous child intervals occupies 38500000 ns (98.7179%) of this request&#x27;s observed interval.</p><h4>Hypothesis</h4><p>The nested dependency may contribute to response delay. Determine whether its work must complete before the main reply.</p><h4>Next check</h4><p>Review the referenced child operations and preserve response and work-item correctness when evaluating a change.</p><details><summary>Evidence references and exact metrics</summary><pre>{
+  &quot;event_ids&quot;: [
+    &quot;synthetic-baseline:client:0003&quot;,
+    &quot;synthetic-baseline:client:0004&quot;,
+    &quot;synthetic-baseline:controller:0006&quot;,
+    &quot;synthetic-baseline:controller:0008&quot;,
+    &quot;synthetic-baseline:controller:0009&quot;,
+    &quot;synthetic-baseline:controller:0010&quot;,
+    &quot;synthetic-baseline:controller:0011&quot;,
+    &quot;synthetic-baseline:telemetry:0004&quot;,
+    &quot;synthetic-baseline:telemetry:0006&quot;,
+    &quot;synthetic-baseline:telemetry:0007&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;is_release_gate&quot;: false,
+    &quot;overlap_ns&quot;: &quot;38500000&quot;,
+    &quot;parent_duration_ns&quot;: &quot;39000000&quot;,
+    &quot;share&quot;: &quot;0.98717948&quot;,
+    &quot;share_percent&quot;: &quot;98.7179&quot;
+  },
+  &quot;limitations&quot;: [
+    &quot;This is interval occupancy, not CPU time or proof of causality.&quot;,
+    &quot;Overlapping child intervals are counted once.&quot;
+  ]
+}</pre></details></article><article><p class='eyebrow'>R002 · pass · observed</p><h3>Substantial nested IPC interval observed</h3><h4>Observed</h4><p>The union of correlated synchronous child intervals occupies 46500000 ns (98.9361%) of this request&#x27;s observed interval.</p><h4>Hypothesis</h4><p>The nested dependency may contribute to response delay. Determine whether its work must complete before the main reply.</p><h4>Next check</h4><p>Review the referenced child operations and preserve response and work-item correctness when evaluating a change.</p><details><summary>Evidence references and exact metrics</summary><pre>{
+  &quot;event_ids&quot;: [
+    &quot;synthetic-baseline:client:0005&quot;,
+    &quot;synthetic-baseline:client:0006&quot;,
+    &quot;synthetic-baseline:controller:0012&quot;,
+    &quot;synthetic-baseline:controller:0014&quot;,
+    &quot;synthetic-baseline:controller:0015&quot;,
+    &quot;synthetic-baseline:controller:0016&quot;,
+    &quot;synthetic-baseline:controller:0017&quot;,
+    &quot;synthetic-baseline:telemetry:0008&quot;,
+    &quot;synthetic-baseline:telemetry:0010&quot;,
+    &quot;synthetic-baseline:telemetry:0011&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;is_release_gate&quot;: false,
+    &quot;overlap_ns&quot;: &quot;46500000&quot;,
+    &quot;parent_duration_ns&quot;: &quot;47000000&quot;,
+    &quot;share&quot;: &quot;0.98936170&quot;,
+    &quot;share_percent&quot;: &quot;98.9361&quot;
+  },
+  &quot;limitations&quot;: [
+    &quot;This is interval occupancy, not CPU time or proof of causality.&quot;,
+    &quot;Overlapping child intervals are counted once.&quot;
+  ]
+}</pre></details></article></section><section><h2>Comparison</h2><p>Status: <strong>pass</strong></p><pre>{
+  &quot;schema_version&quot;: &quot;casebook.comparison.v1&quot;,
+  &quot;comparison_id&quot;: &quot;comparison-5a5b8e0201c8b30fc785fdd4&quot;,
+  &quot;state&quot;: &quot;pass&quot;,
+  &quot;comparable&quot;: true,
+  &quot;compatibility&quot;: [
+    {
+      &quot;field&quot;: &quot;workload_id&quot;,
+      &quot;baseline&quot;: &quot;three-deterministic-control-requests-v1&quot;,
+      &quot;candidate&quot;: &quot;three-deterministic-control-requests-v1&quot;,
+      &quot;match&quot;: true
+    },
+    {
+      &quot;field&quot;: &quot;response_contract&quot;,
+      &quot;baseline&quot;: &quot;response = input_index * 7 + 3; telemetry completion is separately verified&quot;,
+      &quot;candidate&quot;: &quot;response = input_index * 7 + 3; telemetry completion is separately verified&quot;,
+      &quot;match&quot;: true
+    },
+    {
+      &quot;field&quot;: &quot;instrumentation_version&quot;,
+      &quot;baseline&quot;: &quot;casebook.capture.v1&quot;,
+      &quot;candidate&quot;: &quot;casebook.capture.v1&quot;,
+      &quot;match&quot;: true
+    },
+    {
+      &quot;field&quot;: &quot;target.os&quot;,
+      &quot;baseline&quot;: &quot;QNX&quot;,
+      &quot;candidate&quot;: &quot;QNX&quot;,
+      &quot;match&quot;: true
+    },
+    {
+      &quot;field&quot;: &quot;target.version&quot;,
+      &quot;baseline&quot;: &quot;8.0 (fixture target only)&quot;,
+      &quot;candidate&quot;: &quot;8.0 (fixture target only)&quot;,
+      &quot;match&quot;: true
+    },
+    {
+      &quot;field&quot;: &quot;target.architecture&quot;,
+      &quot;baseline&quot;: &quot;x86_64&quot;,
+      &quot;candidate&quot;: &quot;x86_64&quot;,
+      &quot;match&quot;: true
+    },
+    {
+      &quot;field&quot;: &quot;target.profile&quot;,
+      &quot;baseline&quot;: &quot;synthetic-ipc-lab-v1&quot;,
+      &quot;candidate&quot;: &quot;synthetic-ipc-lab-v1&quot;,
+      &quot;match&quot;: true
+    },
+    {
+      &quot;field&quot;: &quot;policy.operation&quot;,
+      &quot;baseline&quot;: &quot;control.request&quot;,
+      &quot;candidate&quot;: &quot;control.request&quot;,
+      &quot;match&quot;: true
+    },
+    {
+      &quot;field&quot;: &quot;policy.budget_ns&quot;,
+      &quot;baseline&quot;: &quot;10000000&quot;,
+      &quot;candidate&quot;: &quot;10000000&quot;,
+      &quot;match&quot;: true
+    },
+    {
+      &quot;field&quot;: &quot;policy.warmup_count&quot;,
+      &quot;baseline&quot;: 0,
+      &quot;candidate&quot;: 0,
+      &quot;match&quot;: true
+    },
+    {
+      &quot;field&quot;: &quot;metric_definition&quot;,
+      &quot;baseline&quot;: &quot;application_msgsend_elapsed_ns&quot;,
+      &quot;candidate&quot;: &quot;application_msgsend_elapsed_ns&quot;,
+      &quot;match&quot;: true
+    },
+    {
+      &quot;field&quot;: &quot;request_count&quot;,
+      &quot;baseline&quot;: 3,
+      &quot;candidate&quot;: 3,
+      &quot;match&quot;: true
+    },
+    {
+      &quot;field&quot;: &quot;source_family&quot;,
+      &quot;baseline&quot;: &quot;synthetic&quot;,
+      &quot;candidate&quot;: &quot;synthetic&quot;,
+      &quot;match&quot;: true
+    },
+    {
+      &quot;field&quot;: &quot;evidence_quality&quot;,
+      &quot;baseline&quot;: &quot;pass&quot;,
+      &quot;candidate&quot;: &quot;pass&quot;,
+      &quot;match&quot;: true
+    }
+  ],
+  &quot;baseline_run_id&quot;: &quot;synthetic-baseline&quot;,
+  &quot;candidate_run_id&quot;: &quot;synthetic-candidate&quot;,
+  &quot;baseline_analysis_id&quot;: &quot;analysis-d632d04c02712a5c6e76a389&quot;,
+  &quot;candidate_analysis_id&quot;: &quot;analysis-0c5e895c9fb3a3be5981eea0&quot;,
+  &quot;source_kind&quot;: &quot;synthetic_fixture&quot;,
+  &quot;policy&quot;: {
+    &quot;operation&quot;: &quot;control.request&quot;,
+    &quot;budget_ns&quot;: &quot;10000000&quot;,
+    &quot;nested_min_ns&quot;: &quot;1000000&quot;,
+    &quot;nested_share_threshold&quot;: 0.5,
+    &quot;warmup_count&quot;: 0,
+    &quot;comparison_metric&quot;: &quot;median_ns&quot;,
+    &quot;absolute_tolerance_ns&quot;: &quot;1000000&quot;,
+    &quot;relative_tolerance&quot;: 0.1
+  },
+  &quot;policy_hash&quot;: &quot;fdcb4a0530fa9da810332d328b73139edf9a03f2d158989d87dd2684de4b6d2a&quot;,
+  &quot;metrics&quot;: {
+    &quot;median_ns&quot;: {
+      &quot;baseline&quot;: &quot;44000000&quot;,
+      &quot;candidate&quot;: &quot;4000000&quot;,
+      &quot;delta_ns&quot;: &quot;-40000000&quot;,
+      &quot;change_percent&quot;: &quot;-90.909090&quot;
+    },
+    &quot;p95_ns&quot;: {
+      &quot;baseline&quot;: null,
+      &quot;candidate&quot;: null,
+      &quot;delta_ns&quot;: null,
+      &quot;change_percent&quot;: null
+    },
+    &quot;max_ns&quot;: {
+      &quot;baseline&quot;: &quot;47000000&quot;,
+      &quot;candidate&quot;: &quot;4500000&quot;,
+      &quot;delta_ns&quot;: &quot;-42500000&quot;,
+      &quot;change_percent&quot;: &quot;-90.425531&quot;
+    },
+    &quot;budget_misses&quot;: {
+      &quot;baseline&quot;: 3,
+      &quot;candidate&quot;: 0,
+      &quot;delta&quot;: -3
+    },
+    &quot;error_requests&quot;: {
+      &quot;baseline&quot;: 0,
+      &quot;candidate&quot;: 0,
+      &quot;delta&quot;: 0
+    },
+    &quot;incomplete_requests&quot;: {
+      &quot;baseline&quot;: 0,
+      &quot;candidate&quot;: 0,
+      &quot;delta&quot;: 0
+    },
+    &quot;latency_sample_count&quot;: {
+      &quot;baseline&quot;: 3,
+      &quot;candidate&quot;: 3,
+      &quot;delta&quot;: 0
+    }
+  },
+  &quot;functional&quot;: {
+    &quot;state&quot;: &quot;pass&quot;,
+    &quot;responses&quot;: {
+      &quot;state&quot;: &quot;pass&quot;,
+      &quot;baseline_state&quot;: &quot;pass&quot;,
+      &quot;candidate_state&quot;: &quot;pass&quot;,
+      &quot;equivalent&quot;: true,
+      &quot;changed_ids&quot;: []
+    },
+    &quot;telemetry&quot;: {
+      &quot;state&quot;: &quot;pass&quot;,
+      &quot;baseline_state&quot;: &quot;pass&quot;,
+      &quot;candidate_state&quot;: &quot;pass&quot;,
+      &quot;changed_expected_ids&quot;: [],
+      &quot;baseline_completed&quot;: 3,
+      &quot;candidate_completed&quot;: 3,
+      &quot;candidate_outstanding_ids&quot;: [],
+      &quot;candidate_duplicate_ids&quot;: {
+        &quot;accepted_ids&quot;: [],
+        &quot;completed_ids&quot;: [],
+        &quot;expected_ids&quot;: [],
+        &quot;failed_ids&quot;: [],
+        &quot;rejected_ids&quot;: []
+      },
+      &quot;candidate_failed_ids&quot;: [],
+      &quot;candidate_rejected_ids&quot;: [],
+      &quot;payload_comparison_state&quot;: &quot;not_applicable&quot;,
+      &quot;changed_payload_ids&quot;: []
+    }
+  },
+  &quot;findings&quot;: [
+    {
+      &quot;analysis_id&quot;: &quot;comparison-5a5b8e0201c8b30fc785fdd4&quot;,
+      &quot;rule_id&quot;: &quot;R004&quot;,
+      &quot;rule_version&quot;: 1,
+      &quot;severity&quot;: &quot;info&quot;,
+      &quot;state&quot;: &quot;pass&quot;,
+      &quot;evidence_class&quot;: &quot;observed&quot;,
+      &quot;title&quot;: &quot;Before/after verification&quot;,
+      &quot;observation&quot;: &quot;The candidate satisfies the declared timing checks and preserves the recorded response and telemetry identities in this experiment.&quot;,
+      &quot;hypothesis&quot;: null,
+      &quot;next_check&quot;: &quot;Review compatibility, sample counts, raw events, response values and work-item accounting together.&quot;,
+      &quot;request_id&quot;: null,
+      &quot;span_id&quot;: null,
+      &quot;event_ids&quot;: [
+        &quot;synthetic-baseline:client:0001&quot;,
+        &quot;synthetic-baseline:client:0002&quot;,
+        &quot;synthetic-baseline:client:0003&quot;,
+        &quot;synthetic-baseline:client:0004&quot;,
+        &quot;synthetic-baseline:client:0005&quot;,
+        &quot;synthetic-baseline:client:0006&quot;,
+        &quot;synthetic-baseline:controller:0000&quot;,
+        &quot;synthetic-baseline:controller:0004&quot;,
+        &quot;synthetic-baseline:controller:0005&quot;,
+        &quot;synthetic-baseline:controller:0006&quot;,
+        &quot;synthetic-baseline:controller:0010&quot;,
+        &quot;synthetic-baseline:controller:0011&quot;,
+        &quot;synthetic-baseline:controller:0012&quot;,
+        &quot;synthetic-baseline:controller:0016&quot;,
+        &quot;synthetic-baseline:controller:0017&quot;,
+        &quot;synthetic-candidate:client:0001&quot;,
+        &quot;synthetic-candidate:client:0002&quot;,
+        &quot;synthetic-candidate:client:0003&quot;,
+        &quot;synthetic-candidate:client:0004&quot;,
+        &quot;synthetic-candidate:client:0005&quot;,
+        &quot;synthetic-candidate:client:0006&quot;,
+        &quot;synthetic-candidate:controller:0000&quot;,
+        &quot;synthetic-candidate:controller:0002&quot;,
+        &quot;synthetic-candidate:controller:0003&quot;,
+        &quot;synthetic-candidate:controller:0004&quot;,
+        &quot;synthetic-candidate:controller:0006&quot;,
+        &quot;synthetic-candidate:controller:0007&quot;,
+        &quot;synthetic-candidate:controller:0008&quot;,
+        &quot;synthetic-candidate:controller:0010&quot;,
+        &quot;synthetic-candidate:controller:0011&quot;
+      ],
+      &quot;metrics&quot;: {
+        &quot;comparison_metric&quot;: &quot;median_ns&quot;,
+        &quot;metric_regression&quot;: false,
+        &quot;allowed_delta_ns&quot;: &quot;4400000&quot;,
+        &quot;baseline&quot;: &quot;44000000&quot;,
+        &quot;candidate&quot;: &quot;4000000&quot;,
+        &quot;functional_state&quot;: &quot;pass&quot;
+      },
+      &quot;limitations&quot;: [
+        &quot;This verdict applies to the recorded workload, not all possible executions.&quot;,
+        &quot;Separate boots are valid: only per-run durations, not absolute timestamps, are compared.&quot;
+      ],
+      &quot;finding_id&quot;: &quot;finding-6282cc667f00005589c515fe&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;Intervals are observed application-call elapsed time, not pure CPU time or exact kernel SEND/REPLY wait states.&quot;,
+    &quot;A nested interval suggests a path to investigate; it does not prove deadlock, priority inversion, or a universal root cause.&quot;,
+    &quot;Capture origin and target verification are operator assertions; hashes establish integrity, not authenticity.&quot;,
+    &quot;Synthetic fixtures validate host behavior and do not establish a QNX build, target execution, or measured production performance.&quot;,
+    &quot;Finite captures and emulator runs do not establish worst-case real-time bounds.&quot;
+  ],
+  &quot;execution&quot;: {
+    &quot;baseline_state&quot;: &quot;pass&quot;,
+    &quot;candidate_state&quot;: &quot;pass&quot;
+  },
+  &quot;timing&quot;: {
+    &quot;state&quot;: &quot;pass&quot;,
+    &quot;comparison_metric&quot;: &quot;median_ns&quot;,
+    &quot;metric_regression&quot;: false,
+    &quot;allowed_delta_ns&quot;: &quot;4400000&quot;,
+    &quot;expression&quot;: &quot;candidate - baseline &gt; max(absolute_tolerance_ns, baseline * relative_tolerance)&quot;
+  },
+  &quot;content_digest&quot;: &quot;05fd2c7efb7f96d0c769cc252477c7902f62db55f527d3bd78e7f0e2fce470b3&quot;
+}</pre></section><section><h2>Capture quality</h2><pre>{
+  &quot;accepted_events&quot;: 41,
+  &quot;drop_count_complete&quot;: true,
+  &quot;dropped_events&quot;: 0,
+  &quot;incomplete_spans&quot;: 0,
+  &quot;issue_count&quot;: 0,
+  &quot;issues&quot;: [],
+  &quot;rejected_events&quot;: 0,
+  &quot;state&quot;: &quot;pass&quot;
+}</pre></section><section><h2>Functional evidence</h2><pre>{
+  &quot;responses&quot;: {
+    &quot;checked&quot;: 3,
+    &quot;duplicate_ids&quot;: [],
+    &quot;error_ids&quot;: [],
+    &quot;event_conflict_ids&quot;: [],
+    &quot;expected_requests&quot;: 3,
+    &quot;invalid_records&quot;: 0,
+    &quot;mismatched_ids&quot;: [],
+    &quot;missing_ids&quot;: [],
+    &quot;passed&quot;: 3,
+    &quot;results&quot;: [
+      {
+        &quot;actual&quot;: 10,
+        &quot;expected&quot;: 10,
+        &quot;request_id&quot;: &quot;req001&quot;,
+        &quot;state&quot;: &quot;pass&quot;,
+        &quot;status&quot;: &quot;ok&quot;
+      },
+      {
+        &quot;actual&quot;: 17,
+        &quot;expected&quot;: 17,
+        &quot;request_id&quot;: &quot;req002&quot;,
+        &quot;state&quot;: &quot;pass&quot;,
+        &quot;status&quot;: &quot;ok&quot;
+      },
+      {
+        &quot;actual&quot;: 24,
+        &quot;expected&quot;: 24,
+        &quot;request_id&quot;: &quot;req003&quot;,
+        &quot;state&quot;: &quot;pass&quot;,
+        &quot;status&quot;: &quot;ok&quot;
+      }
+    ],
+    &quot;state&quot;: &quot;pass&quot;,
+    &quot;unexpected_ids&quot;: []
+  },
+  &quot;state&quot;: &quot;pass&quot;,
+  &quot;telemetry&quot;: {
+    &quot;accepted&quot;: 3,
+    &quot;accepted_ids&quot;: [
+      &quot;item001&quot;,
+      &quot;item002&quot;,
+      &quot;item003&quot;
+    ],
+    &quot;completed&quot;: 3,
+    &quot;completed_ids&quot;: [
+      &quot;item001&quot;,
+      &quot;item002&quot;,
+      &quot;item003&quot;
+    ],
+    &quot;conflicting_ids&quot;: [],
+    &quot;contract&quot;: &quot;Each expected item is accepted and completed exactly once; errors, rejected work and undrained items prevent a successful fix verdict.&quot;,
+    &quot;drain_complete&quot;: true,
+    &quot;duplicate_ids&quot;: {
+      &quot;accepted_ids&quot;: [],
+      &quot;completed_ids&quot;: [],
+      &quot;expected_ids&quot;: [],
+      &quot;failed_ids&quot;: [],
+      &quot;rejected_ids&quot;: []
+    },
+    &quot;event_discrepancies&quot;: [],
+    &quot;expected&quot;: 3,
+    &quot;expected_ids&quot;: [
+      &quot;item001&quot;,
+      &quot;item002&quot;,
+      &quot;item003&quot;
+    ],
+    &quot;failed&quot;: 0,
+    &quot;failed_ids&quot;: [],
+    &quot;issues&quot;: [],
+    &quot;outstanding_ids&quot;: [],
+    &quot;overflow_policy&quot;: &quot;reject_and_fail_scenario&quot;,
+    &quot;payload_issues&quot;: [],
+    &quot;payload_state&quot;: &quot;not_applicable&quot;,
+    &quot;queue_capacity&quot;: 8,
+    &quot;rejected&quot;: 0,
+    &quot;rejected_ids&quot;: [],
+    &quot;sink_records&quot;: [],
+    &quot;state&quot;: &quot;pass&quot;,
+    &quot;unaccepted_completion_ids&quot;: [],
+    &quot;unaccounted_ids&quot;: [],
+    &quot;unexpected_ids&quot;: [],
+    &quot;verification_scope&quot;: &quot;Work-item identity; sink payload evidence was not supplied&quot;
+  }
+}</pre></section><section><h2>Provenance and policy</h2><pre>{
+  &quot;manifest&quot;: {
+    &quot;clock_domain_id&quot;: &quot;fixture-session-baseline:CLOCK_MONOTONIC&quot;,
+    &quot;expected_producers&quot;: [
+      &quot;client&quot;,
+      &quot;controller&quot;,
+      &quot;telemetry&quot;
+    ],
+    &quot;fixture_id&quot;: &quot;baseline&quot;,
+    &quot;instrumentation_version&quot;: &quot;casebook.capture.v1&quot;,
+    &quot;label&quot;: &quot;Slow synchronous telemetry&quot;,
+    &quot;native_build_verified&quot;: false,
+    &quot;provenance_note&quot;: &quot;Generated synthetic example for host-software validation and UI exploration. No QNX build, target execution, or measured benchmark is claimed.&quot;,
+    &quot;qnx_build_verified&quot;: false,
+    &quot;request_count&quot;: 3,
+    &quot;response_contract&quot;: &quot;response = input_index * 7 + 3; telemetry completion is separately verified&quot;,
+    &quot;run_id&quot;: &quot;synthetic-baseline&quot;,
+    &quot;schema_version&quot;: &quot;casebook.manifest.v1&quot;,
+    &quot;source_kind&quot;: &quot;synthetic_fixture&quot;,
+    &quot;source_revision&quot;: &quot;synthetic-baseline-v1&quot;,
+    &quot;synthetic&quot;: true,
+    &quot;target&quot;: {
+      &quot;architecture&quot;: &quot;x86_64&quot;,
+      &quot;os&quot;: &quot;QNX&quot;,
+      &quot;profile&quot;: &quot;synthetic-ipc-lab-v1&quot;,
+      &quot;version&quot;: &quot;8.0 (fixture target only)&quot;
+    },
+    &quot;target_execution_verified&quot;: false,
+    &quot;target_session_id&quot;: &quot;fixture-session-baseline&quot;,
+    &quot;target_session_method&quot;: &quot;Synthetic fixture namespace; no target was booted.&quot;,
+    &quot;workload_id&quot;: &quot;three-deterministic-control-requests-v1&quot;
+  },
+  &quot;policy&quot;: {
+    &quot;absolute_tolerance_ns&quot;: &quot;1000000&quot;,
+    &quot;budget_ns&quot;: &quot;10000000&quot;,
+    &quot;comparison_metric&quot;: &quot;median_ns&quot;,
+    &quot;nested_min_ns&quot;: &quot;1000000&quot;,
+    &quot;nested_share_threshold&quot;: 0.5,
+    &quot;operation&quot;: &quot;control.request&quot;,
+    &quot;relative_tolerance&quot;: 0.1,
+    &quot;warmup_count&quot;: 0
+  },
+  &quot;analysis_id&quot;: &quot;analysis-d632d04c02712a5c6e76a389&quot;,
+  &quot;policy_hash&quot;: &quot;fdcb4a0530fa9da810332d328b73139edf9a03f2d158989d87dd2684de4b6d2a&quot;,
+  &quot;content_digest&quot;: &quot;198017d2afbbaa6aa3394beeec5c377a95d2814afeb9679b94cbc3c45a04dc40&quot;
+}</pre></section><section><h2>Limits of this evidence</h2><pre>[
+  &quot;Intervals are observed application-call elapsed time, not pure CPU time or exact kernel SEND/REPLY wait states.&quot;,
+  &quot;A nested interval suggests a path to investigate; it does not prove deadlock, priority inversion, or a universal root cause.&quot;,
+  &quot;Capture origin and target verification are operator assertions; hashes establish integrity, not authenticity.&quot;,
+  &quot;Synthetic fixtures validate host behavior and do not establish a QNX build, target execution, or measured production performance.&quot;,
+  &quot;Finite captures and emulator runs do not establish worst-case real-time bounds.&quot;
+]</pre></section><footer>Generated locally by IPC Casebook. No external fonts, scripts or services. Preserve the original capture and policy with this report. SHA-256 digests are integrity checks, not digital signatures.</footer></main></body></html>

@@ -1,0 +1,23 @@
+{
+  "schema_version": "casebook.ui-static.v1",
+  "html_ids": 91,
+  "checks": {
+    "unique_html_ids": "PASS",
+    "aria_and_label_targets_exist": "PASS",
+    "no_inline_event_handlers": "PASS",
+    "no_unsafe_html_assignment_or_eval": "PASS",
+    "no_remote_script_or_stylesheet_urls": "PASS",
+    "literal_js_element_ids_exist": "PASS"
+  },
+  "javascript_syntax": {
+    "status": "PASS",
+    "diagnostic": ""
+  },
+  "automated_css_parse": {
+    "status": "NOT_RUN",
+    "reason": "No CSS parser is available in the recorded development environment; CSS source was manually reviewed."
+  },
+  "rendered_browser": "NOT_RUN",
+  "keyboard_and_screen_reader": "NOT_RUN",
+  "status": "PASS"
+}

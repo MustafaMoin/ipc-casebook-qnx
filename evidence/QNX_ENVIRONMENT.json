@@ -1,0 +1,17 @@
+{
+  "schema_version": "casebook.doctor.v1",
+  "host_os": "Linux",
+  "host_architecture": "x86_64",
+  "python_version": "3.12.16",
+  "qcc_available": false,
+  "qcc_path": null,
+  "qcc_version": null,
+  "qcc_targets": [],
+  "qemu_x86_64_available": false,
+  "qemu_aarch64_available": false,
+  "native_build_verified": false,
+  "target_execution_verified": false,
+  "issues": [
+    "qcc is absent from PATH. Native compilation and QNX execution are UNVERIFIED. Host replay can still run."
+  ]
+}

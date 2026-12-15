@@ -1,0 +1,384 @@
+"""Local immutable captures, versioned analyses, and portable evidence bundles."""
+from __future__ import annotations
+
+import copy
+import hashlib
+import io
+import json
+import os
+from pathlib import Path, PurePosixPath
+import stat
+import threading
+from datetime import datetime, timezone
+import zipfile
+import zlib
+
+from .engine import CaptureError, analyze_capture, compare_analyses
+
+MAX_IMPORT_BYTES = 50 * 1024 * 1024
+MAX_BUNDLE_FILES = 64
+MAX_EXPANDED_BYTES = 100 * 1024 * 1024
+
+
+class StorageError(ValueError):
+    """A case cannot be saved, recovered, or replayed safely."""
+
+
+def canonical_bytes(value):
+    return json.dumps(value, ensure_ascii=False, allow_nan=False,
+                      sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def _pairs(items):
+    result = {}
+    for key, value in items:
+        if key in result:
+            raise StorageError("Duplicate JSON property: " + key[:80])
+        result[key] = value
+    return result
+
+
+def parse_json(data, max_bytes=MAX_IMPORT_BYTES):
+    if len(data) > max_bytes:
+        raise StorageError("JSON exceeds this operation's size limit.")
+    def reject_constant(value):
+        raise StorageError("Non-finite JSON numbers are not supported: " + value)
+    try:
+        return json.loads(data.decode("utf-8-sig"), object_pairs_hook=_pairs,
+                          parse_constant=reject_constant)
+    except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as exc:
+        raise StorageError("Invalid UTF-8 JSON capture.") from exc
+
+
+def _write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    with temporary.open("wb") as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(temporary, path)
+    try:
+        path.chmod(0o600)
+    except OSError:
+        pass
+
+
+def _key(value):
+    if not isinstance(value, str) or not value or value in (".", "..") or len(value) > 512:
+        raise StorageError("Invalid or missing identifier.")
+    return digest(value.encode("utf-8"))
+
+
+def read_bundle(data):
+    """Validate an in-memory bundle; never extract archive paths to disk."""
+    if len(data) > MAX_IMPORT_BYTES:
+        raise StorageError("Bundle exceeds the 50 MiB import limit.")
+    files = {}
+    expanded = 0
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            infos = archive.infolist()
+            if len(infos) > MAX_BUNDLE_FILES:
+                raise StorageError("Bundle has too many files.")
+            for info in infos:
+                name = info.filename
+                path = PurePosixPath(name)
+                if (not name or "\\" in name or name.startswith("/") or
+                    ":" in name or any(part in (".", "..", "") for part in name.split("/")) or
+                    len(path.parts) > 5 or len(name) > 240):
+                    raise StorageError("Unsafe archive path.")
+                if info.is_dir():
+                    raise StorageError("Bundle must contain files, not directory entries.")
+                mode = info.external_attr >> 16
+                if stat.S_ISLNK(mode) or (stat.S_IFMT(mode) not in (0, stat.S_IFREG)):
+                    raise StorageError("Archive links and special files are not accepted.")
+                if info.flag_bits & 1:
+                    raise StorageError("Encrypted bundles are not supported.")
+                if info.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
+                    raise StorageError("Only stored or deflated ZIP members are supported.")
+                if name in files:
+                    raise StorageError("Duplicate archive member.")
+                expanded += info.file_size
+                if expanded > MAX_EXPANDED_BYTES or info.file_size > MAX_IMPORT_BYTES:
+                    raise StorageError("Expanded bundle exceeds the size limit.")
+                if info.file_size > 1024 * 1024 and info.file_size / max(1, info.compress_size) > 200:
+                    raise StorageError("Archive compression ratio exceeds the safety limit.")
+                content = archive.read(info)
+                if len(content) != info.file_size:
+                    raise StorageError("Archive member size mismatch.")
+                files[name] = content
+    except (zipfile.BadZipFile, RuntimeError, NotImplementedError, EOFError, OSError, zlib.error) as exc:
+        raise StorageError("Unreadable or damaged ZIP evidence bundle.") from exc
+    if "bundle.json" not in files:
+        raise StorageError("ZIP must be an IPC Casebook evidence bundle with bundle.json.")
+    manifest = parse_json(files["bundle.json"])
+    if not isinstance(manifest, dict) or manifest.get("schema_version") != "casebook.bundle.v1":
+        raise StorageError("Unsupported evidence bundle schema.")
+    expected = manifest.get("files")
+    if not isinstance(expected, dict) or set(expected) != set(files) - {"bundle.json"}:
+        raise StorageError("Bundle file index does not match archive members.")
+    for name, checksum in expected.items():
+        if not isinstance(checksum, str) or checksum != digest(files[name]):
+            raise StorageError("Bundle integrity check failed for " + name)
+    captures = manifest.get("captures")
+    if not isinstance(captures, list) or not captures or len(captures) > 2:
+        raise StorageError("Bundle must contain one or two capture descriptors.")
+    parsed = []
+    for item in captures:
+        if (not isinstance(item, dict) or not isinstance(item.get("path"), str) or
+            not isinstance(item.get("policy_path"), str) or item.get("path") not in files or
+            item.get("policy_path") not in files):
+            raise StorageError("Bundle capture descriptor is invalid.")
+        capture = parse_json(files[item["path"]])
+        policy = parse_json(files[item["policy_path"]])
+        if (not isinstance(capture, dict) or not isinstance(capture.get("manifest"), dict) or
+            not isinstance(policy, dict)):
+            raise StorageError("Bundle capture and policy must be JSON objects.")
+        if not isinstance(capture["manifest"].get("run_id"), str):
+            raise StorageError("Bundle capture manifest needs a string run ID.")
+        if item.get("run_id") != capture.get("manifest", {}).get("run_id"):
+            raise StorageError("Bundle capture ID disagrees with its original manifest.")
+        parsed.append((capture, policy, files[item["path"]]))
+    primary = manifest.get("primary_run_id")
+    if primary not in [capture.get("manifest", {}).get("run_id") for capture, _, _ in parsed]:
+        raise StorageError("Bundle primary capture is missing.")
+    pairing = manifest.get("comparison")
+    if pairing is not None:
+        available_ids = {capture.get("manifest", {}).get("run_id") for capture, _, _ in parsed}
+        if (not isinstance(pairing, dict) or
+            not isinstance(pairing.get("baseline_run_id"), str) or
+            not isinstance(pairing.get("candidate_run_id"), str) or
+            pairing.get("baseline_run_id") not in available_ids or
+            pairing.get("candidate_run_id") not in available_ids or
+            pairing.get("baseline_run_id") == pairing.get("candidate_run_id") or
+            not isinstance(pairing.get("policy", {}), dict)):
+            raise StorageError("Bundle comparison descriptor is invalid.")
+    return manifest, parsed
+
+
+class CaseStore:
+    def __init__(self, root):
+        self.root = Path(root).expanduser().resolve()
+        self.lock = threading.RLock()
+        for name in ("runs", "comparisons", "exports"):
+            (self.root / name).mkdir(parents=True, exist_ok=True)
+
+    def _run_dir(self, run_id):
+        return self.root / "runs" / _key(run_id)
+
+    def _metadata(self, run_id):
+        path = self._run_dir(run_id) / "metadata.json"
+        if not path.is_file():
+            raise KeyError("Run not found.")
+        result = parse_json(path.read_bytes())
+        if result.get("run_id") != run_id:
+            raise StorageError("Stored run identifier mismatch.")
+        return result
+
+    def get_raw_bytes(self, run_id):
+        meta = self._metadata(run_id)
+        raw = (self._run_dir(run_id) / "capture.json").read_bytes()
+        if digest(raw) != meta["original_bytes_sha256"]:
+            raise StorageError("Stored original capture bytes failed integrity verification.")
+        if digest(canonical_bytes(parse_json(raw))) != meta["capture_digest"]:
+            raise StorageError("Stored original capture failed integrity verification.")
+        return raw
+
+    def get_raw(self, run_id):
+        return parse_json(self.get_raw_bytes(run_id))
+
+    def get_analysis(self, run_id, analysis_id=None):
+        meta = self._metadata(run_id)
+        analysis_id = analysis_id or meta["current_analysis_id"]
+        path = self._run_dir(run_id) / "analyses" / (_key(analysis_id) + ".json")
+        if not path.is_file():
+            raise KeyError("Analysis revision not found.")
+        analysis = parse_json(path.read_bytes(), max_bytes=MAX_EXPANDED_BYTES)
+        if analysis.get("run_id") != run_id or analysis.get("analysis_id") != analysis_id:
+            raise StorageError("Stored analysis identifier mismatch.")
+        if analysis.get("content_digest") != digest(canonical_bytes({k: v for k, v in analysis.items() if k != "content_digest"})):
+            raise StorageError("Stored analysis failed integrity verification. Reanalyze the preserved capture.")
+        return analysis
+
+    def _summary(self, analysis, metadata):
+        return {"run_id": analysis["run_id"], "analysis_id": analysis["analysis_id"],
+                "label": analysis.get("manifest", {}).get("label", analysis["run_id"]),
+                "source_kind": analysis.get("source_kind"),
+                "created_at": metadata["created_at"], "summary": analysis.get("summary", {}),
+                "quality": analysis.get("quality", {}), "functional": analysis.get("functional", {}),
+                "revision_count": len(metadata.get("analysis_ids", []))}
+
+    def list_runs(self):
+        with self.lock:
+            result = []
+            for path in (self.root / "runs").glob("*/metadata.json"):
+                meta = parse_json(path.read_bytes())
+                result.append(self._summary(self.get_analysis(meta["run_id"]), meta))
+            return sorted(result, key=lambda item: (item["created_at"], item["run_id"]), reverse=True)
+
+    def import_capture(self, capture, policy=None, original_bytes=None):
+        if not isinstance(capture, dict):
+            raise StorageError("Capture must be a JSON object.")
+        raw_canonical = canonical_bytes(capture)
+        if len(raw_canonical) > MAX_IMPORT_BYTES:
+            raise StorageError("Capture exceeds the import limit.")
+        analysis = analyze_capture(copy.deepcopy(capture), copy.deepcopy(policy))
+        analysis_bytes = canonical_bytes(analysis)
+        if len(analysis_bytes) > MAX_EXPANDED_BYTES:
+            raise StorageError("Derived analysis exceeds 100 MiB. Split the capture into smaller complete runs.")
+        run_id = analysis["run_id"]
+        capture_digest = digest(raw_canonical)
+        raw = original_bytes if original_bytes is not None else raw_canonical
+        if canonical_bytes(parse_json(raw)) != raw_canonical:
+            raise StorageError("Raw import bytes disagree with the parsed capture.")
+        with self.lock:
+            directory = self._run_dir(run_id)
+            if (directory / "metadata.json").exists():
+                meta = self._metadata(run_id)
+                if meta["capture_digest"] != capture_digest:
+                    raise StorageError("This run ID already has a different immutable capture. Use a new run ID.")
+            else:
+                meta = {"run_id": run_id, "capture_digest": capture_digest,
+                        "original_bytes_sha256": digest(raw),
+                        "created_at": datetime.now(timezone.utc).isoformat(), "analysis_ids": []}
+                _write(directory / "capture.json", raw)
+            analysis_id = analysis["analysis_id"]
+            _write(directory / "analyses" / (_key(analysis_id) + ".json"), analysis_bytes)
+            if analysis_id not in meta["analysis_ids"]:
+                meta["analysis_ids"].append(analysis_id)
+            meta["current_analysis_id"] = analysis_id
+            _write(directory / "metadata.json", canonical_bytes(meta))
+            return self._summary(analysis, meta)
+
+    def reanalyze(self, run_id, policy):
+        if not isinstance(policy, dict):
+            raise StorageError("Policy must be a JSON object.")
+        self.import_capture(self.get_raw(run_id), policy)
+        return self.get_analysis(run_id)
+
+    def compare(self, baseline_run_id, candidate_run_id, policy=None):
+        if baseline_run_id == candidate_run_id:
+            raise StorageError("Choose two different captures to compare.")
+        baseline = self.get_analysis(baseline_run_id)
+        candidate = self.get_analysis(candidate_run_id)
+        result = compare_analyses(baseline, candidate, policy)
+        result["baseline_analysis_id"] = baseline["analysis_id"]
+        result["candidate_analysis_id"] = candidate["analysis_id"]
+        with self.lock:
+            _write(self.root / "comparisons" / (_key(result["comparison_id"]) + ".json"), canonical_bytes(result))
+        return result
+
+    def get_comparison(self, comparison_id):
+        path = self.root / "comparisons" / (_key(comparison_id) + ".json")
+        if not path.is_file():
+            raise KeyError("Comparison not found.")
+        result = parse_json(path.read_bytes())
+        if result.get("comparison_id") != comparison_id:
+            raise StorageError("Stored comparison identifier mismatch.")
+        if result.get("content_digest") != digest(canonical_bytes({k: v for k, v in result.items() if k != "content_digest"})):
+            raise StorageError("Stored comparison failed integrity verification.")
+        return result
+
+    def export(self, run_id, comparison_id=None):
+        from .reports import render_report
+        with self.lock:
+            comparison = self.get_comparison(comparison_id) if comparison_id else None
+            run_ids = [run_id]
+            if comparison:
+                paired = [comparison["baseline_run_id"], comparison["candidate_run_id"]]
+                if run_id not in paired:
+                    raise StorageError("The comparison does not include this run.")
+                run_ids = paired
+            files = {}
+            captures = []
+            for number, capture_id in enumerate(run_ids):
+                revision = None
+                if comparison:
+                    prefix = "baseline" if number == 0 else "candidate"
+                    revision = comparison.get(prefix + "_analysis_id")
+                analysis = self.get_analysis(capture_id, revision)
+                prefix = "captures/" + str(number + 1)
+                files[prefix + "/capture.json"] = self.get_raw_bytes(capture_id)
+                files[prefix + "/policy.json"] = canonical_bytes(analysis["policy"])
+                files[prefix + "/analysis.json"] = canonical_bytes(analysis)
+                files[prefix + "/report.html"] = render_report(analysis, comparison).encode("utf-8")
+                captures.append({"run_id": capture_id, "path": prefix + "/capture.json",
+                                 "policy_path": prefix + "/policy.json",
+                                 "analysis_path": prefix + "/analysis.json"})
+            if comparison:
+                files["comparison.json"] = canonical_bytes(comparison)
+            files["README.txt"] = ("IPC Casebook portable evidence bundle v1\n\n"
+                "Import this ZIP in the app or use: python -m ipc_casebook replay bundle.zip\n"
+                "The importer validates all member SHA-256 digests and recomputes analyses from original captures.\n"
+                "Digests detect accidental changes; they are not signatures or independent proof of provenance.\n"
+                "Source kinds remain attached to each capture. Synthetic examples are not QNX runtime evidence.\n"
+                "No native execution verification is inferred from a successful replay.\n").encode("utf-8")
+            manifest = {"schema_version": "casebook.bundle.v1", "primary_run_id": run_id,
+                        "captures": captures,
+                        "comparison": {"baseline_run_id": comparison["baseline_run_id"],
+                                       "candidate_run_id": comparison["candidate_run_id"],
+                                       "policy": comparison.get("policy", {})} if comparison else None,
+                        "files": {name: digest(content) for name, content in sorted(files.items())}}
+            files["bundle.json"] = canonical_bytes(manifest)
+            buffer = io.BytesIO()
+            with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
+                for name, content in sorted(files.items()):
+                    info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+                    info.compress_type = zipfile.ZIP_DEFLATED
+                    info.external_attr = (stat.S_IFREG | 0o600) << 16
+                    archive.writestr(info, content)
+            data = buffer.getvalue()
+            if len(data) > MAX_IMPORT_BYTES:
+                raise StorageError("Export exceeds the replay import size limit.")
+            # Every export must also satisfy this release's own replay boundaries.
+            read_bundle(data)
+            export_id = digest(data)
+            _write(self.root / "exports" / (export_id + ".zip"), data)
+            return {"export_id": export_id, "download_url": "/api/v1/exports/" + export_id + "/download",
+                    "sha256": export_id, "bytes": len(data)}
+
+    def get_export(self, export_id):
+        if not isinstance(export_id, str) or len(export_id) != 64 or any(c not in "0123456789abcdef" for c in export_id):
+            raise KeyError("Export not found.")
+        path = self.root / "exports" / (export_id + ".zip")
+        if not path.is_file():
+            raise KeyError("Export not found.")
+        data = path.read_bytes()
+        if digest(data) != export_id:
+            raise StorageError("Stored export failed integrity verification.")
+        return data
+
+    def import_bundle(self, data):
+        manifest, parsed = read_bundle(data)
+        # Preflight every capture before any persistence, including conflicting IDs.
+        with self.lock:
+            seen = set()
+            checked = {}
+            for capture, policy, _ in parsed:
+                analysis = analyze_capture(copy.deepcopy(capture), copy.deepcopy(policy))
+                run_id = analysis["run_id"]
+                if run_id in seen:
+                    raise StorageError("Duplicate capture ID in bundle.")
+                seen.add(run_id)
+                checked[run_id] = analysis
+                if (self._run_dir(run_id) / "metadata.json").exists():
+                    if self._metadata(run_id)["capture_digest"] != digest(canonical_bytes(capture)):
+                        raise StorageError("A bundle run ID conflicts with existing immutable evidence.")
+            pairing = manifest.get("comparison")
+            if pairing:
+                compare_analyses(checked[pairing["baseline_run_id"]], checked[pairing["candidate_run_id"]], pairing.get("policy"))
+            results = [self.import_capture(capture, policy, raw) for capture, policy, raw in parsed]
+            result = next(item for item in results if item["run_id"] == manifest["primary_run_id"])
+            if pairing:
+                if not isinstance(pairing, dict) or not {pairing.get("baseline_run_id"), pairing.get("candidate_run_id")} <= seen:
+                    raise StorageError("Bundle comparison refers to unavailable captures.")
+                comparison = self.compare(pairing["baseline_run_id"], pairing["candidate_run_id"], pairing.get("policy"))
+                result["comparison_id"] = comparison["comparison_id"]
+            result["replayed"] = True
+            result["imported_run_ids"] = [item["run_id"] for item in results]
+            return result
