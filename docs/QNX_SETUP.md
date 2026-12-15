@@ -6,12 +6,14 @@
 
 The host application can analyze and replay its labeled synthetic examples without installing QNX. That is the immediate usable route. Do not relabel those examples as native captures.
 
-## Windows host with an x86-64 QEMU target
+## Windows host with an x86-64 VMware or VirtualBox target
 
 1. Sign in through [QNX Everywhere](https://www.qnx.com/products/everywhere/) and accept and deploy your non-commercial SDP 8.0 license using myQNX License Manager.
-2. Download the Windows installer from the [QNX Software Center](https://www.qnx.com/download/group.html?programid=29178). Use the official [installation guide](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.quickstart/topic/install_host.html) to install SDP 8.0 and initialize its command environment. Choose a drive with sufficient free space for the SDK and target image.
-3. Install the **QNX SDP 8.0 Quick Start Target Image for QEMU** in Software Center. Follow the [QNX target-image guide](https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.target_images/topic/qsti/install.html) and the package's QEMU instructions. Use a supported emulator and restrict development network access to the host and target.
-4. On the target, record `uname -srm`. On the host, run `python scripts/qnx_doctor.py --require-sdk`, inspect the compiler target list, and follow the recorded verification procedure below. Transfer the binary and LF shell scripts without text conversion.
+2. Download the Windows installer from the [QNX Software Center](https://www.qnx.com/download/group.html?programid=29178). Use the official [installation guide](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.quickstart/topic/install_host.html) to install SDP 8.0. Choose a drive with sufficient free space for the SDK and target image. In a Windows command prompt, run the SDK's `qnxsdp-env.bat`.
+3. Use the [QNX VMware quickstart](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.quickstart/topic/create_target_system.html), or generate the VM with `mkqnximage --type=vmware --arch=x86_64 --run` from a new VM directory. QNX also supports an x86-64 VirtualBox target on Windows. Set up its virtual network and DHCP first, then use `--type=vbox`. Keep the development network private. [QNX VM platform and networking reference](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/m/mkqnximage.html)
+4. Find the VM address with `mkqnximage --getip` and confirm SSH connectivity and `uname -srm`. On the host, run `python scripts/qnx_doctor.py --require-sdk`, inspect the compiler target list, and follow the recorded verification procedure below. Transfer the binary and LF shell scripts without text conversion.
+
+For QEMU, use the supported Ubuntu 22.04 or 24.04 host route. [QNX Quick Start Target Image for QEMU](https://qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.target_images/topic/qsti_qemu/about.html)
 
 ## Deliberate implementation scope
 
