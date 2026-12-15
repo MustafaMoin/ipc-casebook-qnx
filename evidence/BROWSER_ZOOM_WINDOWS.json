@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "kind": "Chrome built-in site zoom",
+  "utc": "2026-12-15T16:14:21.393890+00:00",
+  "data": "synthetic",
+  "before": {
+    "width": 1280,
+    "scale": 1
+  },
+  "zoom_200_percent": {
+    "width": 640,
+    "scale": 2,
+    "cssZoom": "1"
+  },
+  "checks": [
+    "Chrome's built-in page zoom applied at 200% with no application CSS zoom",
+    "At 200% zoom the investigation fits horizontally and keyboard evidence inspection returns focus",
+    "Generated HTML report downloads at native 200% zoom",
+    "Incompatible synthetic workload remains inconclusive with no horizontal page overflow"
+  ],
+  "browser_errors": [],
+  "tested_application_commit": "d244318d6718609b157576b2eb48b36712656617"
+}

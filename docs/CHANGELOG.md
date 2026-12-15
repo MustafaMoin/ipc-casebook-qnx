@@ -2,7 +2,7 @@
 
 ## Windows release verification
 
-- Verified the application in Chrome on Windows and reviewed screenshots at desktop, tablet and phone widths.
+- Verified the application in Chrome on Windows and reviewed screenshots at desktop, tablet and phone widths. Verified evidence inspection, a report download and an inconclusive comparison at Chrome's built-in 200% zoom.
 - Added a keyboard-accessible link from findings to the evidence note. Long labels fit the phone view and remain available in the manifest.
 - Preserved Unix line endings for QNX scripts transferred from Windows.
 - Kept the portable queue's signal-to-thread test active on MinGW and added a `--no-open` launcher option for repeatable host checks.

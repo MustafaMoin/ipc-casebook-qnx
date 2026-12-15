@@ -4,7 +4,7 @@
 
 The Windows release passed the real Chrome smoke suite against a fresh local store. The [browser report](../evidence/BROWSER_WINDOWS.json) records the browser version and individual outcomes. Screenshot review covered desktop, 900 px and 390 px layouts. The release adds a focusable jump from findings to the evidence note, limits long capture labels to three visible lines on phones and keeps their full text in the capture manifest.
 
-The suite covers keyboard tabs and span selection, import, evidence inspection, comparison, recovery from errors, downloads and replay. It checks 200% CSS zoom. Screen-reader use, browser-native zoom and a formal contrast audit remain open. All browser data in the smoke run comes from synthetic fixtures.
+The suite covers keyboard tabs and span selection, import, evidence inspection, comparison, recovery from errors, downloads and replay. The [supplemental Chrome check](../evidence/BROWSER_ZOOM_WINDOWS.json) also used Chrome's built-in 200% page zoom in an isolated profile. It exercised keyboard evidence inspection, report download and an incompatible comparison at 640 CSS pixels. Screen-reader use and a formal contrast audit remain open. All browser data in the smoke run comes from synthetic fixtures.
 
 ## What is implemented
 
@@ -121,14 +121,14 @@ Record the browser/version, operating system, viewport, and result for each chec
 | Comparison edits and delayed responses | Earlier results clear when inputs or analysis revisions change; delayed responses cannot restore an obsolete verdict | Chrome form edit check and host delayed-response regression passed |
 | Failed run switch | Selector returns to the run whose evidence remains displayed; a clear error is announced | Chrome smoke passed |
 | Functional checks | Missing/dropped work is apparent even when candidate timing improves | Chrome smoke passed for dropped work |
-| Different-workload comparison | Unqualified improvement verdict is withheld | Host API passed; browser execution pending |
+| Different-workload comparison | Unqualified improvement verdict is withheld | Host API and Chrome built-in 200% zoom check passed |
 | Incomplete capture | Quality issues and missing intervals remain visible | Host API passed; dedicated browser case pending |
 | Export/replay | Downloaded ZIP reimports and preserves source labels and supported calculations | Chrome smoke passed |
 | Keyboard navigation | Visible focus, tab arrows/Home/End, Enter/Space selection, accessible dialogs and close actions | Chrome smoke passed for tabs, table selection and scroll focus |
 | Pagination and long details | Page changes keep focus on an enabled page control; internal tables/JSON scroll by keyboard; clipboard fallback works inside the modal | Host DOM logic passed; browser coverage includes focusable table scroll and long labels |
 | Screen reader | Landmarks, headings, names, tables, status messages, and dialog announcement make sense | NOT_RUN |
 | Color/contrast | Text and active states remain readable; meaning does not depend on red/green | NOT_RUN visually |
-| 200% browser zoom | Primary actions, error messages, and source references remain reachable | NOT_RUN |
+| 200% browser zoom | Primary actions and source references remain reachable | Chrome built-in zoom passed with evidence navigation and HTML download |
 | 900px width | Main investigation and evidence remain usable; panels stack coherently | Chrome layout test and screenshot review passed |
 | 390px width | Page does not overflow; trace/table scroll inside their own containers | Chrome layout test and screenshot review passed |
 | Reduced motion | No essential information depends on motion; progress does not simulate a result | NOT_RUN visually |

@@ -16,7 +16,7 @@ AC14,P0,Source visibility,Synthetic/replay/actual labels remain visible,UI workf
 AC15,P0,Evidence navigation,Finding opens cited original records within two interactions,UI workflow record,UI engineer,PASS,"Chrome verified finding selection, evidence-note jump and original JSON pointer inspection."
 AC16,P0,Timeline semantics,App intervals never labeled exact kernel states,UI content review,Reviewer,PASS,Static content review; app interval and linked background semantics explicit.
 AC17,P0,Accessibility,Keyboard workflow and equivalent timeline table usable,Keyboard checklist,UI engineer,PARTIAL,"Chrome keyboard test passed for work-area tabs, span selection, named scroll region and evidence-note focus. Screen reader and full manual audit pending."
-AC18,P0,Responsive states,Essential controls remain at 900px and 200 percent zoom,Browser review,UI engineer,PARTIAL,Chrome passed 1440/900/390 px and 200% CSS zoom emulation. Browser-native 200% zoom pending.
+AC18,P0,Responsive states,Essential controls remain at 900px and 200 percent zoom,Browser review,UI engineer,PASS,"Chrome passed 1440/900/390 px, CSS zoom emulation and built-in 200% zoom with keyboard evidence, report download and comparison. See evidence/BROWSER_ZOOM_WINDOWS.json."
 AC19,P0,Comparability,Changed workload/missing metadata prevents unqualified improvement,Comparison fixtures,Core engineer,PASS,tests/test_engine.py ComparisonTests
 AC20,P0,Statistics,Sample counts and predeclared method shown; zero baseline safe,Metric fixture output,Core engineer,PASS,tests/test_engine.py p95/sample/zero-baseline/median tests
 AC21,P0,Correct responses,Faster wrong response fails functional check,Response comparison,Core engineer,PASS,tests/test_engine.py FunctionalTests and ComparisonTests
