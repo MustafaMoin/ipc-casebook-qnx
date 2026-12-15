@@ -1,0 +1,1337 @@
+{
+  "recorded_at_utc": "2026-12-15T17:34:17.397621+00:00",
+  "data": "synthetic",
+  "manual_screen_reader": "NOT_RUN",
+  "states": [
+    {
+      "name": "empty workspace",
+      "passed_rules": 21,
+      "violations": [],
+      "needs_review": [],
+      "supplemental_contrast": []
+    },
+    {
+      "name": "example catalog dialog",
+      "passed_rules": 14,
+      "violations": [],
+      "needs_review": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#dialogCloseButton"
+              ],
+              "explanation": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+              "checks": [
+                {
+                  "id": "label-content-name-mismatch",
+                  "data": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supplemental_contrast": [
+        {
+          "target": "dialogCloseButton",
+          "foreground": "rgb(23, 43, 36)",
+          "background": "rgb(252, 252, 248)",
+          "ratio": 14.51,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "investigation",
+      "passed_rules": 34,
+      "violations": [],
+      "needs_review": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#refreshRunsButton > span[aria-hidden=\"true\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element content contains only non-text characters",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "messageKey": "nonBmp"
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[x=\"181\"][text-anchor=\"start\"][y=\"26\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "7.5pt (10px)",
+                    "fontWeight": "normal",
+                    "messageKey": "imgNode",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[x=\"354.5\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "7.5pt (10px)",
+                    "fontWeight": "normal",
+                    "messageKey": "imgNode",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[x=\"528\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "7.5pt (10px)",
+                    "fontWeight": "normal",
+                    "messageKey": "imgNode",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[x=\"701.5\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "7.5pt (10px)",
+                    "fontWeight": "normal",
+                    "messageKey": "imgNode",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[x=\"875\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "7.5pt (10px)",
+                    "fontWeight": "normal",
+                    "messageKey": "imgNode",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[x=\"345.726768\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "6.8pt (9px)",
+                    "fontWeight": "normal",
+                    "messageKey": "imgNode",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[y=\"82\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "8.3pt (11px)",
+                    "fontWeight": "normal",
+                    "messageKey": "imgNode",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[y=\"98\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "6.8pt (9px)",
+                    "fontWeight": "normal",
+                    "messageKey": "imgNode",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[x=\"191\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "7.5pt (10px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgOverlap",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[y=\"134\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "8.3pt (11px)",
+                    "fontWeight": "normal",
+                    "messageKey": "imgNode",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[y=\"150\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "6.8pt (9px)",
+                    "fontWeight": "normal",
+                    "messageKey": "imgNode",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[x=\"194.15423\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "7.5pt (10px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgOverlap",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[y=\"202\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "6.8pt (9px)",
+                    "fontWeight": "normal",
+                    "messageKey": "imgNode",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#dismissNotice"
+              ],
+              "explanation": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+              "checks": [
+                {
+                  "id": "label-content-name-mismatch",
+                  "data": null
+                }
+              ]
+            },
+            {
+              "target": [
+                "#refreshRunsButton"
+              ],
+              "explanation": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+              "checks": [
+                {
+                  "id": "label-content-name-mismatch",
+                  "data": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supplemental_contrast": [
+        {
+          "target": "0 ns",
+          "foreground": "rgb(180, 197, 181)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.81,
+          "pass": true
+        },
+        {
+          "target": "11 ms",
+          "foreground": "rgb(180, 197, 181)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.81,
+          "pass": true
+        },
+        {
+          "target": "22 ms",
+          "foreground": "rgb(180, 197, 181)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.81,
+          "pass": true
+        },
+        {
+          "target": "33 ms",
+          "foreground": "rgb(180, 197, 181)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.81,
+          "pass": true
+        },
+        {
+          "target": "44 ms",
+          "foreground": "rgb(180, 197, 181)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.81,
+          "pass": true
+        },
+        {
+          "target": "10 ms client budget",
+          "foreground": "rgb(233, 196, 137)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 9.66,
+          "pass": true
+        },
+        {
+          "target": "request-client",
+          "foreground": "rgb(238, 244, 232)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 14.24,
+          "pass": true
+        },
+        {
+          "target": "control.request",
+          "foreground": "rgb(174, 191, 175)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.26,
+          "pass": true
+        },
+        {
+          "target": "44 ms",
+          "foreground": "rgb(20, 41, 28)",
+          "background": "rgb(224, 189, 131)",
+          "ratio": 8.64,
+          "pass": true
+        },
+        {
+          "target": "controller-service",
+          "foreground": "rgb(238, 244, 232)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 14.24,
+          "pass": true
+        },
+        {
+          "target": "telemetry.write",
+          "foreground": "rgb(174, 191, 175)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.26,
+          "pass": true
+        },
+        {
+          "target": "43.5 ms",
+          "foreground": "rgb(20, 41, 28)",
+          "background": "rgb(115, 151, 130)",
+          "ratio": 4.75,
+          "pass": true
+        },
+        {
+          "target": "Relative capture timestamps \u00b7 inspect source and clock validation",
+          "foreground": "rgb(165, 185, 167)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 7.67,
+          "pass": true
+        },
+        {
+          "target": "refreshRunsButton",
+          "foreground": "rgb(23, 43, 36)",
+          "background": "rgb(252, 252, 248)",
+          "ratio": 14.51,
+          "pass": true
+        },
+        {
+          "target": "dismissNotice",
+          "foreground": "rgb(37, 78, 53)",
+          "background": "rgb(226, 237, 224)",
+          "ratio": 7.85,
+          "pass": true
+        },
+        {
+          "target": "tabInvestigate",
+          "foreground": "rgb(7, 94, 69)",
+          "background": "rgb(214, 232, 219)",
+          "ratio": 6.09,
+          "pass": true
+        },
+        {
+          "target": "tabCompare",
+          "foreground": "rgb(82, 99, 90)",
+          "background": "rgb(243, 243, 236)",
+          "ratio": 5.73,
+          "pass": true
+        },
+        {
+          "target": "tabEvidence",
+          "foreground": "rgb(82, 99, 90)",
+          "background": "rgb(243, 243, 236)",
+          "ratio": 5.73,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "original record dialog",
+      "passed_rules": 17,
+      "violations": [],
+      "needs_review": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#dialogCloseButton"
+              ],
+              "explanation": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+              "checks": [
+                {
+                  "id": "label-content-name-mismatch",
+                  "data": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supplemental_contrast": [
+        {
+          "target": "0 ns",
+          "foreground": "rgb(180, 197, 181)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.81,
+          "pass": true
+        },
+        {
+          "target": "11 ms",
+          "foreground": "rgb(180, 197, 181)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.81,
+          "pass": true
+        },
+        {
+          "target": "22 ms",
+          "foreground": "rgb(180, 197, 181)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.81,
+          "pass": true
+        },
+        {
+          "target": "33 ms",
+          "foreground": "rgb(180, 197, 181)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.81,
+          "pass": true
+        },
+        {
+          "target": "44 ms",
+          "foreground": "rgb(180, 197, 181)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.81,
+          "pass": true
+        },
+        {
+          "target": "10 ms client budget",
+          "foreground": "rgb(233, 196, 137)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 9.66,
+          "pass": true
+        },
+        {
+          "target": "request-client",
+          "foreground": "rgb(238, 244, 232)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 14.24,
+          "pass": true
+        },
+        {
+          "target": "control.request",
+          "foreground": "rgb(174, 191, 175)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.26,
+          "pass": true
+        },
+        {
+          "target": "44 ms",
+          "foreground": "rgb(20, 41, 28)",
+          "background": "rgb(224, 189, 131)",
+          "ratio": 8.64,
+          "pass": true
+        },
+        {
+          "target": "controller-service",
+          "foreground": "rgb(238, 244, 232)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 14.24,
+          "pass": true
+        },
+        {
+          "target": "telemetry.write",
+          "foreground": "rgb(174, 191, 175)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.26,
+          "pass": true
+        },
+        {
+          "target": "43.5 ms",
+          "foreground": "rgb(20, 41, 28)",
+          "background": "rgb(115, 151, 130)",
+          "ratio": 4.75,
+          "pass": true
+        },
+        {
+          "target": "Relative capture timestamps \u00b7 inspect source and clock validation",
+          "foreground": "rgb(165, 185, 167)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 7.67,
+          "pass": true
+        },
+        {
+          "target": "refreshRunsButton",
+          "foreground": "rgb(23, 43, 36)",
+          "background": "rgb(252, 252, 248)",
+          "ratio": 14.51,
+          "pass": true
+        },
+        {
+          "target": "dismissNotice",
+          "foreground": "rgb(37, 78, 53)",
+          "background": "rgb(226, 237, 224)",
+          "ratio": 7.85,
+          "pass": true
+        },
+        {
+          "target": "dialogCloseButton",
+          "foreground": "rgb(23, 43, 36)",
+          "background": "rgb(252, 252, 248)",
+          "ratio": 14.51,
+          "pass": true
+        },
+        {
+          "target": "tabInvestigate",
+          "foreground": "rgb(7, 94, 69)",
+          "background": "rgb(214, 232, 219)",
+          "ratio": 6.09,
+          "pass": true
+        },
+        {
+          "target": "tabCompare",
+          "foreground": "rgb(82, 99, 90)",
+          "background": "rgb(243, 243, 236)",
+          "ratio": 5.73,
+          "pass": true
+        },
+        {
+          "target": "tabEvidence",
+          "foreground": "rgb(82, 99, 90)",
+          "background": "rgb(243, 243, 236)",
+          "ratio": 5.73,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "passing comparison",
+      "passed_rules": 30,
+      "violations": [],
+      "needs_review": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#refreshRunsButton > span[aria-hidden=\"true\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element content contains only non-text characters",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "messageKey": "nonBmp"
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                ".comparison-arrow"
+              ],
+              "explanation": "Fix any of the following:\n  Element content contains only non-text characters",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "messageKey": "nonBmp"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#refreshRunsButton"
+              ],
+              "explanation": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+              "checks": [
+                {
+                  "id": "label-content-name-mismatch",
+                  "data": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supplemental_contrast": [
+        {
+          "target": "refreshRunsButton",
+          "foreground": "rgb(23, 43, 36)",
+          "background": "rgb(252, 252, 248)",
+          "ratio": 14.51,
+          "pass": true
+        },
+        {
+          "target": "tabInvestigate",
+          "foreground": "rgb(82, 99, 90)",
+          "background": "rgb(243, 243, 236)",
+          "ratio": 5.73,
+          "pass": true
+        },
+        {
+          "target": "tabCompare",
+          "foreground": "rgb(7, 94, 69)",
+          "background": "rgb(214, 232, 219)",
+          "ratio": 6.09,
+          "pass": true
+        },
+        {
+          "target": "tabEvidence",
+          "foreground": "rgb(82, 99, 90)",
+          "background": "rgb(243, 243, 236)",
+          "ratio": 5.73,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "failed comparison",
+      "passed_rules": 30,
+      "violations": [],
+      "needs_review": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#refreshRunsButton > span[aria-hidden=\"true\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element content contains only non-text characters",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "messageKey": "nonBmp"
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                ".comparison-arrow"
+              ],
+              "explanation": "Fix any of the following:\n  Element content contains only non-text characters",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "messageKey": "nonBmp"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#refreshRunsButton"
+              ],
+              "explanation": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+              "checks": [
+                {
+                  "id": "label-content-name-mismatch",
+                  "data": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supplemental_contrast": [
+        {
+          "target": "refreshRunsButton",
+          "foreground": "rgb(23, 43, 36)",
+          "background": "rgb(252, 252, 248)",
+          "ratio": 14.51,
+          "pass": true
+        },
+        {
+          "target": "tabInvestigate",
+          "foreground": "rgb(82, 99, 90)",
+          "background": "rgb(243, 243, 236)",
+          "ratio": 5.73,
+          "pass": true
+        },
+        {
+          "target": "tabCompare",
+          "foreground": "rgb(7, 94, 69)",
+          "background": "rgb(214, 232, 219)",
+          "ratio": 6.09,
+          "pass": true
+        },
+        {
+          "target": "tabEvidence",
+          "foreground": "rgb(82, 99, 90)",
+          "background": "rgb(243, 243, 236)",
+          "ratio": 5.73,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "evidence package",
+      "passed_rules": 30,
+      "violations": [],
+      "needs_review": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#refreshRunsButton > span[aria-hidden=\"true\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element content contains only non-text characters",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "messageKey": "nonBmp"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#refreshRunsButton"
+              ],
+              "explanation": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+              "checks": [
+                {
+                  "id": "label-content-name-mismatch",
+                  "data": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supplemental_contrast": [
+        {
+          "target": "refreshRunsButton",
+          "foreground": "rgb(23, 43, 36)",
+          "background": "rgb(252, 252, 248)",
+          "ratio": 14.51,
+          "pass": true
+        },
+        {
+          "target": "tabInvestigate",
+          "foreground": "rgb(82, 99, 90)",
+          "background": "rgb(243, 243, 236)",
+          "ratio": 5.73,
+          "pass": true
+        },
+        {
+          "target": "tabCompare",
+          "foreground": "rgb(82, 99, 90)",
+          "background": "rgb(243, 243, 236)",
+          "ratio": 5.73,
+          "pass": true
+        },
+        {
+          "target": "tabEvidence",
+          "foreground": "rgb(7, 94, 69)",
+          "background": "rgb(214, 232, 219)",
+          "ratio": 6.09,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "incomplete investigation at 390 px",
+      "passed_rules": 35,
+      "violations": [],
+      "needs_review": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#refreshRunsButton > span[aria-hidden=\"true\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element content contains only non-text characters",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "messageKey": "nonBmp"
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[x=\"181\"][text-anchor=\"start\"][y=\"26\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "7.5pt (10px)",
+                    "fontWeight": "normal",
+                    "messageKey": "imgNode",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[x=\"354.5\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "7.5pt (10px)",
+                    "fontWeight": "normal",
+                    "messageKey": "imgNode",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[y=\"82\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "8.3pt (11px)",
+                    "fontWeight": "normal",
+                    "messageKey": "imgNode",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[y=\"98\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "6.8pt (9px)",
+                    "fontWeight": "normal",
+                    "messageKey": "imgNode",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[x=\"224\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "7.5pt (10px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgOverlap",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[y=\"134\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "8.3pt (11px)",
+                    "fontWeight": "normal",
+                    "messageKey": "imgNode",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[y=\"150\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "6.8pt (9px)",
+                    "fontWeight": "normal",
+                    "messageKey": "imgNode",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[x=\"254.090846\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "7.5pt (10px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgOverlap",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                "text[y=\"202\"]"
+              ],
+              "explanation": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": null,
+                    "bgColor": null,
+                    "contrastRatio": 0,
+                    "fontSize": "6.8pt (9px)",
+                    "fontWeight": "normal",
+                    "messageKey": "imgNode",
+                    "expectedContrastRatio": "4.5:1",
+                    "shadowColor": null,
+                    "colorParse": null
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#dismissNotice"
+              ],
+              "explanation": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+              "checks": [
+                {
+                  "id": "label-content-name-mismatch",
+                  "data": null
+                }
+              ]
+            },
+            {
+              "target": [
+                "#refreshRunsButton"
+              ],
+              "explanation": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+              "checks": [
+                {
+                  "id": "label-content-name-mismatch",
+                  "data": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supplemental_contrast": [
+        {
+          "target": "0 ns",
+          "foreground": "rgb(180, 197, 181)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.81,
+          "pass": true
+        },
+        {
+          "target": "550 \u00b5s",
+          "foreground": "rgb(180, 197, 181)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.81,
+          "pass": true
+        },
+        {
+          "target": "1.1 ms",
+          "foreground": "rgb(180, 197, 181)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.81,
+          "pass": true
+        },
+        {
+          "target": "1.65 ms",
+          "foreground": "rgb(180, 197, 181)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.81,
+          "pass": true
+        },
+        {
+          "target": "2.2 ms",
+          "foreground": "rgb(180, 197, 181)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.81,
+          "pass": true
+        },
+        {
+          "target": "request-client",
+          "foreground": "rgb(238, 244, 232)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 14.24,
+          "pass": true
+        },
+        {
+          "target": "control.request",
+          "foreground": "rgb(174, 191, 175)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.26,
+          "pass": true
+        },
+        {
+          "target": "end missing",
+          "foreground": "rgb(200, 214, 199)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 10.56,
+          "pass": true
+        },
+        {
+          "target": "controller-service",
+          "foreground": "rgb(238, 244, 232)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 14.24,
+          "pass": true
+        },
+        {
+          "target": "telemetry.write",
+          "foreground": "rgb(174, 191, 175)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 8.26,
+          "pass": true
+        },
+        {
+          "target": "2 ms",
+          "foreground": "rgb(20, 41, 28)",
+          "background": "rgb(115, 151, 130)",
+          "ratio": 4.75,
+          "pass": true
+        },
+        {
+          "target": "Relative capture timestamps \u00b7 inspect source and clock validation",
+          "foreground": "rgb(165, 185, 167)",
+          "background": "rgb(21, 37, 31)",
+          "ratio": 7.67,
+          "pass": true
+        },
+        {
+          "target": "refreshRunsButton",
+          "foreground": "rgb(23, 43, 36)",
+          "background": "rgb(252, 252, 248)",
+          "ratio": 14.51,
+          "pass": true
+        },
+        {
+          "target": "dismissNotice",
+          "foreground": "rgb(37, 78, 53)",
+          "background": "rgb(226, 237, 224)",
+          "ratio": 7.85,
+          "pass": true
+        },
+        {
+          "target": "tabInvestigate",
+          "foreground": "rgb(7, 94, 69)",
+          "background": "rgb(214, 232, 219)",
+          "ratio": 6.09,
+          "pass": true
+        },
+        {
+          "target": "tabCompare",
+          "foreground": "rgb(82, 99, 90)",
+          "background": "rgb(243, 243, 236)",
+          "ratio": 5.73,
+          "pass": true
+        },
+        {
+          "target": "tabEvidence",
+          "foreground": "rgb(82, 99, 90)",
+          "background": "rgb(243, 243, 236)",
+          "ratio": 5.73,
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "browser": "158.0.8127.108",
+  "axe_version": "4.14.1",
+  "accessibility_tree": "PASS",
+  "status": "PASS",
+  "tested_source_sha256": "9690207a523d0e1ed73c5e7637eaf4dfdfab1a7f2d560952ebdd94fee190d803"
+}

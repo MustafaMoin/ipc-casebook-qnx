@@ -4,6 +4,7 @@
 
 - Verified the application in Chrome on Windows and reviewed screenshots at desktop, tablet and phone widths. Verified evidence inspection, a report download and an inconclusive comparison at Chrome's built-in 200% zoom.
 - Added a keyboard-accessible link from findings to the evidence note. Long labels fit the phone view and remain available in the manifest.
+- Matched incomplete timeline labels to accessible names, exposed named scroll regions for the timeline and JSON previews, and verified contrast in the live Chrome interface.
 - Preserved Unix line endings for QNX scripts transferred from Windows.
 - Kept the portable queue's signal-to-thread test active on MinGW and added a `--no-open` launcher option for repeatable host checks.
 - Kept unusually compressible original evidence exportable and replayable within the existing ZIP limits.

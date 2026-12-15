@@ -187,7 +187,7 @@ test_unverified_pair_does_not_become_a_complete_visual_interval (tests.test_ui_s
 test_scrolling_regions_and_policy_errors_have_accessible_targets (tests.test_ui_static.UIStaticTests.test_scrolling_regions_and_policy_errors_have_accessible_targets) ... ok
 
 ----------------------------------------------------------------------
-Ran 187 tests in 118.730s
+Ran 187 tests in 119.238s
 
 OK (skipped=3)
 
@@ -205,7 +205,7 @@ STATIC CHECKS
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.422,
+    "seconds": 0.437,
     "output": ""
   },
   {
@@ -226,7 +226,7 @@ STATIC CHECKS
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.203,
+    "seconds": 0.234,
     "output": ""
   },
   {
@@ -237,7 +237,7 @@ STATIC CHECKS
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.156,
+    "seconds": 0.157,
     "output": ""
   },
   {
@@ -248,7 +248,7 @@ STATIC CHECKS
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.141,
+    "seconds": 0.14,
     "output": ""
   },
   {

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "recorded_at_utc": "2026-12-15T17:34:23.5742831Z",
+  "platform": "Windows 11 x64",
+  "hypervisor": "Oracle VirtualBox",
+  "version": "7.1.12r169651",
+  "host_only_adapter": "Present",
+  "private_dhcp": "Enabled and verified",
+  "qnx_target": "Unavailable pending licensed SDP 8.0",
+  "qnx_runtime_verified": false,
+  "diskless_x86_64_host_probe": "PASS",
+  "probe_scope": "Disposable empty x86-64 virtual machine. No guest OS or QNX image."
+}

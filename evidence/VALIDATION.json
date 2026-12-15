@@ -1,8 +1,8 @@
 {
   "schema_version": "casebook.validation.v1",
   "product_version": "0.2.0",
-  "recorded_at_utc": "2026-12-15T16:22:40.129971+00:00",
-  "recorded_at_pakistan": "2026-12-15T21:22:40.129971+05:00",
+  "recorded_at_utc": "2026-12-15T17:38:04.675624+00:00",
+  "recorded_at_pakistan": "2026-12-15T22:38:04.675624+05:00",
   "environment": {
     "python": "3.12.3",
     "system": "Windows",
@@ -10,7 +10,7 @@
     "runtime_dependencies": "Python standard library only",
     "cc_available": false
   },
-  "source_sha256": "d9a51c3c85cbfb45b142f6c8bc0380a728bc88efbcf7e7a6f4d4d9a9cf1201c1",
+  "source_sha256": "9690207a523d0e1ed73c5e7637eaf4dfdfab1a7f2d560952ebdd94fee190d803",
   "source_files": [
     {
       "path": "ipc_casebook/__init__.py",
@@ -42,15 +42,15 @@
     },
     {
       "path": "ipc_casebook/static/app.js",
-      "sha256": "2c40673a5d482f3e6745eec8a034a6aa6c925addca3644e015a121cf973077ca"
+      "sha256": "bdc0acbb7681df2630c45357946c512cbf9220b6412512e8ae39e92b6107fb09"
     },
     {
       "path": "ipc_casebook/static/index.html",
-      "sha256": "469246c1467ded782801a83c0f81348ce1b0bebb4f01702ec49fbd518e54d141"
+      "sha256": "632e448c708f6c625b92bb3fb164107eb1b183b4addb27aed68351893211301d"
     },
     {
       "path": "ipc_casebook/static/style.css",
-      "sha256": "7f7e0e4894a1530ed13169c018ab896859c8db6ac666138624bd13fe7368b8fe"
+      "sha256": "7d26ec7b6770d7a44b0ee57c17837f0d9d39e40dc407a86878c418a125574b59"
     },
     {
       "path": "ipc_casebook/storage.py",
@@ -90,7 +90,7 @@
     },
     {
       "path": "scripts/browser_smoke.py",
-      "sha256": "67a2bbaf5afefaf6c12cf7a184e17b286c37cb45434dea30948d889bedac5ab9"
+      "sha256": "3ace40b607d723fe1e27d2111622b056185e630644811a954dae821207cc04a6"
     },
     {
       "path": "scripts/build_demo_evidence.py",
@@ -170,7 +170,7 @@
     },
     {
       "path": "tests/test_ui_static.py",
-      "sha256": "f4dc8254c8bef300a54857bd7d1787f8ed10d3fc2e3e38e39c3fc10e9062d672"
+      "sha256": "099a994a06d183f3e6c3d7673cc5dc772a6c32c3246fd9aeffc2aced536c64f6"
     }
   ],
   "automated_host_tests": {
@@ -180,7 +180,7 @@
     "failed": 0,
     "errors": 0,
     "skipped": 3,
-    "seconds": 121.438,
+    "seconds": 121.766,
     "cases": [
       {
         "id": "tests.test_api.APITests.test_01_session_security_and_loopback_health",
@@ -948,7 +948,7 @@
       ],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.422,
+      "seconds": 0.437,
       "output": ""
     },
     {
@@ -969,7 +969,7 @@
       ],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.203,
+      "seconds": 0.234,
       "output": ""
     },
     {
@@ -980,7 +980,7 @@
       ],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.156,
+      "seconds": 0.157,
       "output": ""
     },
     {
@@ -991,7 +991,7 @@
       ],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.141,
+      "seconds": 0.14,
       "output": ""
     },
     {

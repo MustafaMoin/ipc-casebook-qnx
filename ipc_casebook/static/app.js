@@ -482,10 +482,14 @@
         const isRoot = same(span.span_id, request.span_id);
         const background = isBackgroundSpan(span, request);
         const label = span.process_name || span.producer_id || span.span_id;
+        const intervalText = start === null ? 'start timestamp unavailable'
+          : complete ? formatNs(span.duration_ns)
+          : end === null ? 'end missing'
+          : end < start ? 'invalid interval' : 'pair not verified';
         chart.append(svg('text', { x: 12, y: y + 11, fill: '#eef4e8', 'font-size': 11, 'font-family': 'system-ui,sans-serif' }, truncate(label, 25)));
         chart.append(svg('text', { x: 12, y: y + 27, fill: background ? '#c9bee7' : '#aebfaf', 'font-size': 9, 'font-family': 'ui-monospace,monospace' }, truncate((background ? 'DEFERRED · ' : '') + (span.operation || span.span_id), 25)));
         chart.append(svg('line', { x1: left, y1: y + 39, x2: right, y2: y + 39, stroke: '#31473b', 'stroke-dasharray': '2 6' }));
-        const group = svg('g', { class: 'span-hit', role: 'button', tabindex: 0, 'data-relation': background ? 'background' : isRoot ? 'request' : 'nested', 'data-interval': complete ? 'complete' : 'unverified', 'aria-pressed': str(selected), 'aria-label': str(label) + ', ' + (background ? 'linked background work, ' : '') + (span.operation || 'span') + ', ' + formatNs(span.duration_ns) + ', ' + human(span.status) + '. Select evidence.' });
+        const group = svg('g', { class: 'span-hit', role: 'button', tabindex: 0, 'data-relation': background ? 'background' : isRoot ? 'request' : 'nested', 'data-interval': complete ? 'complete' : 'unverified', 'aria-pressed': str(selected), 'aria-label': str(label) + ', ' + (background ? 'linked background work, ' : '') + (span.operation || 'span') + ', ' + intervalText + ', ' + human(span.status) + '. Select evidence.' });
         group.append(svg('title', {}, str(span.span_id) + ': ' + str(span.duration_ns ?? 'unknown') + ' ns; ' + human(span.status)));
         group.append(svg('rect', { x: left - 5, y: y - 7, width: right - left + 45, height: 41, rx: 5, class: 'span-focus-ring' }));
         if (start !== null) {
@@ -494,11 +498,10 @@
           const barWidth = Math.max(4, endX - startX);
           const fill = !complete ? '#a88e67' : selected ? '#e0bd83' : background ? '#aaa1c4' : isRoot ? '#bad4be' : '#739782';
           group.append(svg('rect', { x: startX, y: y - 2, width: barWidth, height: 29, rx: 4, fill, stroke: selected ? '#fff0c8' : !complete ? '#e1bc80' : background ? '#d6c8f2' : 'none', 'stroke-width': selected ? 1.8 : 1.2, 'stroke-dasharray': !complete || background ? '4 3' : '', class: 'span-bar' }));
-          const labelText = complete ? formatNs(span.duration_ns) : end === null ? 'end missing' : end < start ? 'invalid interval' : 'pair not verified';
           const fitsInside = barWidth > 100;
           const labelX = fitsInside ? startX + 10 : Math.min(endX + 8, right + 5);
-          group.append(svg('text', { x: labelX, y: y + 17, fill: fitsInside ? '#14291c' : '#c8d6c7', 'font-family': 'ui-monospace,monospace', 'font-size': 10 }, labelText));
-        } else group.append(svg('text', { x: left, y: y + 17, fill: '#e1bd86', 'font-size': 10, 'font-family': 'ui-monospace,monospace' }, 'start timestamp unavailable'));
+          group.append(svg('text', { x: labelX, y: y + 17, fill: fitsInside ? '#14291c' : '#c8d6c7', 'font-family': 'ui-monospace,monospace', 'font-size': 10 }, intervalText));
+        } else group.append(svg('text', { x: left, y: y + 17, fill: '#e1bd86', 'font-size': 10, 'font-family': 'ui-monospace,monospace' }, intervalText));
         const choose = () => selectSpan(span.span_id);
         group.addEventListener('click', choose);
         group.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(); $('timelineHost').querySelector('[aria-pressed="true"]')?.focus(); } });
@@ -739,7 +742,9 @@
   function closeDialog() { $('detailsDialog').close(); }
   function jsonPreview(text, label) {
     const preview = node('pre', '', text);
-    preview.tabIndex = 0; preview.setAttribute('aria-label', label + ' JSON');
+    preview.tabIndex = 0;
+    preview.setAttribute('role', 'region');
+    preview.setAttribute('aria-label', label + ' JSON');
     return preview;
   }
   function jsonSection(title, value) {

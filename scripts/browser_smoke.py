@@ -95,6 +95,7 @@ def main(argv=None):
 
                 baseline_id = open_example("Slow synchronous telemetry")
                 expect(page.locator("#timelineHost svg")).to_be_visible()
+                expect(page.get_by_role("region", name="Scrollable application span timeline")).to_be_visible()
                 expect(page.locator("#analysisStats .stat").filter(has_text="Budget misses").locator("strong")).to_have_text("3")
                 page.screenshot(path=str(artifacts / "investigate-desktop.png"), full_page=True)
                 passed("Baseline fixture is analyzed, labeled synthetic, and drawn from API data")
@@ -104,6 +105,7 @@ def main(argv=None):
                 expect(page.locator("#evidenceRailTitle")).to_be_focused()
                 page.locator("#evidenceContent .evidence-event-button").first.click()
                 expect(page.get_by_role("heading", name="Original captured record", exact=True)).to_be_visible()
+                expect(page.get_by_role("region", name="Original captured record JSON")).to_be_visible()
                 expect(page.locator("#dialogBody")).to_contain_text("casebook.capture.v1")
                 expect(page.locator("#dialogBody")).to_contain_text("/events/")
                 page.locator("#dialogCloseButton").click()

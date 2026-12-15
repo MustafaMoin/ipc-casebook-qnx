@@ -262,6 +262,8 @@ ui.setAnalysis(payload.unverified); ui.selectRequest(request.request_id);
 const interval = $('timelineHost').querySelector('[aria-pressed="true"]');
 assert.equal(interval.getAttribute('data-interval'), 'unverified');
 assert.match(interval.textContent, /pair not verified/);
+assert.match(interval.getAttribute('aria-label'), /pair not verified/);
+assert.equal($('timelineHost').getAttribute('role'), 'region');
 assert.equal($('timelineHost').querySelector('svg').getAttribute('role'), 'group');
 assert.ok(interval.querySelector('.span-focus-ring'));
 assert.match($('spanTableBody').textContent, /Not reported/);
