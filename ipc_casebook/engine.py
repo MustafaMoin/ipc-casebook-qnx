@@ -17,11 +17,12 @@ import re
 from typing import Any
 
 
-ENGINE_VERSION = "casebook.engine.v1"
+ENGINE_VERSION = "casebook.engine.v2"
 MAX_EVENTS = 100_000
 MAX_ISSUES = 500
 MAX_PRODUCERS = 256
 MAX_SPAN_DEPTH = 128
+MAX_JSON_DEPTH = 128
 MAX_UINT64 = (1 << 64) - 1
 EVENT_TYPES = frozenset({
     "run.start", "run.end", "ipc.send.enter", "ipc.send.return",
@@ -55,6 +56,46 @@ class CaptureError(ValueError):
     """The input or policy cannot be interpreted safely as a capture."""
 
 
+def _validate_json(value: Any, *, max_depth: int = MAX_JSON_DEPTH) -> None:
+    """Bound nesting before deepcopy/encoding and reject non-JSON Python values."""
+    active: set[int] = set()
+    stack = [(None, iter((value,)))]
+    while stack:
+        marker, values = stack[-1]
+        try:
+            current = next(values)
+        except StopIteration:
+            stack.pop()
+            if marker is not None:
+                active.remove(marker)
+            continue
+        if isinstance(current, (dict, list)):
+            marker = id(current)
+            if marker in active:
+                raise CaptureError("Capture must contain finite, acyclic JSON values.")
+            if len(stack) > max_depth:
+                raise CaptureError(f"JSON exceeds the supported nesting depth of {max_depth} container levels.")
+            if isinstance(current, dict):
+                if any(not isinstance(key, str) for key in current):
+                    raise CaptureError("JSON object keys must be strings.")
+                children = (part for pair in current.items() for part in pair)
+            else:
+                children = iter(current)
+            active.add(marker)
+            stack.append((marker, children))
+        elif isinstance(current, str):
+            try:
+                current.encode("utf-8")
+            except UnicodeEncodeError as exc:
+                raise CaptureError("JSON strings must contain valid Unicode scalar values.") from exc
+        elif current is None or isinstance(current, (bool, int)):
+            continue
+        elif isinstance(current, float) and math.isfinite(current):
+            continue
+        else:
+            raise CaptureError("Capture must contain finite JSON values.")
+
+
 def _canonical(value: Any) -> str:
     try:
         return json.dumps(value, sort_keys=True, separators=(",", ":"),
@@ -64,7 +105,10 @@ def _canonical(value: Any) -> str:
 
 
 def _digest(value: Any) -> str:
-    return hashlib.sha256(_canonical(value).encode("utf-8")).hexdigest()
+    try:
+        return hashlib.sha256(_canonical(value).encode("utf-8")).hexdigest()
+    except UnicodeEncodeError as exc:
+        raise CaptureError("JSON strings must contain valid Unicode scalar values.") from exc
 
 
 def _is_int(value: Any) -> bool:
@@ -100,8 +144,8 @@ def _fraction(value: Any) -> Fraction:
         raise ValueError("expected a finite decimal number") from exc
 
 
-def _decimal(value: Fraction | int, places: int = 8) -> str:
-    """Exact for integer/half-ns metrics; truncated display for recurring ratios."""
+def _decimal(value: Fraction | int, places: int | None = 8) -> str:
+    """Truncate display ratios; places=None retains a known terminating decimal."""
     value = Fraction(value)
     if value.denominator == 1:
         return str(value.numerator)
@@ -109,9 +153,7 @@ def _decimal(value: Fraction | int, places: int = 8) -> str:
     numerator = abs(value.numerator)
     whole, remainder = divmod(numerator, value.denominator)
     digits = []
-    for _ in range(places):
-        if not remainder:
-            break
+    while remainder and (places is None or len(digits) < places):
         digit, remainder = divmod(remainder * 10, value.denominator)
         digits.append(str(digit))
     return f"{sign}{whole}." + "".join(digits)
@@ -124,6 +166,7 @@ def _policy(capture_policy: Any = None, override: Any = None) -> dict:
             continue
         if not isinstance(supplied, dict):
             raise CaptureError("Policy must be an object.")
+        _validate_json(supplied)
         unknown = set(supplied) - set(DEFAULT_POLICY)
         if unknown:
             raise CaptureError("Unsupported policy fields: " + ", ".join(sorted(map(str, unknown))))
@@ -149,7 +192,7 @@ def _policy(capture_policy: Any = None, override: Any = None) -> dict:
         # Preserve the supplied decimal exactly; JSON numeric inputs already
         # have their caller-supplied precision. Fraction drives comparisons.
         if isinstance(result[key], str):
-            result[key] = _decimal(number, places=24)
+            result[key] = _decimal(number, places=None)
     _canonical(result)
     return result
 
@@ -159,8 +202,10 @@ class _Issues:
         self.items: list[dict] = []
         self.total = 0
         self._seen: set[str] = set()
+        self.codes: set[str] = set()
 
     def add(self, code: str, message: str, event_ids=(), scope: str = "capture") -> None:
+        self.codes.add(code)
         item = {"code": code, "message": message,
                 "event_ids": sorted(set(str(x) for x in event_ids if x)), "scope": scope}
         key = _canonical(item)
@@ -189,6 +234,7 @@ def _normalize(capture: dict) -> tuple[dict, list[dict], _Issues, int]:
         raise CaptureError("Capture requires an events array.")
     if len(capture["events"]) > MAX_EVENTS:
         raise CaptureError(f"Capture exceeds the supported {MAX_EVENTS} event limit.")
+    _validate_json(capture)
     _canonical(capture)
     manifest = deepcopy(capture["manifest"])
     if not _text(manifest.get("run_id"), 128):
@@ -577,7 +623,8 @@ def _functional(capture: dict, root_ids: set[str], events: list[dict],
         if row is None:
             continue
         actual = row.get("actual")
-        if isinstance(actual, dict) and "value" in actual:
+        if (isinstance(actual, dict) and "value" in actual
+                and not isinstance(event.get("result"), (dict, list))):
             actual = actual["value"]
         mismatch = event.get("status") != row.get("status")
         if event.get("status") == "ok" and event.get("result") is not None:
@@ -636,14 +683,19 @@ def _functional(capture: dict, root_ids: set[str], events: list[dict],
         problems.append("An explicit overflow_policy is required.")
     event_discrepancies = []
     event_ledger_incomplete = False
+    event_conflict_failure = False
+    event_outcome_failures = []
     event_ledgers: dict[str, list[str]] = defaultdict(list)
     stage_fields = {"telemetry.enqueue": "accepted_ids", "telemetry.complete": "completed_ids",
                     "telemetry.failed": "failed_ids", "telemetry.rejected": "rejected_ids"}
     any_terminal_evidence = False
     for event in events:
         kind = event.get("event_type")
-        if (event["validation_state"] == "accepted" and isinstance(kind, str)
-                and kind in stage_fields and _text(event.get("work_item_id"))):
+        if event["validation_state"] != "accepted" or not isinstance(kind, str):
+            continue
+        if kind.startswith("telemetry.") and event.get("status") in {"error", "timeout"}:
+            event_outcome_failures.append(event["event_id"])
+        if kind in stage_fields and _text(event.get("work_item_id")):
             any_terminal_evidence = True
             event_ledgers[stage_fields[kind]].append(event["work_item_id"])
     if any_terminal_evidence:
@@ -656,9 +708,14 @@ def _functional(capture: dict, root_ids: set[str], events: list[dict],
                 event_discrepancies.append(item)
                 if not evidence_complete and not any(observed[x] > declared[x] for x in observed):
                     event_ledger_incomplete = True
-    event_conflict_failure = bool(event_discrepancies) and not event_ledger_incomplete
+                else:
+                    # Missing evidence in one stage cannot erase an observed
+                    # surplus or contradiction in another independent stage.
+                    event_conflict_failure = True
     if event_discrepancies:
         problems.append("Telemetry event identities and the separate ledger do not agree.")
+    if event_outcome_failures:
+        problems.append("Telemetry events explicitly report an error or timeout.")
     payload_state = "not_applicable"
     sink_records = supplied.get("sink_records")
     sink_issues, normalized_sink = [], []
@@ -699,13 +756,14 @@ def _functional(capture: dict, root_ids: set[str], events: list[dict],
         payload_state = "fail" if sink_failed else "inconclusive" if sink_incomplete else "pass"
     known_failure = (any(duplicates_by_stage.values()) or failed or rejected or outstanding or
                      unaccounted or unexpected_items or terminal_conflicts or admission_conflicts or
-                     unaccepted_terminal or drain is False or event_conflict_failure or sink_failed)
+                     unaccepted_terminal or drain is False or event_conflict_failure or
+                     event_outcome_failures or sink_failed)
     # Missing ledgers do not prove loss; they prevent a verdict. Known duplicate
     # or failure records still establish an independent failure.
     if t_incomplete:
         known_failure = (any(duplicates_by_stage.values()) or failed or rejected or
                          terminal_conflicts or admission_conflicts or unaccepted_terminal or drain is False or
-                         event_conflict_failure or sink_failed)
+                         event_conflict_failure or event_outcome_failures or sink_failed)
     if known_failure:
         tstate = "fail"
     elif t_incomplete or event_ledger_incomplete or sink_incomplete:
@@ -721,7 +779,8 @@ def _functional(capture: dict, root_ids: set[str], events: list[dict],
                  "conflicting_ids": sorted(terminal_conflicts | admission_conflicts),
                  "unaccepted_completion_ids": sorted(unaccepted_terminal), "drain_complete": drain,
                  "queue_capacity": capacity, "overflow_policy": overflow, "issues": problems,
-                 "event_discrepancies": event_discrepancies, "sink_records": normalized_sink,
+                 "event_discrepancies": event_discrepancies, "event_error_ids": sorted(event_outcome_failures),
+                 "sink_records": normalized_sink,
                  "payload_state": payload_state, "payload_issues": sink_issues,
                  "verification_scope": "Work-item identity and recorded sink payloads" if "sink_records" in supplied else
                                        "Work-item identity; sink payload evidence was not supplied",
@@ -766,8 +825,9 @@ def analyze_capture(capture: dict, policy: dict | None = None) -> dict:
     for event in events:
         if event["validation_state"] != "accepted":
             continue
-        if event.get("event_type") == "run.end" and event.get("status") in {"error", "timeout"}:
-            execution_failures.append({"kind": "run_end", "event_id": event["event_id"], "value": event["status"]})
+        if event.get("status") in {"error", "timeout"}:
+            kind = "run_end" if event.get("event_type") == "run.end" else event["event_type"]
+            execution_failures.append({"kind": kind, "event_id": event["event_id"], "value": event["status"]})
         if event.get("event_type") == "capture.summary":
             attrs = event.get("attributes", {})
             for key in ("receive_errors", "reply_errors"):
@@ -775,20 +835,29 @@ def analyze_capture(capture: dict, policy: dict | None = None) -> dict:
                     issues.add("summary_counter", f"Summary {key} must be a nonnegative integer.", [event["event_id"]])
                 elif attrs.get(key, 0) > 0:
                     execution_failures.append({"kind": key, "event_id": event["event_id"], "value": attrs[key]})
-    capture_status = manifest.get("capture_status", capture.get("capture_status"))
-    if capture_status is not None:
+    seen_capture_statuses = set()
+    for scope, capture_status in (("manifest.capture_status", manifest.get("capture_status")),
+                                  ("capture_status", capture.get("capture_status"))):
+        if capture_status is None:
+            continue
         if not isinstance(capture_status, dict):
-            issues.add("capture_status", "Capture status must be an object when provided.")
+            issues.add("capture_status", "Capture status must be an object when provided.", scope=scope)
         else:
+            status_key = _canonical(capture_status)
+            if status_key in seen_capture_statuses:
+                continue
+            seen_capture_statuses.add(status_key)
             error = capture_status.get("run_error", False)
             interrupted = capture_status.get("interrupted", False)
-            if not isinstance(error, (bool, int)) or not isinstance(interrupted, bool):
-                issues.add("capture_status", "run_error must be a boolean/integer and interrupted a boolean.")
-            else:
-                if error:
-                    execution_failures.append({"kind": "manifest_run_error", "event_id": None, "value": error})
-                if interrupted:
-                    execution_failures.append({"kind": "capture_interrupted", "event_id": None, "value": True})
+            if not isinstance(error, (bool, int)):
+                issues.add("capture_status", "run_error must be a boolean/integer.", scope=scope)
+            elif error:
+                execution_failures.append({"kind": "manifest_run_error" if scope.startswith("manifest.") else "capture_run_error",
+                                           "event_id": None, "value": error, "source": scope})
+            if not isinstance(interrupted, bool):
+                issues.add("capture_status", "interrupted must be a boolean.", scope=scope)
+            elif interrupted:
+                execution_failures.append({"kind": "capture_interrupted", "event_id": None, "value": True, "source": scope})
     source_kind = manifest.get("source_kind", "unknown")
     for span in spans:
         span["source_kind"] = source_kind
@@ -878,8 +947,8 @@ def analyze_capture(capture: dict, policy: dict | None = None) -> dict:
     if execution_failures:
         findings.append(_finding(analysis_id, "R003", state="fail", severity="error",
             title="Capture reports a runtime failure",
-            observation="The run or collector explicitly reports an execution error. Successful request timing cannot override this failure.",
-            next_check="Inspect run.end, capture status and producer error counters; resolve shutdown, receive or reply errors before claiming a successful run.",
+            observation="The capture explicitly reports an operation, run or collector error. Successful request timing cannot override this failure.",
+            next_check="Inspect the referenced event outcomes, run.end, capture status and producer error counters before claiming a successful run.",
             event_ids=[item["event_id"] for item in execution_failures if item["event_id"]],
             metrics={"execution_failures": execution_failures}, evidence_class="observed"))
     for issue in issues.output():
@@ -923,8 +992,7 @@ def analyze_capture(capture: dict, policy: dict | None = None) -> dict:
                           "accepted_events": accepted, "rejected_events": len(events) - accepted,
                           "incomplete_spans": sum(s["status"] == "inconclusive" for s in spans),
                           "dropped_events": dropped,
-                          "drop_count_complete": not any(i["code"] in {"missing_summary", "duplicate_summary", "summary_counter"}
-                                                         for i in issues.output())},
+                          "drop_count_complete": not bool(issues.codes & {"missing_summary", "duplicate_summary", "summary_counter"})},
               "summary": summary, "requests": requests, "spans": spans, "findings": findings,
               "functional": functional, "execution": {"state": "fail" if execution_failures else "pass",
                                                         "failures": execution_failures},
@@ -943,19 +1011,84 @@ def _metric_difference(baseline: Any, candidate: Any) -> dict:
     if baseline is None or candidate is None:
         return result
     b, c = _fraction(baseline), _fraction(candidate)
-    result["delta_ns"] = _decimal(c - b)
+    result["delta_ns"] = _decimal(c - b, places=None)
     result["change_percent"] = _decimal((c - b) * 100 / b, places=6) if b != 0 else None
     return result
+
+
+def _validate_comparison_input(label: str, item: Any) -> None:
+    """Validate the fields used below without treating saved conclusions as captures."""
+    if not isinstance(item, dict) or item.get("schema_version") != "casebook.analysis.v1":
+        raise CaptureError(f"Comparison {label} must be a Casebook analysis.")
+    # Analyses wrap preserved response payloads a few levels deeper than the
+    # original capture. Allow those wrappers while retaining a hard bound.
+    _validate_json(item, max_depth=MAX_JSON_DEPTH + 8)
+    _canonical(item)
+
+    def invalid(field: str) -> None:
+        raise CaptureError(f"Comparison {label} has an invalid {field}.")
+
+    for key in ("manifest", "policy", "summary", "quality", "functional"):
+        if not isinstance(item.get(key), dict):
+            invalid(key)
+    if not isinstance(item["manifest"].get("target"), dict):
+        invalid("manifest.target")
+    _policy(item["policy"])
+    for key in ("median_ns", "p95_ns", "max_ns"):
+        value = item["summary"].get(key)
+        if value is None:
+            continue
+        if not isinstance(value, str):
+            invalid("summary." + key)
+        try:
+            number = _fraction(value)
+        except ValueError as exc:
+            raise CaptureError(f"Comparison {label} has an invalid summary.{key}.") from exc
+        if not 0 <= number <= MAX_UINT64:
+            invalid("summary." + key)
+    for key in ("total_requests", "budget_misses", "error_requests", "incomplete_requests", "latency_sample_count", "runtime_errors"):
+        value = item["summary"].get(key, 0 if key == "runtime_errors" else None)
+        if not _is_int(value) or value < 0:
+            invalid("summary." + key)
+    states = {"pass", "fail", "inconclusive", "not_applicable"}
+    functional = item["functional"]
+    for key in ("responses", "telemetry"):
+        if not isinstance(functional.get(key), dict):
+            invalid("functional." + key)
+    for field, part in (("quality", item["quality"]), ("functional", functional),
+                        ("functional.responses", functional["responses"]),
+                        ("functional.telemetry", functional["telemetry"])):
+        state = part.get("state")
+        if not isinstance(state, str) or state not in states:
+            invalid(field + ".state")
+    responses, telemetry = functional["responses"], functional["telemetry"]
+    for field, records, identity in (("functional.responses.results", responses.get("results"), "request_id"),
+                                      ("functional.telemetry.sink_records", telemetry.get("sink_records", []), "work_item_id")):
+        if (not isinstance(records, list) or any(not isinstance(row, dict) or not _text(row.get(identity)) for row in records)):
+            invalid(field)
+    expected = telemetry.get("expected_ids")
+    if not isinstance(expected, list) or any(not _text(value) for value in expected):
+        invalid("functional.telemetry.expected_ids")
+    payload_state = telemetry.get("payload_state", "not_applicable")
+    if not isinstance(payload_state, str) or payload_state not in states:
+        invalid("functional.telemetry.payload_state")
+    if "execution" in item and not isinstance(item["execution"], dict):
+        invalid("execution")
+    requests = item.get("requests", [])
+    if not isinstance(requests, list):
+        invalid("requests")
+    for request in requests:
+        if not isinstance(request, dict):
+            invalid("requests")
+        event_ids = request.get("event_ids", [])
+        if not isinstance(event_ids, list) or any(not isinstance(eid, str) for eid in event_ids):
+            invalid("requests.event_ids")
 
 
 def compare_analyses(baseline: dict, candidate: dict, policy: dict | None = None) -> dict:
     """Compare preserved analyses without mixing absolute times across boots."""
     for label, item in (("baseline", baseline), ("candidate", candidate)):
-        if not isinstance(item, dict) or item.get("schema_version") != "casebook.analysis.v1":
-            raise CaptureError(f"Comparison {label} must be a Casebook analysis.")
-        for key in ("manifest", "policy", "summary", "quality", "functional"):
-            if not isinstance(item.get(key), dict):
-                raise CaptureError(f"Comparison {label} is missing {key}.")
+        _validate_comparison_input(label, item)
     resolved = _policy(baseline["policy"], policy)
     compatibility = []
 
@@ -966,6 +1099,8 @@ def compare_analyses(baseline: dict, candidate: dict, policy: dict | None = None
         compatibility.append({"field": field, "baseline": deepcopy(b), "candidate": deepcopy(c), "match": bool(match)})
 
     bm, cm = baseline["manifest"], candidate["manifest"]
+    check("engine_version", baseline.get("engine_version"), candidate.get("engine_version"),
+          valid=_text(baseline.get("engine_version")) and _text(candidate.get("engine_version")))
     for key in ("workload_id", "response_contract", "instrumentation_version"):
         check(key, bm.get(key), cm.get(key))
     for key in ("os", "version", "architecture", "profile"):
@@ -1011,7 +1146,7 @@ def compare_analyses(baseline: dict, candidate: dict, policy: dict | None = None
         telemetry_state = "fail"
     payload_changed = []
     payload_comparison = "not_applicable"
-    if bt.get("payload_state") != "not_applicable" or ct.get("payload_state") != "not_applicable":
+    if bt.get("payload_state", "not_applicable") != "not_applicable" or ct.get("payload_state", "not_applicable") != "not_applicable":
         bp, cp = bt.get("payload_state", "not_applicable"), ct.get("payload_state", "not_applicable")
         if bp == cp == "pass":
             before_sink = {r["work_item_id"]: r for r in bt.get("sink_records", [])}
@@ -1071,7 +1206,7 @@ def compare_analyses(baseline: dict, candidate: dict, policy: dict | None = None
         title="Before/after verification", observation=observation,
         next_check="Review compatibility, sample counts, raw events, response values and work-item accounting together.",
         event_ids=evidence_ids, metrics={"comparison_metric": selected_metric, "metric_regression": metric_regression,
-            "allowed_delta_ns": _decimal(tolerance, 24) if tolerance is not None else None,
+            "allowed_delta_ns": _decimal(tolerance, places=None) if tolerance is not None else None,
             "baseline": bvalue, "candidate": cvalue, "functional_state": functional["state"]},
         limitations=["This verdict applies to the recorded workload, not all possible executions.",
                      "Separate boots are valid: only per-run durations, not absolute timestamps, are compared."],
@@ -1088,7 +1223,7 @@ def compare_analyses(baseline: dict, candidate: dict, policy: dict | None = None
               "timing": {"state": "inconclusive" if not comparable or metric_regression is None else
                          "fail" if metric_regression or candidate["summary"].get("budget_misses", 0) or candidate["summary"].get("error_requests", 0) else "pass",
                          "comparison_metric": selected_metric, "metric_regression": metric_regression,
-                         "allowed_delta_ns": _decimal(tolerance, 24) if tolerance is not None else None,
+                         "allowed_delta_ns": _decimal(tolerance, places=None) if tolerance is not None else None,
                          "expression": "candidate - baseline > max(absolute_tolerance_ns, baseline * relative_tolerance)"}}
     result["content_digest"] = _digest(result)
     return result

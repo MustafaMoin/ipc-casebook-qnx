@@ -4,9 +4,11 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 from ipc_casebook.examples import get_example
+from ipc_casebook.engine import compare_analyses
 from ipc_casebook.storage import CaseStore, StorageError, canonical_bytes, digest, parse_json, read_bundle
 from ipc_casebook.reports import render_report, evidence_guide
 
@@ -111,6 +113,23 @@ class StorageTests(unittest.TestCase):
         reopened = CaseStore(self.store.root)
         self.assertEqual(self.store.list_runs(), reopened.list_runs())
         self.assertEqual(self.capture, reopened.get_raw(self.run_id))
+
+    def test_oversize_derived_comparison_is_rejected_before_saving(self):
+        isolated = CaseStore(Path(self.temporary.name) / "large-metadata")
+        ids = []
+        for name in ("baseline", "candidate"):
+            capture = get_example(name)
+            capture["manifest"]["build_settings"] = {"recorded_setting": "x" * 100000}
+            ids.append(isolated.import_capture(capture)["run_id"])
+        analyses = [isolated.get_analysis(run_id) for run_id in ids]
+        result_size = len(canonical_bytes(compare_analyses(*analyses)))
+        self.assertTrue(all(len(canonical_bytes(item)) < result_size for item in analyses))
+        with patch("ipc_casebook.storage.MAX_EXPANDED_BYTES", result_size - 1):
+            with self.assertRaisesRegex(StorageError, "Derived comparison exceeds"):
+                isolated.compare(*ids)
+        self.assertEqual([], list((isolated.root / "comparisons").glob("*.json")))
+        result = isolated.compare(*ids)
+        self.assertEqual(result, isolated.get_comparison(result["comparison_id"]))
 
     def test_raw_tampering_is_detected(self):
         path = self.store._run_dir(self.run_id) / "capture.json"

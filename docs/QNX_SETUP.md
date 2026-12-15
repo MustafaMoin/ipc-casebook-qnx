@@ -2,7 +2,7 @@
 
 ## Verification status
 
-**Native build and execution: UNVERIFIED.** This development environment has neither `qcc` nor a QNX QEMU target. The native source is an implementation awaiting a real SDK build and target test. The host capture packager and portable queue have separate host tests; those tests do not establish QNX correctness.
+**Native build and execution: UNVERIFIED.** This development environment has no `qcc`, initialized QNX SDP environment or running QNX target. The source has received an independent API/concurrency review and the portable components have host tests. Actual SDK compilation and target execution remain required; host checks do not establish QNX compatibility.
 
 The host application can analyze and replay its labeled synthetic examples without installing QNX. That is the immediate usable route. Do not relabel those examples as native captures.
 
@@ -14,7 +14,34 @@ The synchronous variant waits for a deliberately delayed telemetry response befo
 
 Every accepted item must be accounted for by identity. The sink records payload values and delivery counts separately from sender acknowledgements: a timed-out sender does not prove the sink did no work. The analyzer's generic identity checks should be reviewed alongside these `sink_records` before claiming payload preservation.
 
-## Prepare the actual SDK and target
+## Preferred recorded build and verification workflow
+
+The full procedure is in [NATIVE_VERIFICATION.md](NATIVE_VERIFICATION.md). It records a real build, runs six native scenarios, verifies the actual recorded outcomes and writes importable captures, analyses and HTML reports. No Python is needed on the target.
+
+On the SDK-initialized host, choose an installed target and record the build:
+
+```sh
+python scripts/qnx_doctor.py --require-sdk
+python scripts/qnx_doctor.py --record-build ./qnx-build --target gcc_ntox86_64
+```
+
+Deploy the complete recorded build directory to the matching QNX 8 target, preserving executable permission. Run on the target:
+
+```sh
+sh /absolute/deployed/qnx-build/run_verification.sh /absolute/deployed/qnx-build ./capture-suite session01
+```
+
+Copy the complete suite back without editing files, then run on the host using the same source release:
+
+```sh
+python scripts/verify_qnx_capture.py ./capture-suite --output ./native-review
+```
+
+The target suite covers the positive pair, queue-full rejection, telemetry timeout, drain expiry and SIGTERM. It saves actual commands, exit statuses, build/binary linkage, target metadata and logs. The host verifies the recorded causes and complete work accounting, including negative cases. Missing summaries, unrelated failures, weakened policy, changed binary bytes or absent signal evidence cannot pass. All output directories must be fresh.
+
+A passing report establishes consistency and expected outcomes in the supplied records. Its `native_build_verified` and `target_execution_verified` flags stay false: operator-supplied files, hashes and `uname` output do not authenticate a compiler or machine. Preserve a separate review of actual compilation, target execution and replay before claiming native validation.
+
+## Prepare the SDK and manual build alternative
 
 Use your authorized [QNX Everywhere access](https://qnx.software/en/developers/get-started/qnx-everywhere) and the [QNX 8 Quick Start](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.quickstart/topic/about.html). Install the appropriate SDP and target image through the documented process. No SDK, license or system image is distributed here.
 
@@ -42,7 +69,7 @@ qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE=1 -Wall -Wextra -O2 -g qnx-sample/cas
 
 These are the supplied build instructions, **not commands verified with QNX in this environment**. Preserve actual compilation errors and correct them before claiming compatibility. `-pthread` is not used in the native command because QNX documents it as unnecessary. The separate host queue test needs the host compiler's thread option.
 
-## Run on the target
+## Manual positive-pair alternative
 
 Deploy the compiled executable and `run_pair.sh` using your configured QNX development workflow. Supply a fresh session ID, the actual source revision and a new output directory. The session ID scopes this experiment; it is not automatically a cryptographically verified boot identifier. Use one ID for this pair on the same target session, and change it after reboot or when moving to another target.
 
@@ -60,7 +87,9 @@ For a manual run:
 ./casebook_demo --mode async --out ./capture-async --run-id run-async --session-id session01 --source-revision ACTUAL_REVISION --requests 64 --queue-capacity 64 --delay-ms 20 --timeout-ms 1000 --drain-ms 10000
 ```
 
-Arguments are bounded; run/session/revision identifiers accept letters, numbers, dots, underscores and hyphens. Try a smaller queue only as an explicitly named negative case. A queue-full error is expected evidence of the configured rejection policy, not a successful optimization.
+Arguments are bounded to 1–1024 requests per run, keeping this producer's verbose JSON comfortably within the host's 50 MiB import limit. Use several complete runs for larger experiments. Run/session/revision identifiers accept letters, digits, dots, underscores and hyphens, up to 60 characters; `.` and `..` are rejected. The full-suite runner limits session IDs to 40 characters to leave room for scenario suffixes. Try a smaller queue only as an explicitly named negative case. A queue-full error is expected evidence of the configured rejection policy, not a successful optimization.
+
+`run_pair.sh` remains a manual two-case helper. It does not record the complete build-linked six-case suite; use `run_verification.sh` for that procedure.
 
 ### Shutdown and error behavior
 
@@ -68,10 +97,14 @@ Arguments are bounded; run/session/revision identifiers accept letters, numbers,
 - A positive receive ID denotes an ordinary message; pulse and error paths are handled separately. The sample never replies to a pulse.
 - Private channels omit `_NTO_CHF_UNBLOCK`; this permits a timed-out sender to unblock independently. A subsequent reply can fail and is counted.
 - Shutdown stops admission and closes the queue. The worker drains accepted items until the configured deadline; remaining items receive explicit failed outcomes. One already-active send may consume up to its existing send timeout, so this is a bounded experimental shutdown path, not a hard real-time guarantee.
-- SIGINT/SIGTERM requests orderly termination. Abrupt process death or a failed output flush may leave no final manifest; such data must not be presented as a complete capture.
+- SIGINT/SIGTERM requests orderly termination through always-lock-free C11 atomic state, enforced at compile time. Internal stop errors preserve a separate genuine signal identity. Fixture delays check the shared stop state between short sleeps, including when a signal is handled by another role thread. Main avoids sending stop messages after cancellation to receivers that may already have exited.
+- Queue admission and its event are recorded under one mutex before publication to the consumer. Closure is idempotent and wakes waiters. Per-producer trace buffers have single writers, and final sink/ledger serialization occurs after their writer threads join. Fatal receive failures request shutdown; response mismatches, collector errors and dropped events fail the run result.
+- Abrupt process death or a failed output flush may leave no final manifest; such data must not be presented as a complete capture. The suite watchdog preserves that failure instead of treating a killed process as an expected negative outcome.
 - Events are stored in preallocated per-producer buffers. Disk serialization occurs after role threads finish. Buffer overflow is counted and produces evidence loss, not silent success.
 
 API semantics used here are documented in [ChannelCreate](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/channelcreate.html), [ConnectAttach](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/connectattach.html), [MsgSend](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgsend.html), [MsgReceive](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgreceive.html), [MsgReply](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgreply.html) and [TimerTimeout](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timertimeout.html). The code uses QNX 8's `rcvid_t` receive-ID type.
+
+The review confirmed that private channels restrict attachment to the same process; `_NTO_SIDE_CHANNEL` keeps connection IDs separate from file descriptors; `TimerTimeout` must be followed immediately by the intended kernel call; and a late reply may fail after a sender timeout. QNX 8 documents receive IDs as signed 64-bit values in its [migration notes](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.migration/topic/kernel.html). Its [atomic_store reference](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/a/atomic_store.html) permits signal-handler use when the operation is lock-free. These source-review conclusions do not replace execution tests.
 
 ## Package the actual output on the host
 
@@ -82,19 +115,19 @@ python scripts/package_capture.py ./capture-pair/baseline --output ./baseline.ca
 python scripts/package_capture.py ./capture-pair/async --output ./async.capture.json
 ```
 
-The packager hashes actual file bytes, retains original producer order, preserves nanoseconds as decimal strings and rejects unsafe paths, mixed clock scopes, duplicate event IDs and malformed data. It does not invent missing summaries; the core analyzer can diagnose an incomplete capture. Existing output files are never overwritten.
+The packager bounds actual file reads and final output size, hashes file bytes, retains original producer order, preserves nanoseconds as decimal strings and rejects unsafe paths, mixed clock scopes, duplicate event IDs and malformed data. It does not invent missing summaries; the core analyzer can diagnose an incomplete capture. Existing output files are never overwritten.
 
 Import the resulting JSON envelopes into the host application. Inspect data quality first, then call timing, response equality, item identities, the sink's payload records and drain outcomes. A hash proves that a particular byte sequence was packaged; it does not authenticate the machine that produced it. Verification flags remain false until separately supported by actual review evidence.
 
 ## Host checks available now
 
 ```sh
-python -m unittest tests.test_capture_package -v
+python -m unittest tests.test_capture_package tests.test_native_verification -v
 make -C qnx-sample host-test
 ```
 
-The second command checks only portable queue admission, overflow, FIFO, closure, draining and consumer wakeup. It never substitutes for native compilation or QNX IPC tests.
+The first command covers packaging and the native-record workflow using explicit synthetic unit tests. The second checks only portable queue admission, concurrent FIFO, admission-before-publication, overflow, close/drain wakeup and real host signal-to-thread atomic visibility. It never compiles `casebook_demo.c` or substitutes for QNX IPC tests.
 
 ## Native verification still required
 
-Record a successful actual build; run both modes; inspect response and telemetry equality; test queue-full and timeout scenarios; interrupt during work; inspect shutdown accounting; reproduce the same case through the host importer. Also measure instrumentation overhead and repeat runs before making performance claims. Virtualized sample results do not establish hardware deadlines, scheduler causation or production safety.
+Run the recorded build and target suite from [NATIVE_VERIFICATION.md](NATIVE_VERIFICATION.md), review its outcome report and reproduce the positive comparison through the host importer. Also measure instrumentation overhead and repeat target trials before generalizing performance. Virtualized sample results do not establish hardware deadlines, scheduler causation or production safety. Until the authorized SDK/target work is actually performed and reviewed, native build and execution remain unverified.

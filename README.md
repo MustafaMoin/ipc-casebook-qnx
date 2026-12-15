@@ -22,7 +22,7 @@ py -3 -m ipc_casebook serve --open
 python3 -m ipc_casebook serve --open
 ```
 
-Open **http://127.0.0.1:8765** if your browser does not open automatically. QNX is not needed to explore the labeled host examples. Choose **Explore examples → Slow synchronous telemetry**. Select a request or finding, inspect its original evidence, open the candidate example and compare the two runs.
+The direct command above uses **http://127.0.0.1:8765**. The supplied Windows/shell launchers choose an available loopback port automatically; use the exact URL printed in their terminal if the browser does not open. QNX is not needed to explore the labeled host examples. Choose **Explore examples → Slow synchronous telemetry**. Select a request or finding, inspect its original evidence, open the candidate example and compare the two runs.
 
 The default data directory is `~/.ipc-casebook`. To keep a self-contained workspace:
 
@@ -83,7 +83,7 @@ python -m ipc_casebook replay case.zip --data-dir ./fresh-replay
 
 For a bundle containing both runs and the comparison, add the actual `comparison_id` from the comparison result to the export command using `--comparison-id`. The UI handles this selection directly through its **Include the current comparison** checkbox.
 
-CLI exit code 0 means the command completed successfully, even when an analyzed capture correctly has a `fail` verdict. A controlled input/storage error returns 2. Read `summary.state` or comparison `state` when automating a result gate.
+By default, CLI exit code 0 means the command completed, even when an analyzed capture correctly has a `fail` verdict; input/storage errors return 2. Add `--fail-on-verdict` to `analyze` or `compare` for an automation gate: 0 pass, 3 fail, 4 inconclusive or unknown. Output evidence is retained before the verdict exit. See [AUTOMATION.md](docs/AUTOMATION.md) for CI and concurrent local use.
 
 ## Native QNX route
 
@@ -125,3 +125,9 @@ The importer supports the supplied versioned application-capture contract. It do
 Input provenance is declared by the source. SHA-256 checks detect changed bytes; they do not authenticate the target. The core does not send telemetry, call external AI, execute imported code or repair production software. Multi-user hosting, remote agents, kernel adapters, process-isolation experiments and production certification are outside this release.
 
 Source code is supplied under the MIT license in `LICENSE`. Runtime uses only the Python standard library and browser APIs. No third-party UI assets, hosted fonts or QNX redistributables are bundled. This independent developer project does not claim QNX endorsement.
+
+## What changed in 0.2.0
+
+The hardened release uses engine v2, preserves exact decimal policy thresholds, aggregates independent failure evidence, and bounds malformed inputs. It adds process-safe local storage, explicit CLI verdict gates, UI comparison/focus fixes and a recorded native verification workflow. The full change record is in [CHANGELOG.md](docs/CHANGELOG.md).
+
+Actual host results are in `evidence/VALIDATION.json`; native QNX and browser execution remain separate gates in [RELEASE_STATUS.md](docs/RELEASE_STATUS.md). The prepared [GitHub workflow](.github/workflows/host-validation.yml) has not run remotely in this release.

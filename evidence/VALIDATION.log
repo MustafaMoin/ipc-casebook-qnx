@@ -16,6 +16,7 @@ test_no_runtime_attestation_inferred (tests.test_capture_package.CapturePackageT
 test_nonincreasing_sequence_rejected (tests.test_capture_package.CapturePackageTests.test_nonincreasing_sequence_rejected) ... ok
 test_output_is_exclusive_and_digest_matches (tests.test_capture_package.CapturePackageTests.test_output_is_exclusive_and_digest_matches) ... ok
 test_packaged_fixture_matches_engine_contract (tests.test_capture_package.CapturePackageTests.test_packaged_fixture_matches_engine_contract) ... ok
+test_packaged_output_must_fit_the_import_limit (tests.test_capture_package.CapturePackageTests.test_packaged_output_must_fit_the_import_limit) ... ok
 test_path_traversal_rejected (tests.test_capture_package.CapturePackageTests.test_path_traversal_rejected) ... ok
 test_symlink_source_rejected (tests.test_capture_package.CapturePackageTests.test_symlink_source_rejected) ... ok
 test_uint64_bounds_and_nonfinite_values_rejected (tests.test_capture_package.CapturePackageTests.test_uint64_bounds_and_nonfinite_values_rejected) ... ok
@@ -23,9 +24,11 @@ test_absent_sdk_report_is_honest (tests.test_capture_package.DoctorAndQueueTests
 test_portable_queue_on_host (tests.test_capture_package.DoctorAndQueueTests.test_portable_queue_on_host) ... ok
 test_analysis_and_report_are_actual_outputs (tests.test_cli.CLITests.test_analysis_and_report_are_actual_outputs) ... ok
 test_bad_input_has_controlled_exit_and_no_traceback (tests.test_cli.CLITests.test_bad_input_has_controlled_exit_and_no_traceback) ... ok
+test_comparison_gate_writes_evidence_on_regression_and_mismatch (tests.test_cli.CLITests.test_comparison_gate_writes_evidence_on_regression_and_mismatch) ... ok
 test_complete_cli_workflow_without_site_packages (tests.test_cli.CLITests.test_complete_cli_workflow_without_site_packages) ... ok
 test_doctor_does_not_infer_native_verification (tests.test_cli.CLITests.test_doctor_does_not_infer_native_verification) ... ok
 test_help_and_version_do_not_need_setup (tests.test_cli.CLITests.test_help_and_version_do_not_need_setup) ... ok
+test_verdict_gate_distinguishes_pass_fail_and_inconclusive (tests.test_cli.CLITests.test_verdict_gate_distinguishes_pass_fail_and_inconclusive) ... ok
 test_budget_boundary_is_inclusive (tests.test_engine.ArithmeticTests.test_budget_boundary_is_inclusive) ... ok
 test_even_median_preserves_half_nanosecond (tests.test_engine.ArithmeticTests.test_even_median_preserves_half_nanosecond) ... ok
 test_one_nanosecond_over_budget_fails (tests.test_engine.ArithmeticTests.test_one_nanosecond_over_budget_fails) ... ok
@@ -88,6 +91,25 @@ test_structural_bad_inputs_and_nonfinite_values_are_rejected (tests.test_engine.
 test_synthetic_origin_cannot_be_upgraded_by_one_label (tests.test_engine.RobustnessTests.test_synthetic_origin_cannot_be_upgraded_by_one_label) ... ok
 test_unhashable_event_values_have_controlled_outcomes (tests.test_engine.RobustnessTests.test_unhashable_event_values_have_controlled_outcomes) ... ok
 test_unhashable_manifest_values_have_controlled_outcomes (tests.test_engine.RobustnessTests.test_unhashable_manifest_values_have_controlled_outcomes) ... ok
+test_engine_versions_are_a_compatibility_requirement (tests.test_engine_audit.ComparisonInputAuditTests.test_engine_versions_are_a_compatibility_requirement) ... ok
+test_malformed_nested_analysis_fields_are_controlled_errors (tests.test_engine_audit.ComparisonInputAuditTests.test_malformed_nested_analysis_fields_are_controlled_errors) ... ok
+test_decimal_tolerance_beyond_24_places_does_not_create_regression (tests.test_engine_audit.ExactPolicyAuditTests.test_decimal_tolerance_beyond_24_places_does_not_create_regression) ... ok
+test_equivalent_decimal_strings_are_normalized_without_precision_loss (tests.test_engine_audit.ExactPolicyAuditTests.test_equivalent_decimal_strings_are_normalized_without_precision_loss) ... ok
+test_nested_threshold_beyond_24_places_is_not_truncated (tests.test_engine_audit.ExactPolicyAuditTests.test_nested_threshold_beyond_24_places_is_not_truncated) ... ok
+test_changing_both_expected_and_actual_sink_payload_does_not_fake_preservation (tests.test_engine_audit.FunctionalEvidenceAuditTests.test_changing_both_expected_and_actual_sink_payload_does_not_fake_preservation) ... ok
+test_missing_event_evidence_alone_remains_inconclusive (tests.test_engine_audit.FunctionalEvidenceAuditTests.test_missing_event_evidence_alone_remains_inconclusive) ... ok
+test_missing_stage_does_not_hide_an_observed_surplus_in_another_stage (tests.test_engine_audit.FunctionalEvidenceAuditTests.test_missing_stage_does_not_hide_an_observed_surplus_in_another_stage) ... ok
+test_structured_result_is_compared_with_the_complete_response_object (tests.test_engine_audit.FunctionalEvidenceAuditTests.test_structured_result_is_compared_with_the_complete_response_object) ... ok
+test_cycles_have_a_controlled_error (tests.test_engine_audit.InputBoundsAuditTests.test_cycles_have_a_controlled_error) ... ok
+test_deep_json_is_rejected_before_deepcopy (tests.test_engine_audit.InputBoundsAuditTests.test_deep_json_is_rejected_before_deepcopy) ... ok
+test_deep_valid_response_payload_can_still_be_compared (tests.test_engine_audit.InputBoundsAuditTests.test_deep_valid_response_payload_can_still_be_compared) ... ok
+test_issue_display_limit_does_not_hide_incomplete_loss_accounting (tests.test_engine_audit.InputBoundsAuditTests.test_issue_display_limit_does_not_hide_incomplete_loss_accounting) ... ok
+test_json_nesting_limit_has_an_explicit_boundary (tests.test_engine_audit.InputBoundsAuditTests.test_json_nesting_limit_has_an_explicit_boundary) ... ok
+test_unpaired_surrogate_is_a_controlled_error (tests.test_engine_audit.InputBoundsAuditTests.test_unpaired_surrogate_is_a_controlled_error) ... ok
+test_duplicate_status_metadata_is_counted_once (tests.test_engine_audit.RuntimeEvidenceAuditTests.test_duplicate_status_metadata_is_counted_once) ... ok
+test_explicit_event_failures_cannot_be_hidden_by_fast_root_requests (tests.test_engine_audit.RuntimeEvidenceAuditTests.test_explicit_event_failures_cannot_be_hidden_by_fast_root_requests) ... ok
+test_manifest_success_cannot_hide_envelope_failure (tests.test_engine_audit.RuntimeEvidenceAuditTests.test_manifest_success_cannot_hide_envelope_failure) ... ok
+test_one_malformed_status_field_cannot_hide_an_independent_failure (tests.test_engine_audit.RuntimeEvidenceAuditTests.test_one_malformed_status_field_cannot_hide_an_independent_failure) ... ok
 test_baseline_candidate_retain_same_response_and_work_ids (tests.test_examples.ExampleTests.test_baseline_candidate_retain_same_response_and_work_ids) ... ok
 test_catalog_and_examples_return_independent_objects (tests.test_examples.ExampleTests.test_catalog_and_examples_return_independent_objects) ... ok
 test_catalog_has_six_named_cases (tests.test_examples.ExampleTests.test_catalog_has_six_named_cases) ... ok
@@ -95,6 +117,19 @@ test_every_case_is_explicitly_synthetic (tests.test_examples.ExampleTests.test_e
 test_expected_diagnostic_outcomes (tests.test_examples.ExampleTests.test_expected_diagnostic_outcomes) ... ok
 test_fixture_outputs_are_repeatable (tests.test_examples.ExampleTests.test_fixture_outputs_are_repeatable) ... ok
 test_unknown_id_is_not_a_path_lookup (tests.test_examples.ExampleTests.test_unknown_id_is_not_a_path_lookup) ... ok
+test_actual_binary_must_match_build_hash (tests.test_native_verification.NativeVerificationTests.test_actual_binary_must_match_build_hash) ... ok
+test_consistent_records_never_attest_native_execution (tests.test_native_verification.NativeVerificationTests.test_consistent_records_never_attest_native_execution) ... ok
+test_duplicate_or_missing_scenarios_are_rejected (tests.test_native_verification.NativeVerificationTests.test_duplicate_or_missing_scenarios_are_rejected) ... ok
+test_malformed_build_metadata_is_a_reported_failure (tests.test_native_verification.NativeVerificationTests.test_malformed_build_metadata_is_a_reported_failure) ... ok
+test_missing_summary_cannot_be_expected_negative_success (tests.test_native_verification.NativeVerificationTests.test_missing_summary_cannot_be_expected_negative_success) ... ok
+test_negative_exit_without_failure_records_does_not_pass (tests.test_native_verification.NativeVerificationTests.test_negative_exit_without_failure_records_does_not_pass) ... ok
+test_signal_negative_needs_application_and_runner_signal_evidence (tests.test_native_verification.NativeVerificationTests.test_signal_negative_needs_application_and_runner_signal_evidence) ... ok
+test_symlink_input_is_rejected (tests.test_native_verification.NativeVerificationTests.test_symlink_input_is_rejected) ... ok
+test_tampered_command_and_weakened_budget_are_rejected (tests.test_native_verification.NativeVerificationTests.test_tampered_command_and_weakened_budget_are_rejected) ... ok
+test_written_reports_are_reviewable_and_outputs_are_exclusive (tests.test_native_verification.NativeVerificationTests.test_written_reports_are_reviewable_and_outputs_are_exclusive) ... ok
+test_absent_qcc_records_not_run_without_compiling (tests.test_native_verification.RecordedBuildTests.test_absent_qcc_records_not_run_without_compiling) ... ok
+test_recorded_build_refuses_unlisted_target_and_existing_output (tests.test_native_verification.RecordedBuildTests.test_recorded_build_refuses_unlisted_target_and_existing_output) ... ok
+test_target_runner_refuses_host_execution (tests.test_native_verification.RecordedBuildTests.test_target_runner_refuses_host_execution) ... ok
 test_bad_capture_manifest_is_a_controlled_input_error (tests.test_security_extra.EvidenceIntegrityExtraTests.test_bad_capture_manifest_is_a_controlled_input_error) ... ok
 test_bad_comparison_policy_does_not_persist_captures (tests.test_security_extra.EvidenceIntegrityExtraTests.test_bad_comparison_policy_does_not_persist_captures) ... ok
 test_bad_descriptor_types_are_controlled_input_errors (tests.test_security_extra.EvidenceIntegrityExtraTests.test_bad_descriptor_types_are_controlled_input_errors) ... ok
@@ -122,13 +157,35 @@ test_capture_is_immutable_and_reanalysis_is_versioned (tests.test_storage.Storag
 test_comparison_bundle_pins_analysis_revisions (tests.test_storage.StorageTests.test_comparison_bundle_pins_analysis_revisions) ... ok
 test_integrity_and_path_attack_rejected (tests.test_storage.StorageTests.test_integrity_and_path_attack_rejected) ... ok
 test_original_json_bytes_preserved (tests.test_storage.StorageTests.test_original_json_bytes_preserved) ... ok
+test_oversize_derived_comparison_is_rejected_before_saving (tests.test_storage.StorageTests.test_oversize_derived_comparison_is_rejected_before_saving) ... ok
 test_raw_tampering_is_detected (tests.test_storage.StorageTests.test_raw_tampering_is_detected) ... ok
 test_reopen_preserves_saved_evidence (tests.test_storage.StorageTests.test_reopen_preserves_saved_evidence) ... ok
 test_saved_derived_analysis_is_not_trusted_on_replay (tests.test_storage.StorageTests.test_saved_derived_analysis_is_not_trusted_on_replay) ... ok
 test_untrusted_report_content_is_escaped (tests.test_storage.StorageTests.test_untrusted_report_content_is_escaped) ... ok
+test_container_depth_boundary_including_empty_container (tests.test_store_concurrency.JsonHardeningTests.test_container_depth_boundary_including_empty_container) ... ok
+test_deep_json_is_rejected_before_recursive_processing (tests.test_store_concurrency.JsonHardeningTests.test_deep_json_is_rejected_before_recursive_processing) ... ok
+test_deep_valid_payload_survives_storage_export_and_replay (tests.test_store_concurrency.JsonHardeningTests.test_deep_valid_payload_survives_storage_export_and_replay) ... ok
+test_invalid_canonical_value_and_identifier_are_controlled (tests.test_store_concurrency.JsonHardeningTests.test_invalid_canonical_value_and_identifier_are_controlled) ... ok
+test_surrogates_and_numeric_overflow_are_controlled_errors (tests.test_store_concurrency.JsonHardeningTests.test_surrogates_and_numeric_overflow_are_controlled_errors) ... ok
+test_valid_unicode_round_trip (tests.test_store_concurrency.JsonHardeningTests.test_valid_unicode_round_trip) ... ok
+test_exception_releases_lock_for_another_thread (tests.test_store_concurrency.StoreConcurrencyTests.test_exception_releases_lock_for_another_thread) ... ok
+test_multiple_processes_keep_every_revision_and_own_result (tests.test_store_concurrency.StoreConcurrencyTests.test_multiple_processes_keep_every_revision_and_own_result) ... ok
+test_os_releases_lock_after_process_exits_without_cleanup (tests.test_store_concurrency.StoreConcurrencyTests.test_os_releases_lock_after_process_exits_without_cleanup) ... ok
+test_second_process_times_out_while_lock_is_held (tests.test_store_concurrency.StoreConcurrencyTests.test_second_process_times_out_while_lock_is_held) ... ok
+test_separate_store_instances_share_reentrant_lock (tests.test_store_concurrency.StoreConcurrencyTests.test_separate_store_instances_share_reentrant_lock) ... ok
+test_analysis_revision_change_rejects_an_inflight_comparison (tests.test_ui_static.UIDOMLogicTests.test_analysis_revision_change_rejects_an_inflight_comparison) ... ok
+test_comparison_input_changes_reject_an_inflight_result (tests.test_ui_static.UIDOMLogicTests.test_comparison_input_changes_reject_an_inflight_result) ... ok
+test_failed_run_switch_restores_the_displayed_run (tests.test_ui_static.UIDOMLogicTests.test_failed_run_switch_restores_the_displayed_run) ... ok
+test_invalid_hidden_tolerance_is_revealed_and_focused (tests.test_ui_static.UIDOMLogicTests.test_invalid_hidden_tolerance_is_revealed_and_focused) ... ok
+test_modal_clipboard_fallback_keeps_the_copy_target_inside_the_dialog (tests.test_ui_static.UIDOMLogicTests.test_modal_clipboard_fallback_keeps_the_copy_target_inside_the_dialog) ... ok
+test_new_case_resets_filters_and_reanalysis_preserves_background_selection (tests.test_ui_static.UIDOMLogicTests.test_new_case_resets_filters_and_reanalysis_preserves_background_selection) ... ok
+test_pagination_restores_focus_after_replacing_controls (tests.test_ui_static.UIDOMLogicTests.test_pagination_restores_focus_after_replacing_controls) ... ok
+test_saved_comparison_matches_its_exact_selectors_policy_and_revision (tests.test_ui_static.UIDOMLogicTests.test_saved_comparison_matches_its_exact_selectors_policy_and_revision) ... ok
+test_unverified_pair_does_not_become_a_complete_visual_interval (tests.test_ui_static.UIDOMLogicTests.test_unverified_pair_does_not_become_a_complete_visual_interval) ... ok
+test_scrolling_regions_and_policy_errors_have_accessible_targets (tests.test_ui_static.UIStaticTests.test_scrolling_regions_and_policy_errors_have_accessible_targets) ... ok
 
 ----------------------------------------------------------------------
-Ran 128 tests in 3.268s
+Ran 185 tests in 11.146s
 
 OK
 
@@ -146,7 +203,7 @@ STATIC CHECKS
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.0367,
+    "seconds": 0.0522,
     "output": ""
   },
   {
@@ -156,8 +213,8 @@ STATIC CHECKS
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.1766,
-    "output": "{\n  \"schema_version\": \"casebook.ui-static.v1\",\n  \"html_ids\": 91,\n  \"checks\": {\n    \"unique_html_ids\": \"PASS\",\n    \"aria_and_label_targets_exist\": \"PASS\",\n    \"no_inline_event_handlers\": \"PASS\",\n    \"no_unsafe_html_assignment_or_eval\": \"PASS\",\n    \"no_remote_script_or_stylesheet_urls\": \"PASS\",\n    \"literal_js_element_ids_exist\": \"PASS\"\n  },\n  \"javascript_syntax\": {\n    \"status\": \"PASS\",\n    \"diagnostic\": \"\"\n  },\n  \"automated_css_parse\": {\n    \"status\": \"NOT_RUN\",\n    \"reason\": \"No CSS parser is available in the recorded development environment; CSS source was manually reviewed.\"\n  },\n  \"rendered_browser\": \"NOT_RUN\",\n  \"keyboard_and_screen_reader\": \"NOT_RUN\",\n  \"status\": \"PASS\"\n}\n"
+    "seconds": 0.1049,
+    "output": "{\n  \"schema_version\": \"casebook.ui-static.v1\",\n  \"html_ids\": 92,\n  \"checks\": {\n    \"unique_html_ids\": \"PASS\",\n    \"aria_and_label_targets_exist\": \"PASS\",\n    \"no_inline_event_handlers\": \"PASS\",\n    \"no_unsafe_html_assignment_or_eval\": \"PASS\",\n    \"no_remote_script_or_stylesheet_urls\": \"PASS\",\n    \"literal_js_element_ids_exist\": \"PASS\"\n  },\n  \"javascript_syntax\": {\n    \"status\": \"PASS\",\n    \"diagnostic\": \"\"\n  },\n  \"automated_css_parse\": {\n    \"status\": \"NOT_RUN\",\n    \"reason\": \"No CSS parser is available in the recorded development environment; CSS source was manually reviewed.\"\n  },\n  \"rendered_browser\": \"NOT_RUN\",\n  \"keyboard_and_screen_reader\": \"NOT_RUN\",\n  \"status\": \"PASS\"\n}\n"
   },
   {
     "command": [
@@ -167,19 +224,40 @@ STATIC CHECKS
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.0852,
+    "seconds": 0.0726,
     "output": ""
   },
   {
     "command": [
       "sh",
       "-n",
-      "start.sh",
+      "start.sh"
+    ],
+    "status": "PASS",
+    "returncode": 0,
+    "seconds": 0.0014,
+    "output": ""
+  },
+  {
+    "command": [
+      "sh",
+      "-n",
       "qnx-sample/run_pair.sh"
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.0029,
+    "seconds": 0.0015,
+    "output": ""
+  },
+  {
+    "command": [
+      "sh",
+      "-n",
+      "qnx-sample/run_verification.sh"
+    ],
+    "status": "PASS",
+    "returncode": 0,
+    "seconds": 0.0011,
     "output": ""
   }
 ]

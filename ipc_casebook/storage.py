@@ -2,18 +2,23 @@
 from __future__ import annotations
 
 import copy
+import errno
 import hashlib
 import io
 import json
 import os
+import math
 from pathlib import Path, PurePosixPath
 import stat
+import tempfile
 import threading
+import time
+import weakref
 from datetime import datetime, timezone
 import zipfile
 import zlib
 
-from .engine import CaptureError, analyze_capture, compare_analyses
+from .engine import MAX_JSON_DEPTH, CaptureError, analyze_capture, compare_analyses
 
 MAX_IMPORT_BYTES = 50 * 1024 * 1024
 MAX_BUNDLE_FILES = 64
@@ -25,8 +30,11 @@ class StorageError(ValueError):
 
 
 def canonical_bytes(value):
-    return json.dumps(value, ensure_ascii=False, allow_nan=False,
-                      sort_keys=True, separators=(",", ":")).encode("utf-8")
+    try:
+        return json.dumps(value, ensure_ascii=False, allow_nan=False,
+                          sort_keys=True, separators=(",", ":")).encode("utf-8")
+    except (TypeError, ValueError, RecursionError) as exc:
+        raise StorageError("Value must be finite JSON with valid Unicode text.") from exc
 
 
 def digest(data):
@@ -37,41 +45,148 @@ def _pairs(items):
     result = {}
     for key, value in items:
         if key in result:
-            raise StorageError("Duplicate JSON property: " + key[:80])
+            raise StorageError("Duplicate JSON property: " + ascii(key[:80]))
         result[key] = value
     return result
 
 
-def parse_json(data, max_bytes=MAX_IMPORT_BYTES):
+def parse_json(data, max_bytes=MAX_IMPORT_BYTES, max_depth=MAX_JSON_DEPTH):
+    if not isinstance(data, (bytes, bytearray)):
+        raise StorageError("JSON input must be UTF-8 bytes.")
     if len(data) > max_bytes:
         raise StorageError("JSON exceeds this operation's size limit.")
     def reject_constant(value):
         raise StorageError("Non-finite JSON numbers are not supported: " + value)
     try:
-        return json.loads(data.decode("utf-8-sig"), object_pairs_hook=_pairs,
-                          parse_constant=reject_constant)
-    except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as exc:
+        result = json.loads(data.decode("utf-8-sig"), object_pairs_hook=_pairs,
+                            parse_constant=reject_constant)
+        pending = [(result, 0)]
+        while pending:
+            value, depth = pending.pop()
+            if isinstance(value, (dict, list)) and depth >= max_depth:
+                raise StorageError("JSON nesting exceeds the " + str(max_depth) + "-level limit.")
+            if isinstance(value, dict):
+                for key, item in value.items():
+                    key.encode("utf-8")
+                    pending.append((item, depth + 1))
+            elif isinstance(value, list):
+                pending.extend((item, depth + 1) for item in value)
+            elif isinstance(value, str):
+                value.encode("utf-8")
+            elif isinstance(value, float) and not math.isfinite(value):
+                raise StorageError("Non-finite JSON numbers are not supported.")
+        return result
+    except StorageError:
+        raise
+    except (ValueError, RecursionError) as exc:
         raise StorageError("Invalid UTF-8 JSON capture.") from exc
 
 
 def _write(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + ".tmp")
-    with temporary.open("wb") as stream:
-        stream.write(data)
-        stream.flush()
-        os.fsync(stream.fileno())
-    os.replace(temporary, path)
+    descriptor, filename = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=path.parent)
+    temporary = Path(filename)
     try:
-        path.chmod(0o600)
-    except OSError:
-        pass
+        with os.fdopen(descriptor, "wb") as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def _key(value):
     if not isinstance(value, str) or not value or value in (".", "..") or len(value) > 512:
         raise StorageError("Invalid or missing identifier.")
-    return digest(value.encode("utf-8"))
+    try:
+        return digest(value.encode("utf-8"))
+    except UnicodeEncodeError as exc:
+        raise StorageError("Identifier must contain valid Unicode text.") from exc
+
+
+class _StoreLock:
+    """Reentrant thread + process lock for a local case directory.
+
+    The lock file is persistent. Removing it while the app is running would
+    create a second lock domain, so only an OS lock (never file existence)
+    represents ownership. Locks are released by the OS if a process exits.
+    """
+    def __init__(self, root, timeout=30.0):
+        self.path = root / ".store.lock"
+        self.timeout = timeout
+        self._thread_lock = threading.RLock()
+        self._depth = 0
+        self._stream = None
+
+    def __enter__(self):
+        deadline = time.monotonic() + self.timeout
+        if not self._thread_lock.acquire(timeout=self.timeout):
+            raise StorageError("Case storage is busy. Retry after the current operation finishes.")
+        if self._depth:
+            self._depth += 1
+            return self
+        try:
+            descriptor = os.open(self.path, os.O_RDWR | os.O_CREAT, 0o600)
+            self._stream = os.fdopen(descriptor, "r+b", buffering=0)
+            while True:
+                try:
+                    if os.name == "nt":
+                        import msvcrt
+                        self._stream.seek(0)
+                        msvcrt.locking(self._stream.fileno(), msvcrt.LK_NBLCK, 1)
+                    else:
+                        import fcntl
+                        fcntl.flock(self._stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    self._depth = 1
+                    return self
+                except OSError as exc:
+                    if exc.errno not in (errno.EACCES, errno.EAGAIN, errno.EDEADLK):
+                        raise
+                    if time.monotonic() >= deadline:
+                        raise StorageError("Case storage is busy. Retry after the current operation finishes.") from exc
+                    time.sleep(min(0.05, max(0, deadline - time.monotonic())))
+        except BaseException:
+            self._depth = 0
+            if self._stream is not None:
+                self._stream.close()
+                self._stream = None
+            self._thread_lock.release()
+            raise
+
+    def __exit__(self, exc_type, exc, traceback):
+        self._depth -= 1
+        try:
+            if not self._depth:
+                try:
+                    if os.name == "nt":
+                        import msvcrt
+                        self._stream.seek(0)
+                        msvcrt.locking(self._stream.fileno(), msvcrt.LK_UNLCK, 1)
+                    else:
+                        import fcntl
+                        fcntl.flock(self._stream.fileno(), fcntl.LOCK_UN)
+                finally:
+                    self._stream.close()
+                    self._stream = None
+        finally:
+            self._thread_lock.release()
+
+
+_LOCKS = weakref.WeakValueDictionary()
+_LOCKS_GUARD = threading.Lock()
+
+
+def _shared_lock(root):
+    # Multiple CaseStore objects in one process must share the same RLock;
+    # OS file locking alone does not provide portable same-process semantics.
+    key = (os.getpid(), os.path.normcase(str(root)))
+    with _LOCKS_GUARD:
+        lock = _LOCKS.get(key)
+        if lock is None:
+            lock = _StoreLock(root)
+            _LOCKS[key] = lock
+        return lock
 
 
 def read_bundle(data):
@@ -164,9 +279,9 @@ def read_bundle(data):
 class CaseStore:
     def __init__(self, root):
         self.root = Path(root).expanduser().resolve()
-        self.lock = threading.RLock()
         for name in ("runs", "comparisons", "exports"):
             (self.root / name).mkdir(parents=True, exist_ok=True)
+        self.lock = _shared_lock(self.root)
 
     def _run_dir(self, run_id):
         return self.root / "runs" / _key(run_id)
@@ -198,7 +313,7 @@ class CaseStore:
         path = self._run_dir(run_id) / "analyses" / (_key(analysis_id) + ".json")
         if not path.is_file():
             raise KeyError("Analysis revision not found.")
-        analysis = parse_json(path.read_bytes(), max_bytes=MAX_EXPANDED_BYTES)
+        analysis = parse_json(path.read_bytes(), max_bytes=MAX_EXPANDED_BYTES, max_depth=MAX_JSON_DEPTH + 8)
         if analysis.get("run_id") != run_id or analysis.get("analysis_id") != analysis_id:
             raise StorageError("Stored analysis identifier mismatch.")
         if analysis.get("content_digest") != digest(canonical_bytes({k: v for k, v in analysis.items() if k != "content_digest"})):
@@ -227,6 +342,10 @@ class CaseStore:
         raw_canonical = canonical_bytes(capture)
         if len(raw_canonical) > MAX_IMPORT_BYTES:
             raise StorageError("Capture exceeds the import limit.")
+        # Bound depth and reject invalid scalar text before deepcopy/analysis.
+        parse_json(raw_canonical)
+        if policy is not None:
+            parse_json(canonical_bytes(policy))
         analysis = analyze_capture(copy.deepcopy(capture), copy.deepcopy(policy))
         analysis_bytes = canonical_bytes(analysis)
         if len(analysis_bytes) > MAX_EXPANDED_BYTES:
@@ -258,26 +377,30 @@ class CaseStore:
     def reanalyze(self, run_id, policy):
         if not isinstance(policy, dict):
             raise StorageError("Policy must be a JSON object.")
-        self.import_capture(self.get_raw(run_id), policy)
-        return self.get_analysis(run_id)
+        with self.lock:
+            saved = self.import_capture(self.get_raw(run_id), policy)
+            return self.get_analysis(run_id, saved["analysis_id"])
 
     def compare(self, baseline_run_id, candidate_run_id, policy=None):
         if baseline_run_id == candidate_run_id:
             raise StorageError("Choose two different captures to compare.")
-        baseline = self.get_analysis(baseline_run_id)
-        candidate = self.get_analysis(candidate_run_id)
-        result = compare_analyses(baseline, candidate, policy)
-        result["baseline_analysis_id"] = baseline["analysis_id"]
-        result["candidate_analysis_id"] = candidate["analysis_id"]
         with self.lock:
-            _write(self.root / "comparisons" / (_key(result["comparison_id"]) + ".json"), canonical_bytes(result))
-        return result
+            baseline = self.get_analysis(baseline_run_id)
+            candidate = self.get_analysis(candidate_run_id)
+            result = compare_analyses(baseline, candidate, policy)
+            result["baseline_analysis_id"] = baseline["analysis_id"]
+            result["candidate_analysis_id"] = candidate["analysis_id"]
+            encoded = canonical_bytes(result)
+            if len(encoded) > MAX_EXPANDED_BYTES:
+                raise StorageError("Derived comparison exceeds 100 MiB. Reduce redundant metadata or split the experiment into smaller complete runs.")
+            _write(self.root / "comparisons" / (_key(result["comparison_id"]) + ".json"), encoded)
+            return result
 
     def get_comparison(self, comparison_id):
         path = self.root / "comparisons" / (_key(comparison_id) + ".json")
         if not path.is_file():
             raise KeyError("Comparison not found.")
-        result = parse_json(path.read_bytes())
+        result = parse_json(path.read_bytes(), max_bytes=MAX_EXPANDED_BYTES, max_depth=MAX_JSON_DEPTH + 8)
         if result.get("comparison_id") != comparison_id:
             raise StorageError("Stored comparison identifier mismatch.")
         if result.get("content_digest") != digest(canonical_bytes({k: v for k, v in result.items() if k != "content_digest"})):
@@ -360,7 +483,12 @@ class CaseStore:
             seen = set()
             checked = {}
             for capture, policy, _ in parsed:
+                raw_canonical = canonical_bytes(capture)
+                if len(raw_canonical) > MAX_IMPORT_BYTES:
+                    raise StorageError("Capture exceeds the import limit.")
                 analysis = analyze_capture(copy.deepcopy(capture), copy.deepcopy(policy))
+                if len(canonical_bytes(analysis)) > MAX_EXPANDED_BYTES:
+                    raise StorageError("Derived analysis exceeds 100 MiB. Split the capture into smaller complete runs.")
                 run_id = analysis["run_id"]
                 if run_id in seen:
                     raise StorageError("Duplicate capture ID in bundle.")
@@ -371,7 +499,9 @@ class CaseStore:
                         raise StorageError("A bundle run ID conflicts with existing immutable evidence.")
             pairing = manifest.get("comparison")
             if pairing:
-                compare_analyses(checked[pairing["baseline_run_id"]], checked[pairing["candidate_run_id"]], pairing.get("policy"))
+                comparison = compare_analyses(checked[pairing["baseline_run_id"]], checked[pairing["candidate_run_id"]], pairing.get("policy"))
+                if len(canonical_bytes(comparison)) > MAX_EXPANDED_BYTES:
+                    raise StorageError("Derived comparison exceeds 100 MiB. Reduce redundant metadata or split the experiment into smaller complete runs.")
             results = [self.import_capture(capture, policy, raw) for capture, policy, raw in parsed]
             result = next(item for item in results if item["run_id"] == manifest["primary_run_id"])
             if pairing:

@@ -1,4 +1,4 @@
-# Release status — IPC Casebook 0.1.0
+# Release status — IPC Casebook 0.2.0
 
 **Profile H: implemented and tested host application, with native integration source awaiting QNX verification.**
 
@@ -8,12 +8,13 @@ The release implements the supported local investigation workflow: import, valid
 
 | Area | Status | Evidence or concrete remaining action |
 | --- | --- | --- |
-| Analysis and comparison engine | Implemented; automated host tests pass | Exact arithmetic, lineage, completeness, workload guards, response/work identity and runtime-error cases. |
-| Local API, CLI and storage | Implemented; automated host tests pass | Live HTTP tests, token/Origin boundaries, byte integrity, revision pinning and clean replay. CLI also executes with site-packages disabled. |
-| UI implementation | Implemented; static checks pass | Functional API routes, source inspection, linked background spans, policy editing, comparisons and exact-byte downloads. |
+| Analysis and comparison engine | Implemented; automated host tests pass | Engine v2: full decimal precision, complete runtime-error aggregation, bounded JSON nesting, independently tracked quality issues, validated comparison inputs and regression tests; see ENGINE_AUDIT.md. |
+| Local API, CLI and storage | Implemented; automated host tests pass | Live HTTP tests, token/Origin boundaries, byte integrity, revision pinning, clean replay and process-safe concurrent writes. CLI supports an explicit verdict exit gate and executes with site-packages disabled. |
+| UI implementation | Implemented; static checks pass | Functional API routes, linked background spans, policy editing, exact-byte downloads, async response guards, selector restoration and focus behavior. Node-backed DOM logic regressions pass; they do not render a browser. |
 | Actual rendered UI / browser interaction | **NOT_RUN** | No browser binary was available. The Playwright browser download returned HTTP 403. The cloud browser could not reach the local server; its error page was subsequently unavailable under browser policy. No alternate route was used to bypass that restriction. |
+| GitHub CI | Prepared; **NOT_RUN remotely** | .github/workflows/host-validation.yml includes host platform jobs and a real browser job; AUTOMATION.md describes artifact interpretation. |
 | Browser QA follow-up | Prepared | `scripts/browser_smoke.py` and `docs/UI_REVIEW.md`; run with an installed browser on the user's host. |
-| Native QNX C source | Implemented; **build/run UNVERIFIED** | `qnx-sample/` and `docs/QNX_SETUP.md`. The native fixture is one process with role threads, not three isolated processes. |
+| Native QNX C source and verification workflow | Implemented; **build/run UNVERIFIED** | `qnx-sample/`, `docs/QNX_SETUP.md` and `docs/NATIVE_VERIFICATION.md`. The native fixture is one process with role threads, not three isolated processes. |
 | SDK/target availability | Unavailable here | `qcc`, x86-64 QEMU and aarch64 QEMU absent; actual doctor output is saved. |
 | Portable queue and capture packager | Host tests pass | FIFO/admission/overflow/drain component checks and package-to-engine integration. They do not test native QNX IPC. |
 | Real QNX timing / overhead | **NOT_RUN** | Collect genuine baseline/candidate captures, negative cases and instrumentation-overhead measurements on a target. |

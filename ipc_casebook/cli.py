@@ -30,6 +30,11 @@ def _read(path):
     return parse_json(Path(path).read_bytes())
 
 
+def _verdict_exit(state):
+    """Opt-in automation gate: absent or unknown evidence never passes."""
+    return 0 if state == "pass" else 3 if state == "fail" else 4
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="ipc-casebook", description="Offline QNX IPC evidence investigation and replay.")
     parser.add_argument("--version", action="version", version="IPC Casebook " + __version__)
@@ -47,6 +52,8 @@ def main(argv=None):
     analyze.add_argument("--policy")
     analyze.add_argument("--out")
     analyze.add_argument("--report")
+    analyze.add_argument("--fail-on-verdict", action="store_true",
+                         help="Exit 3 for fail or 4 for inconclusive/unknown evidence; still write outputs")
     imported = commands.add_parser("import", help="Import JSON capture or replay evidence ZIP into local storage")
     imported.add_argument("capture")
     replay = commands.add_parser("replay", help="Validate an evidence ZIP and recompute its analyses")
@@ -57,6 +64,8 @@ def main(argv=None):
     compare.add_argument("candidate")
     compare.add_argument("--policy")
     compare.add_argument("--out")
+    compare.add_argument("--fail-on-verdict", action="store_true",
+                         help="Exit 3 for fail or 4 for inconclusive/unknown evidence; still write outputs")
     export = commands.add_parser("export", help="Create a portable evidence bundle")
     export.add_argument("run_id")
     export.add_argument("--comparison-id")
@@ -102,7 +111,7 @@ def main(argv=None):
             if args.report:
                 Path(args.report).parent.mkdir(parents=True, exist_ok=True)
                 Path(args.report).write_text(render_report(analysis), encoding="utf-8")
-            return 0
+            return _verdict_exit(analysis.get("summary", {}).get("state")) if args.fail_on_verdict else 0
         store = CaseStore(args.data_dir)
         if command in ("import", "replay"):
             path = Path(args.bundle if command == "replay" else args.capture)
@@ -112,7 +121,9 @@ def main(argv=None):
         elif command == "runs":
             _output({"runs": store.list_runs()})
         elif command == "compare":
-            _output(store.compare(args.baseline, args.candidate, _read(args.policy) if args.policy else None), args.out)
+            result = store.compare(args.baseline, args.candidate, _read(args.policy) if args.policy else None)
+            _output(result, args.out)
+            return _verdict_exit(result.get("state")) if args.fail_on_verdict else 0
         elif command == "export":
             result = store.export(args.run_id, args.comparison_id)
             destination = Path(args.out)

@@ -23,8 +23,11 @@
 #include <time.h>
 #include <ctype.h>
 #include "queue.h"
+#include "stop.h"
 
-#define MAX_REQUESTS 4096u
+/* Keep this producer's verbose JSON below the host's 50 MiB capture limit.
+   Larger experiments should use several complete runs, not truncated files. */
+#define MAX_REQUESTS 1024u
 #define MSG_MAGIC UINT32_C(0x43424b31)
 enum { CMD_CONTROL=1, CMD_TELEMETRY=2, CMD_STOP=3 };
 typedef struct { uint32_t magic, bytes, command, request; int32_t value; } message;
@@ -64,8 +67,8 @@ typedef struct {
     uint64_t drain_elapsed_ns;
     int drain_expired, controller_ok, telemetry_ok;
 } context;
-static volatile sig_atomic_t interrupted;
-static void on_signal(int signal_number) { (void)signal_number; interrupted = 1; }
+static cb_stop stop_state = CB_STOP_INITIALIZER;
+static void on_signal(int signal_number) { cb_stop_request(&stop_state, signal_number); }
 
 static void die(const char *what) { perror(what); exit(2); }
 static uint64_t monotonic_ns(void) {
@@ -94,7 +97,7 @@ static const char *status_for(int error) {
     return error == 0 ? "ok" : error == ETIMEDOUT ? "timeout" : "error";
 }
 
-/* No intervening blocking call occurs between TimerTimeout and MsgSend. */
+/* No intervening kernel call occurs between TimerTimeout and MsgSend. */
 static int raw_send(int coid, const message *msg, response *reply, uint64_t timeout_ns) {
     memset(reply, 0, sizeof(*reply));
     if (TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_SEND | _NTO_TIMEOUT_REPLY,
@@ -117,16 +120,22 @@ static int traced_send(context *c, trace *t, int coid, uint32_t request,
 }
 static rcvid_t receive_one(int chid, receive_buffer *buffer, trace *t) {
     for (;;) {
-        if (interrupted) { errno = ECANCELED; return (rcvid_t)-1; }
+        if (cb_stop_requested(&stop_state)) { errno = ECANCELED; return (rcvid_t)-1; }
         uint64_t timeout_ns = UINT64_C(500000000);
-        if (TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_RECEIVE,
-                         NULL, &timeout_ns, NULL) == -1) return (rcvid_t)-1;
         struct _msg_info info;
         memset(buffer, 0, sizeof(*buffer));
+        if (TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_RECEIVE,
+                         NULL, &timeout_ns, NULL) == -1) {
+            t->receive_errors++;
+            cb_stop_request(&stop_state, 0);
+            return (rcvid_t)-1;
+        }
         rcvid_t rcvid = MsgReceive(chid, buffer, sizeof(*buffer), &info);
         if (rcvid == (rcvid_t)-1) {
             if (errno == ETIMEDOUT || errno == EINTR) continue;
-            t->receive_errors++; return rcvid;
+            t->receive_errors++;
+            cb_stop_request(&stop_state, 0);
+            return rcvid;
         }
         if (rcvid == 0) {
             /* A pulse has no ordinary-message reply. The private channels do not
@@ -151,9 +160,21 @@ static void reply_one(trace *t, rcvid_t rcvid, uint32_t request, int kind, const
     if (err) t->reply_errors++;
     RECORD(t, "ipc.reply.return", request, kind, status_for(err), err, reply->value, (int64_t)rcvid);
 }
-static void delay_ms(uint32_t ms) {
-    struct timespec remaining = {(time_t)(ms / 1000), (long)(ms % 1000) * 1000000L};
-    while (nanosleep(&remaining, &remaining) == -1 && errno == EINTR && !interrupted) { }
+static int delay_ms(uint32_t ms) {
+    /* A process-directed signal may run in a different role thread. Check the
+       atomic stop request between short sleeps as well as after EINTR. */
+    while (ms) {
+        if (cb_stop_requested(&stop_state)) return ECANCELED;
+        uint32_t part = ms > 25u ? 25u : ms;
+        struct timespec remaining = {0, (long)part * 1000000L};
+        while (nanosleep(&remaining, &remaining) == -1) {
+            int err = errno;
+            if (err != EINTR) return err;
+            if (cb_stop_requested(&stop_state)) return ECANCELED;
+        }
+        ms -= part;
+    }
+    return cb_stop_requested(&stop_state) ? ECANCELED : 0;
 }
 
 static void *telemetry_main(void *arg) {
@@ -174,9 +195,8 @@ static void *telemetry_main(void *arg) {
         }
         uint32_t index = msg->request - 1;
         RECORD(t, "ipc.receive.return", msg->request, 1, "ok", 0, msg->value, (int64_t)rcvid);
-        delay_ms(c->opt.delay_ms); /* Deliberate fixture workload, not an OS defect. */
-        if (interrupted) reply.error = ECANCELED;
-        else { c->sink_count[index]++; c->sink_value[index] = msg->value; reply.accepted = 1; }
+        reply.error = delay_ms(c->opt.delay_ms); /* Deliberate fixture workload. */
+        if (!reply.error) { c->sink_count[index]++; c->sink_value[index] = msg->value; reply.accepted = 1; }
         reply.value = msg->value;
         reply_one(t, rcvid, msg->request, 1, &reply);
     }
@@ -206,10 +226,11 @@ static void *worker_main(void *arg) {
         uint64_t deadline = cb_queue_deadline(&c->queue);
         uint64_t now = monotonic_ns();
         uint64_t timeout_ns = (uint64_t)c->opt.timeout_ms * UINT64_C(1000000);
-        if (interrupted || (deadline && now >= deadline)) {
+        int stopping = cb_stop_requested(&stop_state);
+        if (stopping || (deadline && now >= deadline)) {
             c->failed[request - 1] = 1;
-            c->drain_expired = 1;
-            int err = interrupted ? ECANCELED : ETIMEDOUT;
+            if (deadline && now >= deadline) c->drain_expired = 1;
+            int err = stopping ? ECANCELED : ETIMEDOUT;
             RECORD(t, "telemetry.failed", request, 1, status_for(err), err, (int)request, coid);
             continue;
         }
@@ -376,15 +397,18 @@ static void write_evidence(context *c, int run_error) {
     if(c->opt.async)fputs(",\"worker\"",f);
     fputs("],\"event_files\":[\"client.events.jsonl\",\"controller.events.jsonl\",\"telemetry.events.jsonl\"",f);
     if(c->opt.async)fputs(",\"worker.events.jsonl\"",f);
-    fprintf(f,"],\"scenario\":{\"mode\":\"%s\",\"requests\":%u,\"delay_ms\":%u,\"timeout_ms\":%u,\"drain_ms\":%u,\"queue_capacity\":%u},\"capture_status\":{\"run_error\":%d,\"interrupted\":%s},\"runtime\":{\"process_model\":\"one process; role threads\",\"clock\":\"CLOCK_MONOTONIC\",\"session_method\":\"operator-assigned session ID\"},\"policy\":{\"operation\":\"control.request\",\"budget_ns\":\"10000000\"}}\n",c->opt.async?"async":"baseline",c->opt.requests,c->opt.delay_ms,c->opt.timeout_ms,c->opt.drain_ms,c->opt.capacity,run_error,interrupted?"true":"false");
+    int signal_number = cb_stop_signal(&stop_state);
+    const char *signal_name = signal_number==SIGTERM ? "\"SIGTERM\"" : signal_number==SIGINT ? "\"SIGINT\"" : "null";
+    fprintf(f,"],\"scenario\":{\"mode\":\"%s\",\"requests\":%u,\"delay_ms\":%u,\"timeout_ms\":%u,\"drain_ms\":%u,\"queue_capacity\":%u},\"capture_status\":{\"run_error\":%d,\"interrupted\":%s,\"signal_number\":%d,\"signal_name\":%s,\"shutdown_requested\":%s},\"runtime\":{\"process_model\":\"one process; role threads\",\"clock\":\"CLOCK_MONOTONIC\",\"session_method\":\"operator-assigned session ID\"},\"policy\":{\"operation\":\"control.request\",\"budget_ns\":\"10000000\"}}\n",c->opt.async?"async":"baseline",c->opt.requests,c->opt.delay_ms,c->opt.timeout_ms,c->opt.drain_ms,c->opt.capacity,run_error,signal_number?"true":"false",signal_number,signal_name,cb_stop_requested(&stop_state)?"true":"false");
     close_output(f);
 }
 static uint32_t number(const char *s,uint32_t min,uint32_t max) {
+    if(!s||!*s||strspn(s,"0123456789")!=strlen(s)){fprintf(stderr,"Invalid numeric option\n");exit(2);}
     char *end;errno=0;unsigned long v=strtoul(s,&end,10);
     if(errno||!*s||*end||v<min||v>max){fprintf(stderr,"Invalid numeric option: %s\n",s);exit(2);}return(uint32_t)v;
 }
 static int valid_id(const char *s) {
-    if(!s||!*s||strlen(s)>60)return 0;
+    if(!s||!*s||strlen(s)>60||!strcmp(s,".")||!strcmp(s,".."))return 0;
     for(const unsigned char *p=(const unsigned char*)s;*p;p++)if(!isalnum(*p)&&*p!='_'&&*p!='-'&&*p!='.')return 0;
     return 1;
 }
@@ -427,6 +451,7 @@ int main(int argc,char **argv) {
     c.controller_chid=ChannelCreate(_NTO_CHF_PRIVATE);if(c.controller_chid==-1)die("controller ChannelCreate");
     c.telemetry_chid=ChannelCreate(_NTO_CHF_PRIVATE);if(c.telemetry_chid==-1)die("telemetry ChannelCreate");
     struct sigaction sa;memset(&sa,0,sizeof(sa));sa.sa_handler=on_signal;sigemptyset(&sa.sa_mask);
+    sigaddset(&sa.sa_mask,SIGINT);sigaddset(&sa.sa_mask,SIGTERM);
     if(sigaction(SIGINT,&sa,NULL)||sigaction(SIGTERM,&sa,NULL))die("sigaction");
     RECORD(&c.client,"run.start",0,0,"ok",0,0,0);
     if((err=pthread_create(&c.telemetry_thread,NULL,telemetry_main,&c))){errno=err;die("telemetry thread");}
@@ -435,22 +460,34 @@ int main(int argc,char **argv) {
     int controller_coid=ConnectAttach(0,0,c.controller_chid,_NTO_SIDE_CHANNEL,0);
     if(controller_coid==-1)die("client ConnectAttach");
     int run_error=0;
-    for(uint32_t request=1;request<=c.opt.requests&&!interrupted;request++) {
+    for(uint32_t request=1;request<=c.opt.requests&&!cb_stop_requested(&stop_state);request++) {
         c.attempted[request-1]=1;
         int send_error=traced_send(&c,&c.client,controller_coid,request,0,&c.responses[request-1],(uint64_t)c.opt.timeout_ms*UINT64_C(1000000));
         c.transport_errors[request-1]=send_error;
-        if(send_error||c.responses[request-1].error)run_error=1;
+        if(send_error||c.responses[request-1].error||c.responses[request-1].accepted!=1||
+           c.responses[request-1].value!=(int32_t)(request*2+1))run_error=1;
     }
     message stop={MSG_MAGIC,sizeof(message),CMD_STOP,0,0};response stop_reply;
     uint64_t stop_timeout=((uint64_t)c.opt.drain_ms+c.opt.timeout_ms+1000u)*UINT64_C(1000000);
-    if(raw_send(controller_coid,&stop,&stop_reply,stop_timeout)){run_error=1;interrupted=1;}
+    /* On interruption the receive loops already leave and the controller closes
+       the queue. Do not send STOP to a receiver that may have exited. */
+    if(!cb_stop_requested(&stop_state)&&raw_send(controller_coid,&stop,&stop_reply,stop_timeout)){
+        run_error=1;cb_stop_request(&stop_state,0);
+    }
     ConnectDetach(controller_coid);
     if((err=pthread_join(c.controller_thread,NULL))){errno=err;die("join controller");}
-    int telemetry_coid=ConnectAttach(0,0,c.telemetry_chid,_NTO_SIDE_CHANNEL,0);
-    if(telemetry_coid==-1||raw_send(telemetry_coid,&stop,&stop_reply,((uint64_t)c.opt.delay_ms+c.opt.timeout_ms+1000u)*UINT64_C(1000000))){run_error=1;interrupted=1;}
+    int telemetry_coid=-1;
+    if(!cb_stop_requested(&stop_state)) {
+        telemetry_coid=ConnectAttach(0,0,c.telemetry_chid,_NTO_SIDE_CHANNEL,0);
+        if(telemetry_coid==-1||raw_send(telemetry_coid,&stop,&stop_reply,((uint64_t)c.opt.delay_ms+c.opt.timeout_ms+1000u)*UINT64_C(1000000))){
+            run_error=1;cb_stop_request(&stop_state,0);
+        }
+    }
     if(telemetry_coid!=-1)ConnectDetach(telemetry_coid);
     if((err=pthread_join(c.telemetry_thread,NULL))){errno=err;die("join telemetry");}
-    if(!c.controller_ok||!c.telemetry_ok||interrupted||c.drain_expired)run_error=1;
+    if(!c.controller_ok||!c.telemetry_ok||cb_stop_requested(&stop_state)||c.drain_expired||
+       c.client.dropped||c.controller.dropped||c.telemetry.dropped||c.worker.dropped||
+       c.controller.receive_errors||c.controller.reply_errors||c.telemetry.receive_errors||c.telemetry.reply_errors)run_error=1;
     for(uint32_t i=0;i<c.opt.requests;i++)if(c.failed[i]||c.rejected[i]||!c.completed[i]||c.sink_count[i]!=1||c.sink_value[i]!=(int32_t)(i+1))run_error=1;
     RECORD(&c.client,"run.end",0,0,run_error?"error":"ok",run_error?EIO:0,0,0);
     flush_trace(&c,&c.client);flush_trace(&c,&c.controller);flush_trace(&c,&c.telemetry);

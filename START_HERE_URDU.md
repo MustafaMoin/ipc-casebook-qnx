@@ -11,7 +11,7 @@ Ek zaroori status: asli QNX par native sample ka build aur run **abhi verify nah
 3. Extracted folder mein **START_WINDOWS.bat** par double-click karein.
 4. Command window khuli rehne dein. Browser mein local application khul jayegi, ya terminal mein diya hua address khol dein.
 
-Default address aam tor par `http://127.0.0.1:8765` hoga. Hamesha terminal mein jo address aaye woh use karein.
+Launcher khud available local port choose karega. Terminal mein jo exact address aaye woh use karein. Seedha `python -m ipc_casebook serve` chalane par default port 8765 hota hai.
 
 Agar double-click se shuru nahi hoti, isi project folder mein PowerShell khol kar ye commands chalayein:
 

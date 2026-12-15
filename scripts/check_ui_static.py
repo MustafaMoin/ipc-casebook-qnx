@@ -19,7 +19,7 @@ class Document(HTMLParser):
         fields = dict(attributes)
         if "id" in fields:
             self.ids.append(fields["id"])
-        for name in ("for", "aria-controls", "aria-labelledby", "aria-describedby"):
+        for name in ("for", "aria-controls", "aria-labelledby", "aria-describedby", "aria-errormessage"):
             if fields.get(name):
                 self.references.extend(fields[name].split())
         self.inline_handlers.extend(name for name in fields if name.startswith("on"))

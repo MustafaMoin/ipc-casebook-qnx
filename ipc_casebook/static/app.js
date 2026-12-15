@@ -5,7 +5,8 @@
     token: null, sessionPromise: null, health: null, examples: [], runs: [], analysis: null,
     selectedRequestId: null, selectedSpanId: null, selectedFindingId: null,
     tab: 'Investigate', requestPage: 0, spanPage: 0, findingPage: 0, comparison: null,
-    busy: new Map(), rawCache: new Map(), eventIndex: new Map(), loadSequence: 0, lastExport: null
+    busy: new Map(), rawCache: new Map(), eventIndex: new Map(), loadSequence: 0,
+    comparisonSequence: 0, lastExport: null
   };
   const REQUEST_PAGE_SIZE = 30;
   const SPAN_PAGE_SIZE = 18;
@@ -218,6 +219,10 @@
     const defaultCandidate = state.comparison && valid(candidate) ? candidate : (valid(currentId) ? currentId : valid(candidate) ? candidate : str(state.runs.at(-1)?.run_id));
     $('candidateSelect').value = defaultCandidate;
     $('baselineSelect').value = valid(baseline) && !same(baseline, defaultCandidate) ? baseline : str(state.runs.find(run => !same(run.run_id, defaultCandidate))?.run_id || state.runs[0]?.run_id || '');
+    if (state.comparison) {
+      $('baselineSelect').value = str(state.comparison.baseline_run_id);
+      $('candidateSelect').value = str(state.comparison.candidate_run_id);
+    }
     $('compareButton').disabled = state.runs.length < 2;
     $('comparisonEmpty').querySelector('p').textContent = state.runs.length < 2 ? 'Open or import at least two captures. The example catalog includes cases for exploring valid and invalid comparisons.' : 'Choose a baseline and candidate, then run the comparison. Compatibility and correctness checks remain visible with the measurements.';
   }
@@ -236,9 +241,14 @@
     const spans = arr(request.spans);
     return spans.find(span => same(span.span_id, request.span_id)) || spans[0] || null;
   }
+  function comparisonIncludesAnalysis(comparison, analysis = state.analysis) {
+    return !!comparison && !!analysis?.analysis_id && ['baseline', 'candidate'].some(prefix =>
+      same(comparison[prefix + '_run_id'], analysis.run_id) && same(comparison[prefix + '_analysis_id'], analysis.analysis_id));
+  }
   function setAnalysis(analysis, preserveSelection = false) {
     if (!analysis || !analysis.run_id || !analysis.manifest) throw new Error('The server returned an incomplete analysis.');
-    if (state.comparison && ![state.comparison.baseline_run_id, state.comparison.candidate_run_id].some(id => same(id, analysis.run_id))) state.comparison = null;
+    state.comparisonSequence++;
+    if (!comparisonIncludesAnalysis(state.comparison, analysis)) state.comparison = null;
     state.analysis = analysis;
     state.eventIndex = new Map();
     for (const event of arr(analysis.events)) {
@@ -249,18 +259,28 @@
     const retained = preserveSelection ? arr(analysis.requests).find(request => same(request.request_id, state.selectedRequestId)) : null;
     const request = retained || defaultRequest(analysis);
     state.selectedRequestId = request?.request_id ?? null;
-    const priorSpan = preserveSelection ? arr(request?.spans).find(span => same(span.span_id, state.selectedSpanId)) : null;
+    const priorSpan = preserveSelection ? currentSpans().find(span => same(span.span_id, state.selectedSpanId)) : null;
     state.selectedSpanId = (priorSpan || pickDefaultSpan(request))?.span_id ?? null;
     state.selectedFindingId = null;
-    state.requestPage = 0; state.spanPage = 0; state.findingPage = 0; state.lastExport = null;
+    if (!preserveSelection) { $('requestSearch').value = ''; $('requestFilter').value = 'all'; }
+    const requestPosition = filteredRequests().findIndex(item => same(item.request_id, state.selectedRequestId));
+    const spanPosition = currentSpans().findIndex(item => same(item.span_id, state.selectedSpanId));
+    state.requestPage = Math.max(0, Math.floor(requestPosition / REQUEST_PAGE_SIZE));
+    state.spanPage = Math.max(0, Math.floor(spanPosition / SPAN_PAGE_SIZE));
+    state.findingPage = 0; state.lastExport = null;
     renderAnalysis();
     updateHash();
   }
   async function loadRun(id, preserveSelection = false) {
     const sequence = ++state.loadSequence;
-    const analysis = await api(runPath(id));
-    if (sequence !== state.loadSequence) return;
-    setAnalysis(analysis, preserveSelection);
+    try {
+      const analysis = await api(runPath(id));
+      if (sequence !== state.loadSequence) return;
+      setAnalysis(analysis, preserveSelection);
+    } catch (error) {
+      if (sequence === state.loadSequence) $('runSelect').value = str(state.analysis?.run_id);
+      throw error;
+    }
   }
   function currentRequest() { return arr(state.analysis?.requests).find(request => same(request.request_id, state.selectedRequestId)) || null; }
   function currentSpans() {
@@ -317,6 +337,7 @@
     $('budgetInput').removeAttribute('aria-invalid');
     $('absoluteToleranceInput').value = nsToMsInput(analysis.policy?.absolute_tolerance_ns);
     $('relativeToleranceInput').value = analysis.policy?.relative_tolerance === undefined ? '' : str(Number(analysis.policy.relative_tolerance) * 100);
+    for (const id of ['absoluteToleranceInput', 'relativeToleranceInput']) $(id).removeAttribute('aria-invalid');
     renderRunOptions(); renderStats(); renderRequestTable(); renderTimeline(); renderFindings(); renderEvidenceRail();
     renderFunctional($('functionalContent'), analysis.functional, analysis.execution);
     renderEvidenceTab(); renderComparison(); showTab(state.tab);
@@ -351,15 +372,27 @@
       return matchesSearch && matchesFilter;
     });
   }
-  function renderPager(host, total, pageSize, current, onChange) {
+  function renderPager(host, total, pageSize, current, onChange, label = 'results') {
     const pages = Math.ceil(total / pageSize);
+    const focusedDirection = host.contains(document.activeElement) ? document.activeElement.dataset.pageDirection : null;
     host.hidden = pages <= 1;
     host.replaceChildren();
     if (pages <= 1) return;
+    host.setAttribute('role', 'navigation');
+    host.setAttribute('aria-label', human(label) + ' pagination');
     const previous = button('← Previous', '', () => onChange(current - 1));
     const next = button('Next →', '', () => onChange(current + 1));
+    previous.dataset.pageDirection = 'previous'; next.dataset.pageDirection = 'next';
+    const position = 'Page ' + (current + 1) + ' of ' + pages;
+    previous.setAttribute('aria-label', 'Previous ' + label + ' page. ' + position + '.');
+    next.setAttribute('aria-label', 'Next ' + label + ' page. ' + position + '.');
     previous.disabled = current <= 0; next.disabled = current >= pages - 1;
-    host.append(previous, node('span', '', 'Page ' + (current + 1) + ' of ' + pages), next);
+    host.append(previous, node('span', '', position), next);
+    if (focusedDirection) {
+      const preferred = focusedDirection === 'previous' ? previous : next;
+      const fallback = focusedDirection === 'previous' ? next : previous;
+      (preferred.disabled ? fallback : preferred).focus({ preventScroll: true });
+    }
   }
   function renderRequestTable() {
     const requests = filteredRequests();
@@ -379,7 +412,7 @@
       const outcome = node('td'); outcome.append(requestBadge(request));
       row.append(name, node('td', '', request.operation || 'Not provided'), elapsed, outcome); body.append(row);
     }
-    renderPager($('requestPager'), requests.length, REQUEST_PAGE_SIZE, state.requestPage, page => { state.requestPage = page; renderRequestTable(); });
+    renderPager($('requestPager'), requests.length, REQUEST_PAGE_SIZE, state.requestPage, page => { state.requestPage = page; renderRequestTable(); }, 'requests');
   }
   function selectRequest(id) {
     const request = arr(state.analysis?.requests).find(item => same(item.request_id, id));
@@ -422,7 +455,7 @@
       const range = actualRange > 0n ? actualRange : 1n;
       const left = 181, right = 875, width = right - left, rowHeight = 52, top = 71, height = top + visible.length * rowHeight + 37;
       const x = time => left + Number((time - minimum) * 1000000n / range) / 1000000 * width;
-      const chart = svg('svg', { viewBox: '0 0 935 ' + height, role: 'img', 'aria-labelledby': 'activeTimelineTitle activeTimelineDescription' });
+      const chart = svg('svg', { viewBox: '0 0 935 ' + height, role: 'group', 'aria-labelledby': 'activeTimelineTitle', 'aria-describedby': 'activeTimelineDescription' });
       chart.append(svg('title', { id: 'activeTimelineTitle' }, 'Application spans for request ' + str(request.request_id)), svg('desc', { id: 'activeTimelineDescription' }, 'Relative application intervals from captured events. Use the span table below for complete values and keyboard selection. This chart does not show exact kernel states.'));
       for (let i = 0; i <= 4; i++) {
         const offset = actualRange * BigInt(i) / 4n;
@@ -442,7 +475,8 @@
       visible.forEach((span, index) => {
         const y = top + index * rowHeight;
         const start = asBigInt(span.start_ns), end = asBigInt(span.end_ns);
-        const complete = start !== null && end !== null && end >= start;
+        const reportedDuration = parseDecimal(span.duration_ns);
+        const complete = start !== null && end !== null && end >= start && reportedDuration !== null && reportedDuration.numerator >= 0n;
         const selected = same(span.span_id, state.selectedSpanId);
         const isRoot = same(span.span_id, request.span_id);
         const background = isBackgroundSpan(span, request);
@@ -450,15 +484,16 @@
         chart.append(svg('text', { x: 12, y: y + 11, fill: '#eef4e8', 'font-size': 11, 'font-family': 'system-ui,sans-serif' }, truncate(label, 25)));
         chart.append(svg('text', { x: 12, y: y + 27, fill: background ? '#c9bee7' : '#aebfaf', 'font-size': 9, 'font-family': 'ui-monospace,monospace' }, truncate((background ? 'DEFERRED · ' : '') + (span.operation || span.span_id), 25)));
         chart.append(svg('line', { x1: left, y1: y + 39, x2: right, y2: y + 39, stroke: '#31473b', 'stroke-dasharray': '2 6' }));
-        const group = svg('g', { class: 'span-hit', role: 'button', tabindex: 0, 'data-relation': background ? 'background' : isRoot ? 'request' : 'nested', 'aria-pressed': str(selected), 'aria-label': str(label) + ', ' + (background ? 'linked background work, ' : '') + (span.operation || 'span') + ', ' + formatNs(span.duration_ns) + '. Select evidence.' });
+        const group = svg('g', { class: 'span-hit', role: 'button', tabindex: 0, 'data-relation': background ? 'background' : isRoot ? 'request' : 'nested', 'data-interval': complete ? 'complete' : 'unverified', 'aria-pressed': str(selected), 'aria-label': str(label) + ', ' + (background ? 'linked background work, ' : '') + (span.operation || 'span') + ', ' + formatNs(span.duration_ns) + ', ' + human(span.status) + '. Select evidence.' });
         group.append(svg('title', {}, str(span.span_id) + ': ' + str(span.duration_ns ?? 'unknown') + ' ns; ' + human(span.status)));
+        group.append(svg('rect', { x: left - 5, y: y - 7, width: right - left + 45, height: 41, rx: 5, class: 'span-focus-ring' }));
         if (start !== null) {
           const startX = x(start);
           const endX = complete ? x(end) : Math.min(startX + 35, right);
           const barWidth = Math.max(4, endX - startX);
           const fill = !complete ? '#a88e67' : selected ? '#e0bd83' : background ? '#aaa1c4' : isRoot ? '#bad4be' : '#739782';
           group.append(svg('rect', { x: startX, y: y - 2, width: barWidth, height: 29, rx: 4, fill, stroke: selected ? '#fff0c8' : !complete ? '#e1bc80' : background ? '#d6c8f2' : 'none', 'stroke-width': selected ? 1.8 : 1.2, 'stroke-dasharray': !complete || background ? '4 3' : '', class: 'span-bar' }));
-          const labelText = complete ? formatNs(span.duration_ns) : end === null ? 'end missing' : 'invalid interval';
+          const labelText = complete ? formatNs(span.duration_ns) : end === null ? 'end missing' : end < start ? 'invalid interval' : 'pair not verified';
           const fitsInside = barWidth > 100;
           const labelX = fitsInside ? startX + 10 : Math.min(endX + 8, right + 5);
           group.append(svg('text', { x: labelX, y: y + 17, fill: fitsInside ? '#14291c' : '#c8d6c7', 'font-family': 'ui-monospace,monospace', 'font-size': 10 }, labelText));
@@ -483,13 +518,13 @@
       else evidence.textContent = 'No linked records';
       row.append(identity, node('td', '', span.operation || 'Not provided'), relation, node('td', 'numeric', formatNs(span.duration_ns)), status, evidence); table.append(row);
     }
-    renderPager($('spanPager'), spans.length, SPAN_PAGE_SIZE, state.spanPage, page => { state.spanPage = page; renderTimeline(); });
+    renderPager($('spanPager'), spans.length, SPAN_PAGE_SIZE, state.spanPage, page => { state.spanPage = page; renderTimeline(); }, 'spans');
   }
   function chooseFinding(finding) {
     const request = arr(state.analysis?.requests).find(item => same(item.request_id, finding.request_id));
     if (request) {
       state.selectedRequestId = request.request_id;
-      state.selectedSpanId = arr(request.spans).some(span => same(span.span_id, finding.span_id)) ? finding.span_id : pickDefaultSpan(request)?.span_id ?? null;
+      state.selectedSpanId = currentSpans().some(span => same(span.span_id, finding.span_id)) ? finding.span_id : pickDefaultSpan(request)?.span_id ?? null;
       const position = currentSpans().findIndex(span => same(span.span_id, state.selectedSpanId)); state.spanPage = Math.max(0, Math.floor(position / SPAN_PAGE_SIZE));
       if (!filteredRequests().some(item => same(item.request_id, request.request_id))) { $('requestSearch').value = ''; $('requestFilter').value = 'all'; }
       const requestPosition = filteredRequests().findIndex(item => same(item.request_id, request.request_id));
@@ -506,7 +541,7 @@
     const findings = arr(state.analysis?.findings).filter(finding => all || !finding.request_id || same(finding.request_id, state.selectedRequestId));
     const list = $('findingList'); list.replaceChildren();
     state.findingPage = Math.min(state.findingPage, Math.max(0, Math.ceil(findings.length / FINDING_PAGE_SIZE) - 1));
-    renderPager($('findingPager'), findings.length, FINDING_PAGE_SIZE, state.findingPage, page => { state.findingPage = page; renderFindings(); });
+    renderPager($('findingPager'), findings.length, FINDING_PAGE_SIZE, state.findingPage, page => { state.findingPage = page; renderFindings(); }, 'findings');
     if (!findings.length) { list.append(node('div', 'empty-block', all ? 'No findings were returned under this analysis policy. Check the capture scope and quality before drawing a broader conclusion.' : 'No findings for this request. Turn on “All requests” to inspect the rest of the capture.')); return; }
     const selected = currentFinding();
     for (const finding of findings.slice(state.findingPage * FINDING_PAGE_SIZE, (state.findingPage + 1) * FINDING_PAGE_SIZE)) {
@@ -582,7 +617,7 @@
         const details = node('details', 'functional-details'); const text = pretty(result);
         details.append(node('summary', '', 'Inspect reported ' + label.toLowerCase() + ' checks'));
         if (text.length > 90000) details.append(node('p', 'subtle-copy', 'Preview limited to 90,000 characters. The exported analysis contains the complete functional evidence.'));
-        details.append(node('pre', '', text.length > 90000 ? text.slice(0, 90000) + '\n… [preview truncated]' : text)); host.append(details);
+        details.append(jsonPreview(text.length > 90000 ? text.slice(0, 90000) + '\n… [preview truncated]' : text, label + ' checks')); host.append(details);
       }
     }
     if (execution && typeof execution === 'object') {
@@ -592,15 +627,24 @@
         const row = node('div', 'functional-state'); row.append(node('span', '', label), stateBadge(value)); host.append(row);
       }
       const details = node('details', 'functional-details'); const text = pretty(execution);
-      details.append(node('summary', '', 'Inspect recorded runtime checks'), node('pre', '', text.length > 90000 ? text.slice(0, 90000) + '\n… [preview truncated; full data in export]' : text)); host.append(details);
+      details.append(node('summary', '', 'Inspect recorded runtime checks'), jsonPreview(text.length > 90000 ? text.slice(0, 90000) + '\n… [preview truncated; full data in export]' : text, 'Recorded runtime checks')); host.append(details);
     }
   }
-  function renderComparisonSelectors() { renderRunOptions(); }
+  function invalidateComparison(message = '') {
+    state.comparisonSequence++;
+    state.comparison = null;
+    renderComparison();
+    if (message) $('comparisonEmpty').querySelector('p').textContent = message;
+  }
   function renderComparison() {
     const comparison = state.comparison;
     $('comparisonResult').hidden = !comparison;
     $('comparisonEmpty').hidden = !!comparison;
     if (!comparison) { renderExportComparison(); return; }
+    $('baselineSelect').value = str(comparison.baseline_run_id);
+    $('candidateSelect').value = str(comparison.candidate_run_id);
+    $('absoluteToleranceInput').value = nsToMsInput(comparison.policy?.absolute_tolerance_ns);
+    $('relativeToleranceInput').value = comparison.policy?.relative_tolerance === undefined ? '' : str(Number(comparison.policy.relative_tolerance) * 100);
     const status = comparison.state || 'inconclusive';
     const host = $('comparisonStatus'); host.className = 'comparison-status ' + statusClass(status); host.replaceChildren();
     const title = comparison.comparable === false ? 'These captures are not comparable under this policy.' : status === 'pass' ? 'The reported comparison checks passed.' : status === 'fail' ? 'The comparison reports a failed check.' : 'The available evidence is inconclusive.';
@@ -679,7 +723,7 @@
   }
   function renderExportComparison() {
     const comparison = state.comparison;
-    const available = comparison && [comparison.baseline_run_id, comparison.candidate_run_id].some(id => same(id, state.analysis?.run_id));
+    const available = comparisonIncludesAnalysis(comparison);
     $('includeComparison').disabled = !available;
     if (!available) $('includeComparison').checked = false;
     $('exportComparisonNote').textContent = available ? 'Available: ' + str(comparison.comparison_id) : 'Run a comparison involving the current capture to include it.';
@@ -692,20 +736,30 @@
     $('dialogCloseButton').focus();
   }
   function closeDialog() { $('detailsDialog').close(); }
+  function jsonPreview(text, label) {
+    const preview = node('pre', '', text);
+    preview.tabIndex = 0; preview.setAttribute('aria-label', label + ' JSON');
+    return preview;
+  }
   function jsonSection(title, value) {
     const host = node('section'); const toolbar = node('div', 'json-toolbar'); const text = pretty(value);
     toolbar.append(node('h3', '', title), button('Copy JSON', 'button button-small button-secondary', event => copyText(text, event.currentTarget)));
     const displayLimit = 180000;
     host.append(toolbar);
     if (text.length > displayLimit) host.append(node('p', 'subtle-copy', 'Preview limited to ' + displayLimit.toLocaleString() + ' characters. Copy JSON includes the complete object; the export preserves its full data.'));
-    host.append(node('pre', '', text.length > displayLimit ? text.slice(0, displayLimit) + '\n… [preview truncated]' : text)); return host;
+    host.append(jsonPreview(text.length > displayLimit ? text.slice(0, displayLimit) + '\n… [preview truncated]' : text, title)); return host;
   }
   async function copyText(text, control) {
     try {
       if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text);
       else {
-        const area = node('textarea'); area.value = text; area.setAttribute('readonly', ''); area.style.position = 'fixed'; area.style.opacity = '0'; document.body.append(area); area.select();
-        const copied = document.execCommand('copy'); area.remove(); if (!copied) throw new Error('Clipboard unavailable');
+        const area = node('textarea'); area.value = text; area.setAttribute('readonly', ''); area.style.position = 'fixed'; area.style.opacity = '0';
+        const parent = $('detailsDialog').open ? $('detailsDialog') : document.body;
+        parent.append(area); area.select();
+        let copied;
+        try { copied = document.execCommand('copy'); }
+        finally { area.remove(); if (control.isConnected) control.focus({ preventScroll: true }); }
+        if (!copied) throw new Error('Clipboard unavailable');
       }
       control.textContent = 'Copied';
       window.setTimeout(() => { if (control.isConnected) control.textContent = 'Copy JSON'; }, 1800);
@@ -730,7 +784,7 @@
         if (arr(issue.event_ids).length > 12) links.append(button('All ' + issue.event_ids.length + ' event references ↗', 'text-button', () => openEventList(issue.event_ids, 'Quality issue source events')));
         item.append(links); issueHost.append(item);
       }
-      renderPager(pager, issues.length, DETAIL_PAGE_SIZE, page, renderIssues);
+      renderPager(pager, issues.length, DETAIL_PAGE_SIZE, page, renderIssues, 'capture issues');
     };
     renderIssues(0); content.append(node('p', 'subtle-copy', issues.length + ' available issue entr' + (issues.length === 1 ? 'y' : 'ies') + ' · ' + (quality.issue_count ?? issues.length) + ' total reported issues'), issueHost, pager, jsonSection('Quality summary', quality)); openDialog('Capture quality', content, 'Accepted, rejected, and missing evidence');
   }
@@ -762,7 +816,7 @@
         for (const event of matches.slice(page * DETAIL_PAGE_SIZE, (page + 1) * DETAIL_PAGE_SIZE)) {
           const item = node('section', 'issue'); item.append(button(sourceReference(event) + ' ↗', 'text-button', () => openRawEvent(id, event.source_ref?.json_pointer)), node('p', '', 'Validation: ' + human(event.validation_state || 'unknown') + ' · ' + human(event.event_type))); entries.append(item);
         }
-        renderPager(pager, matches.length, DETAIL_PAGE_SIZE, page, renderRecords);
+        renderPager(pager, matches.length, DETAIL_PAGE_SIZE, page, renderRecords, 'source records');
       };
       renderRecords(0); openDialog('Ambiguous event ' + str(id), content, 'Multiple original source records'); return;
     }
@@ -796,7 +850,7 @@
         item.append(button(id + ' ↗', 'text-button', () => openRawEvent(id)), node('p', 'mono', eventReferenceById(id)), node('p', '', event ? human(event.event_type) + ' · ' + (event.process_name || event.producer_id || 'Participant not provided') : eventsById(id).length > 1 ? 'Ambiguous identity: select an exact original record.' : 'Not present among accepted normalized events.')); items.append(item);
       }
       if (!arr(ids).length) items.append(node('p', '', 'No event references were attached.'));
-      renderPager(pager, arr(ids).length, DETAIL_PAGE_SIZE, page, renderEvents);
+      renderPager(pager, arr(ids).length, DETAIL_PAGE_SIZE, page, renderEvents, 'event references');
     };
     renderEvents(0); openDialog(title, list, 'Evidence index');
   }
@@ -839,9 +893,9 @@
     const id = state.analysis.run_id;
     const sequence = ++state.loadSequence;
     const policy = { ...state.analysis.policy, budget_ns: budget };
+    invalidateComparison('Compare the runs again after checking the saved request policy.');
     const result = await api(runPath(id, '/analyses'), { method: 'POST', json: policy });
     if (sequence !== state.loadSequence || !same(state.analysis?.run_id, id)) { await refreshRuns(); showNotice('Recomputed the saved policy for ' + str(id) + '. The active capture selection was preserved.'); return; }
-    state.comparison = null;
     setAnalysis(result, true); await refreshRuns(); renderComparison();
     showNotice('Recomputed the analysis with the saved budget. Run any comparison again so it uses the updated policy.');
   }
@@ -849,16 +903,34 @@
     const baseline = $('baselineSelect').value, candidate = $('candidateSelect').value;
     if (!baseline || !candidate) throw new Error('Open or import two captures before comparing them.');
     if (baseline === candidate) throw new Error('Choose different baseline and candidate captures.');
-    const absolute = msToNs($('absoluteToleranceInput').value, 'Absolute tolerance', true);
-    const relativeText = $('relativeToleranceInput').value.trim();
-    if (!/^\d+(?:\.\d+)?$/.test(relativeText)) throw new Error('Relative tolerance must be a nonnegative percentage.');
-    const relative = Number(relativeText) / 100;
-    if (!Number.isFinite(relative)) throw new Error('Relative tolerance is outside the supported numeric range.');
-    state.comparison = await api('/api/v1/comparisons', { method: 'POST', json: { baseline_run_id: baseline, candidate_run_id: candidate, policy: { comparison_metric: 'median_ns', absolute_tolerance_ns: absolute, relative_tolerance: relative } } });
-    $('baselineSelect').value = str(state.comparison.baseline_run_id);
-    $('candidateSelect').value = str(state.comparison.candidate_run_id);
+    const readTolerance = (id, parse) => {
+      const field = $(id);
+      try { const value = parse(field.value.trim()); field.removeAttribute('aria-invalid'); return value; }
+      catch (error) { field.setAttribute('aria-invalid', 'true'); field.closest('details').open = true; field.focus(); throw error; }
+    };
+    const absolute = readTolerance('absoluteToleranceInput', text => msToNs(text, 'Absolute tolerance', true));
+    const relative = readTolerance('relativeToleranceInput', text => {
+      if (!/^\d+(?:\.\d+)?$/.test(text)) throw new Error('Relative tolerance must be a nonnegative percentage.');
+      const value = Number(text) / 100;
+      if (!Number.isFinite(value)) throw new Error('Relative tolerance is outside the supported numeric range.');
+      return value;
+    });
+    invalidateComparison('Comparing the selected captures and policy…');
+    const sequence = state.comparisonSequence, loadSequence = state.loadSequence;
+    let comparison;
+    try {
+      comparison = await api('/api/v1/comparisons', { method: 'POST', json: { baseline_run_id: baseline, candidate_run_id: candidate, policy: { comparison_metric: 'median_ns', absolute_tolerance_ns: absolute, relative_tolerance: relative } } });
+    } catch (error) {
+      if (sequence === state.comparisonSequence) $('comparisonEmpty').querySelector('p').textContent = 'The comparison did not complete. Review the error, then compare the selected captures again.';
+      throw error;
+    }
+    if (sequence !== state.comparisonSequence || loadSequence !== state.loadSequence) {
+      showNotice('The active analysis or comparison inputs changed while the comparison ran. Compare evidence again with the current selections.', 'warning');
+      return;
+    }
+    state.comparison = comparison;
     renderComparison();
-    if ([state.comparison.baseline_run_id, state.comparison.candidate_run_id].some(id => same(id, state.analysis?.run_id))) $('includeComparison').checked = true;
+    if (comparisonIncludesAnalysis(comparison)) $('includeComparison').checked = true;
     $('comparisonStatus').scrollIntoView({ block: 'nearest', behavior: 'auto' });
   }
   function safeFilename(value) { return str(value).replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 100) || 'capture'; }
@@ -927,7 +999,9 @@
     content.append(grid, node('h3', '', 'Evidence vocabulary'));
     const meanings = node('ul');
     for (const text of ['Observed: directly supported by accepted capture records and deterministic calculations.', 'Hypothesis: a possible explanation that still needs a specific engineering check.', 'Inconclusive: required records, functional checks, or comparison context are absent or inconsistent.', 'A passed synthetic analysis validates that supplied scenario, not an actual QNX runtime or real-time safety.']) meanings.append(node('li', '', text));
-    content.append(meanings, node('h3', '', 'Input and environment'), node('p', '', 'The supported capture envelope contains manifest, events, responses, telemetry, and policy fields. See the repository capture contract and QNX setup guide for collection instructions. The host analyzer does not execute imported commands or upload captures to an external AI provider.'));
+    content.append(meanings, node('h3', '', 'Keyboard navigation'), node('p', '', 'Use Left and Right Arrow, Home, or End on the work-area tabs. Select spans with Enter or Space, or open the equivalent span table. Tables and JSON previews can receive keyboard focus for scrolling. Escape closes a detail dialog. Pagination keeps focus on an available page control.'));
+    content.append(node('h3', '', 'Bring evidence from QNX'), node('p', '', 'Follow docs/QNX_SETUP.md in the project folder to build and run the native sample in your authorized QNX environment. Package the collected files with scripts/package_capture.py, then import that JSON here. Check the declared target, source revision, capture quality, and required work before comparing it. Host examples do not require the QNX SDK.'));
+    content.append(node('h3', '', 'Input and environment'), node('p', '', 'The supported capture envelope contains manifest, events, responses, telemetry, and policy fields. Collection instructions and the capture contract are included in the project docs folder. The host analyzer does not execute imported commands or upload captures to an external AI provider.'));
     if (state.health) content.append(jsonSection('Current host status', state.health));
     openDialog('The casebook field guide', content, 'A complete, inspectable workflow');
   }
@@ -969,6 +1043,12 @@
     $('requestSearch').addEventListener('input', () => { state.requestPage = 0; renderRequestTable(); });
     $('requestFilter').addEventListener('change', () => { state.requestPage = 0; renderRequestTable(); });
     $('allFindingsToggle').addEventListener('change', () => { state.findingPage = 0; renderFindings(); });
+    for (const id of ['baselineSelect', 'candidateSelect', 'absoluteToleranceInput', 'relativeToleranceInput']) {
+      $(id).addEventListener(id.endsWith('Select') ? 'change' : 'input', event => {
+        event.currentTarget.removeAttribute('aria-invalid');
+        invalidateComparison('The comparison inputs changed. Run Compare evidence to evaluate the current selections and policy.');
+      });
+    }
     $('compareForm').addEventListener('submit', event => { event.preventDefault(); task('Comparing evidence and functional checks…', compareRuns, $('compareButton')); });
     $('rawDownloadButton').addEventListener('click', event => task('Preparing the original capture…', downloadRaw, event.currentTarget));
     $('reportDownloadButton').addEventListener('click', event => task('Generating the run report…', downloadReport, event.currentTarget));
@@ -996,6 +1076,7 @@
       const id = state.runs.some(run => same(run.run_id, requestedRun)) ? requestedRun : state.runs[0]?.run_id;
       if (id) await loadRun(id); else { $('emptyState').hidden = false; $('workspace').hidden = true; }
     });
+    if (!state.analysis) { $('emptyState').hidden = false; $('workspace').hidden = true; }
     if (!state.health) {
       $('connectionStatus').className = 'connection-status error';
       $('connectionStatus').replaceChildren(node('span', 'status-dot'), node('span', '', 'Local connection unavailable'));

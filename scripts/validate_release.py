@@ -77,7 +77,8 @@ def main():
     checks.append(check([node, "--check", "ipc_casebook/static/app.js"]) if node else
                   {"command": ["node", "--check", "ipc_casebook/static/app.js"], "status": "NOT_RUN", "reason": "Node is unavailable; it is optional for static validation."})
     if shutil.which("sh"):
-        checks.append(check(["sh", "-n", "start.sh", "qnx-sample/run_pair.sh"]))
+        for script in ("start.sh", "qnx-sample/run_pair.sh", "qnx-sample/run_verification.sh"):
+            checks.append(check(["sh", "-n", script]))
     doctor = check([sys.executable, "scripts/qnx_doctor.py"])
     try:
         environment = json.loads(doctor.get("output", "{}"))

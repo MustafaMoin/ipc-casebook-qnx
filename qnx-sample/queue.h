@@ -16,6 +16,8 @@ typedef struct {
 
 int cb_queue_init(cb_queue *q, size_t capacity);
 int cb_queue_try_push(cb_queue *q, uint32_t item);
+/* accepted runs while holding q->mutex, before a consumer can observe the item.
+ * It must not reenter this queue or perform a potentially blocking operation. */
 int cb_queue_try_push_observed(cb_queue *q, uint32_t item,
                                void (*accepted)(void *, uint32_t), void *arg);
 int cb_queue_pop(cb_queue *q, uint32_t *item); /* 1=item, 0=closed+empty */

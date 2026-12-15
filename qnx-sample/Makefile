@@ -13,7 +13,7 @@ targets:
 build:
 	mkdir -p build
 
-build/casebook_demo: casebook_demo.c queue.c queue.h | build
+build/casebook_demo: casebook_demo.c queue.c queue.h stop.h | build
 	@test -n "$(TARGET)" || (echo "Set TARGET to a target listed by qcc -V, e.g. gcc_ntox86_64 if installed."; exit 2)
 	$(QCC) -V$(TARGET) $(CFLAGS) casebook_demo.c queue.c -o $@
 

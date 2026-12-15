@@ -1,9 +1,15 @@
 {
   "schema_version": "casebook.comparison.v1",
-  "comparison_id": "comparison-13bf4c4b337113dfabbbfed2",
+  "comparison_id": "comparison-b8753b7fd6f3ed4cafac72cb",
   "state": "inconclusive",
   "comparable": false,
   "compatibility": [
+    {
+      "field": "engine_version",
+      "baseline": "casebook.engine.v2",
+      "candidate": "casebook.engine.v2",
+      "match": true
+    },
     {
       "field": "workload_id",
       "baseline": "three-deterministic-control-requests-v1",
@@ -91,8 +97,8 @@
   ],
   "baseline_run_id": "synthetic-baseline",
   "candidate_run_id": "synthetic-mismatch",
-  "baseline_analysis_id": "analysis-d632d04c02712a5c6e76a389",
-  "candidate_analysis_id": "analysis-a3e5c04a3dad774b7a9f2d4b",
+  "baseline_analysis_id": "analysis-52dbab39c5249a213d2731de",
+  "candidate_analysis_id": "analysis-6197bb496ce4d9894863104d",
   "source_kind": "synthetic_fixture",
   "policy": {
     "operation": "control.request",
@@ -177,7 +183,7 @@
   },
   "findings": [
     {
-      "analysis_id": "comparison-13bf4c4b337113dfabbbfed2",
+      "analysis_id": "comparison-b8753b7fd6f3ed4cafac72cb",
       "rule_id": "R004",
       "rule_version": 1,
       "severity": "warning",
@@ -233,7 +239,7 @@
         "This verdict applies to the recorded workload, not all possible executions.",
         "Separate boots are valid: only per-run durations, not absolute timestamps, are compared."
       ],
-      "finding_id": "finding-75f9c6ea7f0d01270dc829e8"
+      "finding_id": "finding-760f6486aa64ef2903dbd698"
     }
   ],
   "limitations": [
@@ -254,5 +260,5 @@
     "allowed_delta_ns": "4400000",
     "expression": "candidate - baseline > max(absolute_tolerance_ns, baseline * relative_tolerance)"
   },
-  "content_digest": "3d994c6e2e18f2efdbb44bd6c4f3c5f8cebca031b76fb46b3b254cd1ce395ce7"
+  "content_digest": "48d8a8fa9f787e236796028740983443fb455c36bfcb4e14a50165e623354699"
 }

@@ -172,6 +172,14 @@ class CapturePackageTests(unittest.TestCase):
         with self.assertRaisesRegex(package.PackageError, "already exists"):
             package.write_capture(capture, output)
 
+    def test_packaged_output_must_fit_the_import_limit(self):
+        capture = package.build_capture(self.base)
+        output = self.base / "too-large.json"
+        with mock.patch.object(package, "MAX_TOTAL_BYTES", 64):
+            with self.assertRaisesRegex(package.PackageError, "import limit"):
+                package.write_capture(capture, output)
+        self.assertFalse(output.exists())
+
     def test_packaged_fixture_matches_engine_contract(self):
         # Host-only integration: this does not turn this synthetic input into a native run.
         from ipc_casebook.engine import analyze_capture

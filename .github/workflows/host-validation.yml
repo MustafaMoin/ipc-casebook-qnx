@@ -1,0 +1,61 @@
+name: Host validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ['3.10', '3.12']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Standard-library product and host regression checks
+        run: python scripts/validate_release.py
+      - name: Generate and replay labeled demonstration evidence
+        run: python scripts/build_demo_evidence.py
+      - name: Preserve actual outcomes
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: host-${{ matrix.os }}-python-${{ matrix.python }}
+          path: evidence/
+          if-no-files-found: error
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install optional browser-test tools
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Exercise the actual local browser workflow
+        run: python scripts/browser_smoke.py --artifacts browser_artifacts
+      - name: Preserve screenshots and actual browser result
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-evidence
+          path: browser_artifacts/
+          if-no-files-found: warn

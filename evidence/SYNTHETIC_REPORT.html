@@ -133,10 +133,16 @@ summary{cursor:pointer}footer{margin-top:36px;color:#536459;font-size:13px}.stat
   ]
 }</pre></details></article></section><section><h2>Comparison</h2><p>Status: <strong>pass</strong></p><pre>{
   &quot;schema_version&quot;: &quot;casebook.comparison.v1&quot;,
-  &quot;comparison_id&quot;: &quot;comparison-5a5b8e0201c8b30fc785fdd4&quot;,
+  &quot;comparison_id&quot;: &quot;comparison-0b54ccde6f561c7b3aa0b30d&quot;,
   &quot;state&quot;: &quot;pass&quot;,
   &quot;comparable&quot;: true,
   &quot;compatibility&quot;: [
+    {
+      &quot;field&quot;: &quot;engine_version&quot;,
+      &quot;baseline&quot;: &quot;casebook.engine.v2&quot;,
+      &quot;candidate&quot;: &quot;casebook.engine.v2&quot;,
+      &quot;match&quot;: true
+    },
     {
       &quot;field&quot;: &quot;workload_id&quot;,
       &quot;baseline&quot;: &quot;three-deterministic-control-requests-v1&quot;,
@@ -224,8 +230,8 @@ summary{cursor:pointer}footer{margin-top:36px;color:#536459;font-size:13px}.stat
   ],
   &quot;baseline_run_id&quot;: &quot;synthetic-baseline&quot;,
   &quot;candidate_run_id&quot;: &quot;synthetic-candidate&quot;,
-  &quot;baseline_analysis_id&quot;: &quot;analysis-d632d04c02712a5c6e76a389&quot;,
-  &quot;candidate_analysis_id&quot;: &quot;analysis-0c5e895c9fb3a3be5981eea0&quot;,
+  &quot;baseline_analysis_id&quot;: &quot;analysis-52dbab39c5249a213d2731de&quot;,
+  &quot;candidate_analysis_id&quot;: &quot;analysis-04b7282547591366d2703209&quot;,
   &quot;source_kind&quot;: &quot;synthetic_fixture&quot;,
   &quot;policy&quot;: {
     &quot;operation&quot;: &quot;control.request&quot;,
@@ -310,7 +316,7 @@ summary{cursor:pointer}footer{margin-top:36px;color:#536459;font-size:13px}.stat
   },
   &quot;findings&quot;: [
     {
-      &quot;analysis_id&quot;: &quot;comparison-5a5b8e0201c8b30fc785fdd4&quot;,
+      &quot;analysis_id&quot;: &quot;comparison-0b54ccde6f561c7b3aa0b30d&quot;,
       &quot;rule_id&quot;: &quot;R004&quot;,
       &quot;rule_version&quot;: 1,
       &quot;severity&quot;: &quot;info&quot;,
@@ -366,7 +372,7 @@ summary{cursor:pointer}footer{margin-top:36px;color:#536459;font-size:13px}.stat
         &quot;This verdict applies to the recorded workload, not all possible executions.&quot;,
         &quot;Separate boots are valid: only per-run durations, not absolute timestamps, are compared.&quot;
       ],
-      &quot;finding_id&quot;: &quot;finding-6282cc667f00005589c515fe&quot;
+      &quot;finding_id&quot;: &quot;finding-71cdcc333dc56b93334b19b2&quot;
     }
   ],
   &quot;limitations&quot;: [
@@ -387,7 +393,7 @@ summary{cursor:pointer}footer{margin-top:36px;color:#536459;font-size:13px}.stat
     &quot;allowed_delta_ns&quot;: &quot;4400000&quot;,
     &quot;expression&quot;: &quot;candidate - baseline &gt; max(absolute_tolerance_ns, baseline * relative_tolerance)&quot;
   },
-  &quot;content_digest&quot;: &quot;05fd2c7efb7f96d0c769cc252477c7902f62db55f527d3bd78e7f0e2fce470b3&quot;
+  &quot;content_digest&quot;: &quot;c888144cc73042a066c67f350fa5352f1b8acd50f9f5cec42a9151c62fec04f3&quot;
 }</pre></section><section><h2>Capture quality</h2><pre>{
   &quot;accepted_events&quot;: 41,
   &quot;drop_count_complete&quot;: true,
@@ -459,6 +465,7 @@ summary{cursor:pointer}footer{margin-top:36px;color:#536459;font-size:13px}.stat
       &quot;rejected_ids&quot;: []
     },
     &quot;event_discrepancies&quot;: [],
+    &quot;event_error_ids&quot;: [],
     &quot;expected&quot;: 3,
     &quot;expected_ids&quot;: [
       &quot;item001&quot;,
@@ -524,9 +531,9 @@ summary{cursor:pointer}footer{margin-top:36px;color:#536459;font-size:13px}.stat
     &quot;relative_tolerance&quot;: 0.1,
     &quot;warmup_count&quot;: 0
   },
-  &quot;analysis_id&quot;: &quot;analysis-d632d04c02712a5c6e76a389&quot;,
+  &quot;analysis_id&quot;: &quot;analysis-52dbab39c5249a213d2731de&quot;,
   &quot;policy_hash&quot;: &quot;fdcb4a0530fa9da810332d328b73139edf9a03f2d158989d87dd2684de4b6d2a&quot;,
-  &quot;content_digest&quot;: &quot;198017d2afbbaa6aa3394beeec5c377a95d2814afeb9679b94cbc3c45a04dc40&quot;
+  &quot;content_digest&quot;: &quot;e1aafe41f8a1a5406f67d072dc47767f234af961768629d171e41f4871dd5001&quot;
 }</pre></section><section><h2>Limits of this evidence</h2><pre>[
   &quot;Intervals are observed application-call elapsed time, not pure CPU time or exact kernel SEND/REPLY wait states.&quot;,
   &quot;A nested interval suggests a path to investigate; it does not prove deadlock, priority inversion, or a universal root cause.&quot;,

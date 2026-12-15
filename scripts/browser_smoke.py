@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Optional browser acceptance check against the real IPC Casebook server.
 
-NOT_RUN in the authoring environment: a browser executable was unavailable.
 This script is a development check, not a runtime dependency or QNX test.
+See docs/UI_REVIEW.md for the recorded authoring-environment status. Including
+this script or compiling its Python source is not evidence that it was run.
 
 Install Playwright and its Chromium browser in a suitable local development
 environment, then run this script from the repository. It starts a fresh,
@@ -31,23 +32,27 @@ def main(argv=None):
     parser.add_argument("--browser-executable", help="Use an explicitly installed Chromium executable")
     parser.add_argument("--artifacts", default=str(PROJECT_ROOT / "browser_artifacts"), help="Screenshots, downloaded ZIP, and check report")
     args = parser.parse_args(argv)
-    try:
-        from playwright.sync_api import sync_playwright, expect
-    except ImportError:
-        print("Optional dependency missing. In a development environment, install playwright and its chromium browser; see docs/UI_REVIEW.md.", file=sys.stderr)
-        return 2
-    from ipc_casebook.examples import get_example
-    from ipc_casebook.server import create_server
-
     artifacts = Path(args.artifacts).expanduser().resolve()
     artifacts.mkdir(parents=True, exist_ok=True)
-    report = {"status": "RUNNING", "native_qnx_execution": "NOT_RUN", "checks": [], "limitations": [
+    report = {"status": "NOT_RUN", "native_qnx_execution": "NOT_RUN", "checks": [], "limitations": [
         "Uses synthetic fixtures and a real local host server, not a QNX runtime.",
         "Automated layout checks supplement, not replace, manual visual and screen-reader review.",
         "CSS zoom emulation is labeled separately from browser-native zoom.",
     ]}
+    try:
+        from playwright.sync_api import sync_playwright, expect
+    except ImportError:
+        report["reason"] = "Optional Playwright dependency is unavailable; no browser checks ran."
+        (artifacts / "browser-smoke-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print(report["reason"] + " See docs/UI_REVIEW.md for development-environment setup.", file=sys.stderr)
+        print("Report:", artifacts / "browser-smoke-report.json")
+        return 2
+    from ipc_casebook.examples import get_example
+    from ipc_casebook.server import create_server
+
     errors = []
     browser = None
+    browser_started = False
     page = None
 
     def passed(name):
@@ -66,6 +71,9 @@ def main(argv=None):
                 if args.browser_executable:
                     launch["executable_path"] = args.browser_executable
                 browser = playwright.chromium.launch(**launch)
+                browser_started = True
+                report["status"] = "RUNNING"
+                report["browser"] = {"name": "Chromium", "version": browser.version}
                 context = browser.new_context(viewport={"width": 1440, "height": 1050}, accept_downloads=True)
                 page = context.new_page()
                 page.set_default_timeout(15000)
@@ -110,6 +118,9 @@ def main(argv=None):
                 page.locator("#spanTableBody .row-select").last.focus()
                 page.keyboard.press("Enter")
                 expect(page.locator("#spanTableBody .row-select").last).to_have_attribute("aria-pressed", "true")
+                expect(page.locator("#spanTableBody .row-select").last).to_be_focused()
+                page.locator(".table-alternative .table-scroll").focus()
+                expect(page.locator(".table-alternative .table-scroll")).to_be_focused()
                 passed("Tabs and the tabular span alternative work with the keyboard")
 
                 page.locator("#budgetInput").fill("50")
@@ -143,6 +154,15 @@ def main(argv=None):
                 page.locator("#tabCompare").click()
                 page.locator("#baselineSelect").select_option(baseline_id)
                 page.locator("#candidateSelect").select_option(candidate_id)
+                page.locator(".comparison-policy summary").click()
+                page.locator("#absoluteToleranceInput").fill("invalid")
+                page.locator(".comparison-policy summary").click()
+                page.locator("#compareButton").click()
+                expect(page.locator("#absoluteToleranceInput")).to_have_attribute("aria-invalid", "true")
+                expect(page.locator("#absoluteToleranceInput")).to_be_focused()
+                expect(page.locator("#compareButton")).to_be_enabled()
+                page.locator("#absoluteToleranceInput").fill("0")
+                passed("Invalid comparison tolerance opens its disclosure and focuses the field")
                 page.locator("#compareButton").click()
                 expect(page.locator("#comparisonStatus")).to_contain_text("checks passed")
                 expect(page.locator("#comparisonStatus")).to_contain_text("synthetic evidence")
@@ -150,6 +170,13 @@ def main(argv=None):
                 expect(page.locator("#compareButton")).to_be_enabled()
                 page.screenshot(path=str(artifacts / "compare-desktop.png"), full_page=True)
                 passed("Comparable synthetic candidate passes the actual verification policy")
+                page.locator("#relativeToleranceInput").fill("1")
+                expect(page.locator("#comparisonResult")).to_be_hidden()
+                expect(page.locator("#includeComparison")).to_be_disabled()
+                page.locator("#compareButton").click()
+                expect(page.locator("#comparisonStatus")).to_contain_text("checks passed")
+                expect(page.locator("#compareButton")).to_be_enabled()
+                passed("Editing comparison policy clears the earlier verdict until recomputed")
 
                 bad_id = open_example("Fast but incorrect change")
                 page.locator("#tabCompare").click()
@@ -181,7 +208,7 @@ def main(argv=None):
                 passed("Exported ZIP reimports through the actual upload route")
 
                 capture = get_example("healthy")
-                literal = 'Literal <img src=x onerror="window.casebookUnexpectedMarkup=true"> text'
+                literal = 'Literal <img src=x onerror="window.casebookUnexpectedMarkup=true"> text ' + 'unbroken' * 40
                 capture["manifest"]["label"] = literal
                 capture_path = temporary_path / "literal-text.json"
                 capture_path.write_text(json.dumps(capture), encoding="utf-8")
@@ -200,6 +227,20 @@ def main(argv=None):
                 assert page.locator("#runSelect").input_value() == previous_id
                 expect(page.locator("#workspace")).to_be_visible()
                 passed("Malformed import reports an error and preserves the current investigation")
+
+                def unavailable_run(route):
+                    route.fulfill(status=404, content_type="application/json", body=json.dumps({"error": "Simulated capture unavailable"}))
+
+                unavailable_url = url + "/api/v1/runs/" + baseline_id
+                page.route(unavailable_url, unavailable_run)
+                try:
+                    page.locator("#runSelect").select_option(baseline_id)
+                    expect(page.locator("#globalNotice")).to_contain_text("Simulated capture unavailable")
+                    expect(page.locator("#runSelect")).to_have_value(previous_id)
+                    expect(page.locator("#pageDescription")).to_have_text(literal)
+                    passed("Simulated run-load failure restores the selector and keeps the displayed evidence")
+                finally:
+                    page.unroute(unavailable_url, unavailable_run)
 
                 page.locator("#tabInvestigate").click()
                 for width, height, label in [(1440, 1050, "desktop"), (900, 1100, "tablet"), (390, 844, "phone")]:
@@ -227,7 +268,7 @@ def main(argv=None):
                 browser.close()
                 browser = None
         except Exception as error:
-            report["status"] = "FAIL"
+            report["status"] = "FAIL" if browser_started else "NOT_RUN"
             report["error"] = str(error)
             report["traceback"] = traceback.format_exc()
             if page is not None:
@@ -235,7 +276,7 @@ def main(argv=None):
                     page.screenshot(path=str(artifacts / "failure.png"), full_page=True)
                 except Exception:
                     pass
-            print("FAIL:", error, file=sys.stderr)
+            print(report["status"] + ":", error, file=sys.stderr)
         finally:
             if browser is not None:
                 try:
@@ -248,7 +289,7 @@ def main(argv=None):
             report["browser_errors"] = errors
             (artifacts / "browser-smoke-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print("Report:", artifacts / "browser-smoke-report.json")
-    return 0 if report["status"] == "PASS" else 1
+    return 0 if report["status"] == "PASS" else 2 if report["status"] == "NOT_RUN" else 1
 
 
 if __name__ == "__main__":

@@ -67,6 +67,31 @@ class CLITests(unittest.TestCase):
             self.assertEqual(0, result.returncode, result.stderr)
             self.assertIn("Casebook" if argument == "--version" else "ipc-casebook", result.stdout)
 
+    def test_verdict_gate_distinguishes_pass_fail_and_inconclusive(self):
+        for name, expected in (("healthy", 0), ("baseline", 3), ("incomplete", 4)):
+            with self.subTest(name=name):
+                capture = self.root / (name + ".json")
+                analysis = self.root / (name + ".analysis.json")
+                self.assertEqual(0, self.run_cli("examples", name, "--out", capture).returncode)
+                result = self.run_cli("analyze", capture, "--fail-on-verdict", "--out", analysis)
+                self.assertEqual(expected, result.returncode, result.stderr)
+                self.assertTrue(analysis.is_file(), "Gate outcomes must retain reviewable evidence.")
+                self.assertNotIn("Traceback", result.stderr)
+
+    def test_comparison_gate_writes_evidence_on_regression_and_mismatch(self):
+        data = self.root / "cases"
+        for name in ("baseline", "candidate", "dropped-work", "mismatch"):
+            capture = self.root / (name + ".json")
+            self.assertEqual(0, self.run_cli("examples", name, "--out", capture).returncode)
+            self.assertEqual(0, self.run_cli("import", capture, "--data-dir", data).returncode)
+        for candidate, expected in (("candidate", 0), ("dropped-work", 3), ("mismatch", 4)):
+            with self.subTest(candidate=candidate):
+                report = self.root / (candidate + ".comparison.json")
+                result = self.run_cli("compare", "synthetic-baseline", "synthetic-" + candidate,
+                                      "--data-dir", data, "--fail-on-verdict", "--out", report)
+                self.assertEqual(expected, result.returncode, result.stderr)
+                self.assertTrue(report.is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -11,3 +11,7 @@ qnx-sample/captures/
 *.log
 !evidence/VALIDATION.log
 .DS_Store
+browser_artifacts/
+native-build/
+native-results/
+native-verification/

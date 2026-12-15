@@ -6,7 +6,9 @@ import argparse
 from copy import deepcopy
 import hashlib
 import json
+import os
 from pathlib import Path
+import stat
 
 MAX_TOTAL_BYTES = 50 * 1024 * 1024
 MAX_EVENTS = 100_000
@@ -56,10 +58,18 @@ def build_capture(directory: str | Path) -> dict:
         path = base / name
         if path.is_symlink() or not path.is_file() or path.resolve().parent != base:
             raise PackageError(f"Missing, unsafe or non-regular capture file: {name}")
-        size = path.stat().st_size
-        if size > MAX_TOTAL_BYTES or total + size > MAX_TOTAL_BYTES:
-            raise PackageError("Capture exceeds the 50 MiB uncompressed input limit.")
-        raw = path.read_bytes()
+        # Bound the actual read as well as the advertised size: a concurrently
+        # growing file must not force an unbounded allocation. Reject a replaced
+        # final-component symlink where the host supports O_NOFOLLOW.
+        flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+        fd = os.open(path, flags)
+        with os.fdopen(fd, "rb") as handle:
+            info = os.fstat(handle.fileno())
+            if not stat.S_ISREG(info.st_mode):
+                raise PackageError(f"Non-regular capture file: {name}")
+            if info.st_size > MAX_TOTAL_BYTES - total:
+                raise PackageError("Capture exceeds the 50 MiB uncompressed input limit.")
+            raw = handle.read(MAX_TOTAL_BYTES - total + 1)
         total += len(raw)
         if total > MAX_TOTAL_BYTES:
             raise PackageError("Capture changed size or exceeds the input limit.")
@@ -153,6 +163,8 @@ def write_capture(capture: dict, output: str | Path) -> str:
     if path.exists() or path.is_symlink():
         raise PackageError("Output already exists; choose a fresh capture path.")
     raw = (json.dumps(capture, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+    if len(raw) > MAX_TOTAL_BYTES:
+        raise PackageError("Packaged JSON exceeds the 50 MiB import limit. Split the workload into smaller complete runs; do not truncate evidence.")
     # Exclusive create prevents silently replacing a source or another capture.
     try:
         with path.open("xb") as handle:

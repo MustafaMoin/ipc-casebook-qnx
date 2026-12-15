@@ -11,6 +11,12 @@
   "qemu_aarch64_available": false,
   "native_build_verified": false,
   "target_execution_verified": false,
+  "compiler_queries": [],
+  "sdk_environment": {
+    "QNX_HOST": null,
+    "QNX_TARGET": null,
+    "QCC_CONF_PATH": null
+  },
   "issues": [
     "qcc is absent from PATH. Native compilation and QNX execution are UNVERIFIED. Host replay can still run."
   ]

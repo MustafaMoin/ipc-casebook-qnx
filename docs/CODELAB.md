@@ -60,7 +60,7 @@ Inspect these distinctions:
 - **R003:** invalid, missing or failed evidence limits the verdict.
 - **R004:** a comparison must check context, timing and preserved behavior.
 
-The baseline's failure is the intended fixture outcome. CLI exit code zero means the command completed; inspect the JSON verdict to determine whether the engineering checks pass.
+The baseline's failure is the intended fixture outcome. By default CLI exit code zero means the command completed; inspect the JSON verdict. Add `--fail-on-verdict` to receive exit 3 for a failed verdict or 4 for inconclusive evidence, while retaining the output files.
 
 ## 4. Import the inputs into a local case store
 

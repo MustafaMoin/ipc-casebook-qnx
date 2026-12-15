@@ -58,7 +58,7 @@ ZIP bundles contain raw captures, their policies, derived analyses, reports and 
 
 Writes use a temporary file, flush and atomic replacement. Bundle import validates all captures and its comparison policy before creating or updating cases. A local disk failure can still interrupt a multi-file operation; original files remain individually verifiable. There is no distributed transaction or multi-user database in this release.
 
-Use one writing application process per data directory. Threaded requests inside the server are serialized for mutations; independent CLI/server processes do not share an interprocess transaction lock. Give a separate data directory to a second running instance or stop the server before concurrent CLI writes to that same directory.
+Concurrent CLI/server mutations on a local case directory share an operating-system file lock as well as a reentrant thread lock. Comparisons select their revisions under that lock; reanalysis returns its own saved revision. Acquisition has a 30-second timeout with a controlled busy error. Unique temporary files prevent temporary-name collisions. Multi-process tests preserve all twelve concurrent revisions and exercise timeout and process-exit lock release. Network filesystems and distributed transactions are unsupported; construct a new store instance in each worker process. See `AUTOMATION.md` for operational details and primary locking references.
 
 ## Local security boundary
 

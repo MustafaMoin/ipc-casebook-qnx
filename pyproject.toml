@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ipc-casebook"
-version = "0.1.0"
+version = "0.2.0"
 description = "Offline evidence-led investigation and replay of instrumented QNX IPC captures"
 requires-python = ">=3.10"
 license = {text = "MIT"}
