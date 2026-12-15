@@ -1,5 +1,14 @@
 # Release changes
 
+## Windows release verification
+
+- Verified the application in Chrome on Windows and reviewed screenshots at desktop, tablet and phone widths.
+- Added a keyboard-accessible link from findings to the evidence note. Long labels fit the phone view and remain available in the manifest.
+- Preserved Unix line endings for QNX scripts transferred from Windows.
+- Kept the portable queue's signal-to-thread test active on MinGW and added a `--no-open` launcher option for repeatable host checks.
+- Kept unusually compressible original evidence exportable and replayable within the existing ZIP limits.
+- Returned the same session error for invalid ASCII and non-ASCII credentials.
+
 ## 0.2.0 — engine `casebook.engine.v2`
 
 This revision hardens the completed host workflow and adds a repeatable native verification handoff. It does not promote synthetic or portable-host tests into QNX execution evidence.
@@ -20,7 +29,7 @@ This revision hardens the completed host workflow and adds a repeatable native v
 - Derived evidence receives sufficient nesting headroom to retain a valid input payload through store, report, export and replay.
 - `analyze` and `compare` support `--fail-on-verdict`; outputs remain available on failed/inconclusive gates.
 - Launchers choose an available loopback port and show an actionable Python version/setup message.
-- GitHub workflow source covers a host platform matrix and actual browser checks. Remote execution remains unrun until the repository is published and jobs execute.
+- GitHub workflow source covers a host platform matrix and actual browser checks. Current execution reports are linked in [Release status](RELEASE_STATUS.md).
 - `check_source_package.py` verifies the final archive inventory/hashes and exercises its cleanly extracted source without site-packages.
 
 ### Interface
@@ -40,7 +49,7 @@ This revision hardens the completed host workflow and adds a repeatable native v
 
 ### Still requiring external execution or account access
 
-Actual QNX compilation/execution and instrumentation overhead; rendered browser/manual accessibility review; Windows/macOS host execution; public repository and real demo-video publication; organizer submission receipt. Future multi-user collaboration, arbitrary trace adapters and demand/adoption studies remain outside the bounded host release.
+Actual QNX compilation, execution and instrumentation overhead, manual assistive-technology review, and the owner-controlled video and entry. Future multi-user collaboration, arbitrary trace adapters and demand/adoption studies remain outside the bounded host release.
 
 ## 0.1.0
 

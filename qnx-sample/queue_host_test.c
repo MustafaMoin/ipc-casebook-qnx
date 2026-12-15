@@ -113,10 +113,15 @@ int main(void) {
     cb_stop internal_stop = CB_STOP_INITIALIZER;
     cb_stop_request(&internal_stop, 0);
     assert(cb_stop_requested(&internal_stop) && cb_stop_signal(&internal_stop) == 0);
+#ifdef _WIN32
+    /* MinGW provides C signal() but does not provide POSIX sigaction(). */
+    assert(signal(SIGTERM, handle_signal) != SIG_ERR);
+#else
     struct sigaction action = {0};
     action.sa_handler = handle_signal;
     assert(sigemptyset(&action.sa_mask) == 0);
     assert(sigaction(SIGTERM, &action, NULL) == 0);
+#endif
     assert(pthread_create(&worker, NULL, wait_for_signal, NULL) == 0);
     assert(raise(SIGTERM) == 0);
     assert(pthread_join(worker, NULL) == 0);

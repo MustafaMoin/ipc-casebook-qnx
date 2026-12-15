@@ -1,16 +1,16 @@
 {
   "schema_version": "casebook.validation.v1",
   "product_version": "0.2.0",
-  "recorded_at_utc": "2026-12-15T14:28:52.172550+00:00",
-  "recorded_at_pakistan": "2026-12-15T19:28:52.172550+05:00",
+  "recorded_at_utc": "2026-12-15T16:09:15.169106+00:00",
+  "recorded_at_pakistan": "2026-12-15T21:09:15.169106+05:00",
   "environment": {
-    "python": "3.12.16",
-    "system": "Linux",
-    "machine": "x86_64",
+    "python": "3.12.3",
+    "system": "Windows",
+    "machine": "AMD64",
     "runtime_dependencies": "Python standard library only",
-    "cc_available": true
+    "cc_available": false
   },
-  "source_sha256": "4b71e4c1711b8ebce1c9af847308223d80a33c314511aa1860bc9f496d2e8676",
+  "source_sha256": "2155c0c09eb633542888a63a04c1691fdac10a753883df914cc56e5b7a0fe814",
   "source_files": [
     {
       "path": "ipc_casebook/__init__.py",
@@ -22,7 +22,7 @@
     },
     {
       "path": "ipc_casebook/cli.py",
-      "sha256": "d13dc467ef6b5df7a447a8f9877f8980855bf7bb7c12e0284c7868d6dd86d2a7"
+      "sha256": "5348f2e0daa0509a3fd6284444d7ba1a5faafc4f2f12cf055b067d3f59450ea4"
     },
     {
       "path": "ipc_casebook/engine.py",
@@ -38,31 +38,31 @@
     },
     {
       "path": "ipc_casebook/server.py",
-      "sha256": "60ed69c31f29918235876a148cac7ee04b980f9ad7d8820222d05c111596ff75"
+      "sha256": "f2484e034dfac3eb302a77c61ea5cbea843888af47649a7525d5e8cfac85ccdf"
     },
     {
       "path": "ipc_casebook/static/app.js",
-      "sha256": "b932090cb1cef0a6c2b505a0310c486e0b45018ca4096675ea8df5ed1224d170"
+      "sha256": "2c40673a5d482f3e6745eec8a034a6aa6c925addca3644e015a121cf973077ca"
     },
     {
       "path": "ipc_casebook/static/index.html",
-      "sha256": "a13b29927a0aad5ef43125b5b463177a634b97808c0b05e01cab1c295d1def52"
+      "sha256": "469246c1467ded782801a83c0f81348ce1b0bebb4f01702ec49fbd518e54d141"
     },
     {
       "path": "ipc_casebook/static/style.css",
-      "sha256": "2503684e8d6510f3d2a9204f88edb37bcdf461561932d0670a727c3bd13f8eaf"
+      "sha256": "7f7e0e4894a1530ed13169c018ab896859c8db6ac666138624bd13fe7368b8fe"
     },
     {
       "path": "ipc_casebook/storage.py",
-      "sha256": "75da91fd8122c0d6d669838cb1f7ebd84c1b0e20934c1f5f0f72badcabe87d7b"
-    },
-    {
-      "path": "qnx-sample/Makefile",
-      "sha256": "dbeb31cd6ab15c4eaeafe1cf39f3058200fd4177db936d2966a8fb8afdcd1d26"
+      "sha256": "c9742ae4c4072a2d3acc8b3174c95c77719b9a63b38a812de833a55c56cdabb1"
     },
     {
       "path": "qnx-sample/casebook_demo.c",
       "sha256": "15f8df760cda91e348d1d3a5b0072168bea4baa984893ae82b6f0c0a67e620e6"
+    },
+    {
+      "path": "qnx-sample/Makefile",
+      "sha256": "dbeb31cd6ab15c4eaeafe1cf39f3058200fd4177db936d2966a8fb8afdcd1d26"
     },
     {
       "path": "qnx-sample/queue.c",
@@ -74,7 +74,7 @@
     },
     {
       "path": "qnx-sample/queue_host_test.c",
-      "sha256": "2f39b03ce016a72df25c125894ea92cbbb571bd06b1813c94e21b8fe57082a5f"
+      "sha256": "30fcaed2a1b96227c7d0b52b3813b236670de4dfb64dee71defeb97f42469a66"
     },
     {
       "path": "qnx-sample/run_pair.sh",
@@ -90,7 +90,7 @@
     },
     {
       "path": "scripts/browser_smoke.py",
-      "sha256": "ea5c7e6c0b4a2ee49228cb74cf55188abe9b2741df424bd332687443768a995b"
+      "sha256": "67a2bbaf5afefaf6c12cf7a184e17b286c37cb45434dea30948d889bedac5ab9"
     },
     {
       "path": "scripts/build_demo_evidence.py",
@@ -118,7 +118,7 @@
     },
     {
       "path": "scripts/validate_release.py",
-      "sha256": "c7415fc49545e40b752fe3de63d8d4011c9b9b6c3149edcea349c01a6f805b88"
+      "sha256": "12cc8e35b537a1ab36eba5bf6505ce01545ec7c81d477718f8df4acf76d9a352"
     },
     {
       "path": "scripts/verify_qnx_capture.py",
@@ -130,11 +130,11 @@
     },
     {
       "path": "tests/test_api.py",
-      "sha256": "b5469362f753c3c488cc6847b0251926fe9b3edca8afeca746d1763c5b290d07"
+      "sha256": "03e1fcbd3e4d4fee8383ccf88384a1a52c299165bcea78fbea196fe38e7b66c7"
     },
     {
       "path": "tests/test_capture_package.py",
-      "sha256": "a95abe647f7e03fe094d68eb322614ab8ae0f9ef0383c4905551f227b8f377a8"
+      "sha256": "0088497483f544014cabc789bfa2eeb5eda09033f33e9c82f898f85d129507fc"
     },
     {
       "path": "tests/test_cli.py",
@@ -162,7 +162,7 @@
     },
     {
       "path": "tests/test_storage.py",
-      "sha256": "defa10bb7ded3fe4b9f126e7bbac6260c4068fd1a02b4681912b6e1f1962a46a"
+      "sha256": "bb2b48dadbfe6990323f0768fac7dca90b2d72d96591b3be04c904172321469b"
     },
     {
       "path": "tests/test_store_concurrency.py",
@@ -175,12 +175,12 @@
   ],
   "automated_host_tests": {
     "status": "PASS",
-    "run": 185,
-    "passed": 185,
+    "run": 186,
+    "passed": 183,
     "failed": 0,
     "errors": 0,
-    "skipped": 0,
-    "seconds": 11.4201,
+    "skipped": 3,
+    "seconds": 118.391,
     "cases": [
       {
         "id": "tests.test_api.APITests.test_01_session_security_and_loopback_health",
@@ -264,7 +264,8 @@
       },
       {
         "id": "tests.test_capture_package.CapturePackageTests.test_symlink_source_rejected",
-        "status": "PASS"
+        "status": "SKIP",
+        "reason": "This host cannot create test symlinks."
       },
       {
         "id": "tests.test_capture_package.CapturePackageTests.test_uint64_bounds_and_nonfinite_values_rejected",
@@ -276,7 +277,8 @@
       },
       {
         "id": "tests.test_capture_package.DoctorAndQueueTests.test_portable_queue_on_host",
-        "status": "PASS"
+        "status": "SKIP",
+        "reason": "No host C compiler. QNX execution remains unverified."
       },
       {
         "id": "tests.test_cli.CLITests.test_analysis_and_report_are_actual_outputs",
@@ -688,7 +690,8 @@
       },
       {
         "id": "tests.test_native_verification.NativeVerificationTests.test_symlink_input_is_rejected",
-        "status": "PASS"
+        "status": "SKIP",
+        "reason": "Host cannot create test symlinks."
       },
       {
         "id": "tests.test_native_verification.NativeVerificationTests.test_tampered_command_and_weakened_budget_are_rejected",
@@ -831,6 +834,10 @@
         "status": "PASS"
       },
       {
+        "id": "tests.test_storage.StorageTests.test_repetitive_original_bytes_export_and_replay_within_zip_limits",
+        "status": "PASS"
+      },
+      {
         "id": "tests.test_storage.StorageTests.test_saved_derived_analysis_is_not_trusted_on_replay",
         "status": "PASS"
       },
@@ -927,7 +934,7 @@
   "static_checks": [
     {
       "command": [
-        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "<user-profile>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "-m",
         "compileall",
         "-q",
@@ -937,28 +944,28 @@
       ],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.0522,
+      "seconds": 0.438,
       "output": ""
     },
     {
       "command": [
-        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "<user-profile>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "scripts/check_ui_static.py"
       ],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.1049,
-      "output": "{\n  \"schema_version\": \"casebook.ui-static.v1\",\n  \"html_ids\": 92,\n  \"checks\": {\n    \"unique_html_ids\": \"PASS\",\n    \"aria_and_label_targets_exist\": \"PASS\",\n    \"no_inline_event_handlers\": \"PASS\",\n    \"no_unsafe_html_assignment_or_eval\": \"PASS\",\n    \"no_remote_script_or_stylesheet_urls\": \"PASS\",\n    \"literal_js_element_ids_exist\": \"PASS\"\n  },\n  \"javascript_syntax\": {\n    \"status\": \"PASS\",\n    \"diagnostic\": \"\"\n  },\n  \"automated_css_parse\": {\n    \"status\": \"NOT_RUN\",\n    \"reason\": \"No CSS parser is available in the recorded development environment; CSS source was manually reviewed.\"\n  },\n  \"rendered_browser\": \"NOT_RUN\",\n  \"keyboard_and_screen_reader\": \"NOT_RUN\",\n  \"status\": \"PASS\"\n}\n"
+      "seconds": 0.671,
+      "output": "{\n  \"schema_version\": \"casebook.ui-static.v1\",\n  \"html_ids\": 93,\n  \"checks\": {\n    \"unique_html_ids\": \"PASS\",\n    \"aria_and_label_targets_exist\": \"PASS\",\n    \"no_inline_event_handlers\": \"PASS\",\n    \"no_unsafe_html_assignment_or_eval\": \"PASS\",\n    \"no_remote_script_or_stylesheet_urls\": \"PASS\",\n    \"literal_js_element_ids_exist\": \"PASS\"\n  },\n  \"javascript_syntax\": {\n    \"status\": \"PASS\",\n    \"diagnostic\": \"\"\n  },\n  \"automated_css_parse\": {\n    \"status\": \"NOT_RUN\",\n    \"reason\": \"No CSS parser is available in the recorded development environment; CSS source was manually reviewed.\"\n  },\n  \"rendered_browser\": \"NOT_RUN\",\n  \"keyboard_and_screen_reader\": \"NOT_RUN\",\n  \"status\": \"PASS\"\n}\n"
     },
     {
       "command": [
-        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "C:\\Program Files\\nodejs\\node.EXE",
         "--check",
         "ipc_casebook/static/app.js"
       ],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.0726,
+      "seconds": 0.188,
       "output": ""
     },
     {
@@ -969,7 +976,7 @@
       ],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.0014,
+      "seconds": 0.125,
       "output": ""
     },
     {
@@ -980,7 +987,7 @@
       ],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.0015,
+      "seconds": 0.141,
       "output": ""
     },
     {
@@ -991,7 +998,7 @@
       ],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.0011,
+      "seconds": 0.156,
       "output": ""
     }
   ],
@@ -1000,9 +1007,9 @@
     "reason": "No native build/target run is performed by this host validation script.",
     "doctor": {
       "schema_version": "casebook.doctor.v1",
-      "host_os": "Linux",
-      "host_architecture": "x86_64",
-      "python_version": "3.12.16",
+      "host_os": "Windows",
+      "host_architecture": "AMD64",
+      "python_version": "3.12.3",
       "qcc_available": false,
       "qcc_path": null,
       "qcc_version": null,

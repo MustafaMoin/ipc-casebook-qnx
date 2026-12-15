@@ -79,6 +79,18 @@ class StorageTests(unittest.TestCase):
         second.import_bundle(modified)
         self.assertEqual(self.store.get_analysis(self.run_id), second.get_analysis(self.run_id))
 
+    def test_repetitive_original_bytes_export_and_replay_within_zip_limits(self):
+        source = CaseStore(Path(self.temporary.name) / "repetitive-source")
+        original = canonical_bytes(self.capture) + b" " * (2 * 1024 * 1024)
+        source.import_capture(self.capture, original_bytes=original)
+        exported = source.export(self.run_id)
+        data = source.get_export(exported["export_id"])
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            self.assertEqual(archive.getinfo("captures/1/capture.json").compress_type, zipfile.ZIP_STORED)
+        replay = CaseStore(Path(self.temporary.name) / "repetitive-replay")
+        replay.import_bundle(data)
+        self.assertEqual(replay.get_raw_bytes(self.run_id), original)
+
     def test_integrity_and_path_attack_rejected(self):
         result = self.store.export(self.run_id)
         data = self.store.get_export(result["export_id"])

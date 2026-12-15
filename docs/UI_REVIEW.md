@@ -2,15 +2,9 @@
 
 ## Current status
 
-**Browser rendering and browser interaction checks: NOT_RUN in the authoring environment.**
+The Windows release passed the real Chrome smoke suite against a fresh local store. The [browser report](../evidence/BROWSER_WINDOWS.json) records the browser version and individual outcomes. Screenshot review covered desktop, 900 px and 390 px layouts. The release adds a focusable jump from findings to the evidence note, limits long capture labels to three visible lines on phones and keeps their full text in the capture manifest.
 
-The HTML, JavaScript, and CSS implement a real local API client. JavaScript syntax, static element references, ARIA relationships, data contracts, and important logic paths were reviewed. Ten focused source/DOM-logic regression checks passed during the final review. Those checks execute the shipped JavaScript with real analyzer outputs in a minimal DOM model; they do not execute a browser.
-
-Automated CSS parsing is **NOT_RUN** because no CSS parser was available. CSS received source review only. `evidence/UI_STATIC_CHECKS.json` distinguishes the executed JavaScript/HTML checks from unrun rendering, keyboard and CSS-parser checks.
-
-The environment did not contain a usable Chromium executable. Read-only inspection found a Debian launcher at `/usr/bin/chromium`, but its browser binary at `/usr/lib/chromium/chromium` was absent. An earlier browser download was blocked, and the available cloud browser could not connect to the local application. The final review did not retry those routes or install a browser. These limits are reported rather than treated as passing tests. The optional browser check below has been provided for a development environment with an installed browser; its inclusion is not a claim that it ran.
-
-Native QNX execution is a separate verification gate. A browser check against synthetic examples does not satisfy it.
+The suite covers keyboard tabs and span selection, import, evidence inspection, comparison, recovery from errors, downloads and replay. It checks 200% CSS zoom. Screen-reader use, browser-native zoom and a formal contrast audit remain open. All browser data in the smoke run comes from synthetic fixtures.
 
 ## What is implemented
 
@@ -117,29 +111,29 @@ By default, it writes screenshots, the downloaded synthetic evidence ZIP, and `b
 
 Record the browser/version, operating system, viewport, and result for each check. Use a fresh data directory so earlier cases do not hide empty-state problems.
 
-| Check | Expected behavior | Authoring status |
+| Check | Expected behavior | Release evidence |
 | --- | --- | --- |
-| First launch | Clearly explains supported input; import and examples lead to actual work | NOT_RUN in browser |
-| Baseline investigation | Correct API measurements, request selection, visible provenance, no ornamental “health” score | NOT_RUN in browser |
-| Timeline and table | Same spans and durations; missing/invalid endpoints remain incomplete, never guessed | NOT_RUN in browser |
-| Evidence links | Original source records resolve; exact large timestamps stay intact | NOT_RUN in browser |
-| Budget edit | Reanalysis changes findings; errors explain invalid input; comparison is recomputed afterward | NOT_RUN in browser |
-| Comparison edits and delayed responses | Earlier results clear when inputs or analysis revisions change; delayed responses cannot restore an obsolete verdict | NOT_RUN in browser; DOM-logic checks passed |
-| Failed run switch | Selector returns to the run whose evidence remains displayed; a clear error is announced | NOT_RUN in browser; DOM-logic checks passed |
-| Functional checks | Missing/dropped work is apparent even when candidate timing improves | NOT_RUN in browser |
-| Different-workload comparison | Unqualified improvement verdict is withheld | NOT_RUN in browser |
-| Incomplete capture | Quality issues and missing intervals remain visible | NOT_RUN in browser |
-| Export/replay | Downloaded ZIP reimports and preserves source labels and supported calculations | NOT_RUN in browser |
-| Keyboard navigation | Visible focus, tab arrows/Home/End, Enter/Space selection, accessible dialogs and close actions | NOT_RUN in browser |
-| Pagination and long details | Page changes keep focus on an enabled page control; internal tables/JSON scroll by keyboard; clipboard fallback works inside the modal | NOT_RUN in browser; DOM-logic checks passed |
+| First launch | Clearly explains supported input; import and examples lead to actual work | Chrome smoke passed |
+| Baseline investigation | Correct API measurements, request selection, visible provenance, no ornamental “health” score | Chrome smoke passed |
+| Timeline and table | Same spans and durations; missing/invalid endpoints remain incomplete, never guessed | Chrome keyboard span selection passed |
+| Evidence links | Original source records resolve; exact large timestamps stay intact | Chrome smoke passed |
+| Budget edit | Reanalysis changes findings; errors explain invalid input; comparison is recomputed afterward | Chrome smoke passed |
+| Comparison edits and delayed responses | Earlier results clear when inputs or analysis revisions change; delayed responses cannot restore an obsolete verdict | Chrome form edit check and host delayed-response regression passed |
+| Failed run switch | Selector returns to the run whose evidence remains displayed; a clear error is announced | Chrome smoke passed |
+| Functional checks | Missing/dropped work is apparent even when candidate timing improves | Chrome smoke passed for dropped work |
+| Different-workload comparison | Unqualified improvement verdict is withheld | Host API passed; browser execution pending |
+| Incomplete capture | Quality issues and missing intervals remain visible | Host API passed; dedicated browser case pending |
+| Export/replay | Downloaded ZIP reimports and preserves source labels and supported calculations | Chrome smoke passed |
+| Keyboard navigation | Visible focus, tab arrows/Home/End, Enter/Space selection, accessible dialogs and close actions | Chrome smoke passed for tabs, table selection and scroll focus |
+| Pagination and long details | Page changes keep focus on an enabled page control; internal tables/JSON scroll by keyboard; clipboard fallback works inside the modal | Host DOM logic passed; browser coverage includes focusable table scroll and long labels |
 | Screen reader | Landmarks, headings, names, tables, status messages, and dialog announcement make sense | NOT_RUN |
 | Color/contrast | Text and active states remain readable; meaning does not depend on red/green | NOT_RUN visually |
 | 200% browser zoom | Primary actions, error messages, and source references remain reachable | NOT_RUN |
-| 900px width | Main investigation and evidence remain usable; panels stack coherently | NOT_RUN visually |
-| 390px width | Page does not overflow; trace/table scroll inside their own containers | NOT_RUN visually |
+| 900px width | Main investigation and evidence remain usable; panels stack coherently | Chrome layout test and screenshot review passed |
+| 390px width | Page does not overflow; trace/table scroll inside their own containers | Chrome layout test and screenshot review passed |
 | Reduced motion | No essential information depends on motion; progress does not simulate a result | NOT_RUN visually |
-| Long source labels | User data wraps/truncates safely; full source remains inspectable | NOT_RUN visually |
-| Offline analysis | After opening the local app, import/analysis/compare/export require no external service | NOT_RUN in browser; API operates locally |
+| Long source labels | User data wraps/truncates safely; full source remains inspectable | Chrome smoke passed; full original label available in the manifest |
+| Offline analysis | After opening the local app, import/analysis/compare/export require no external service | Loopback workflow passed; offline browser mode pending |
 
 ## Distinctive design decisions
 
@@ -147,4 +141,4 @@ The visual treatment is an engineering casebook: warm paper surfaces, a graphite
 
 The experience must remain useful when it cannot conclude. A clear “inconclusive” result with an actionable next check is part of the product, not an exception to hide.
 
-Before a public demo, inspect real browser screenshots and run the native QNX proof separately. Report any remaining limitation directly in the submission.
+Use the synthetic provenance banner in host demonstrations. The native QNX procedure is in [Native verification](NATIVE_VERIFICATION.md).

@@ -27,7 +27,7 @@ python --version
 python -m ipc_casebook serve --open
 ```
 
-**Host examples ke liye:** API key, paid AI subscription, `pip install`, Node installation ya QNX SDK ki zaroorat nahi. Python runtime chahiye. Windows launcher diya gaya hai; is development environment mein actual Windows browser walkthrough nahi hua.
+**Host examples ke liye:** API key, paid AI subscription, `pip install`, Node installation ya QNX SDK ki zaroorat nahi. Python runtime chahiye. Windows par Chrome browser ke checks pass hue. Details [UI review](docs/UI_REVIEW.md) mein hain.
 
 ## 2. Sab se pehle ye chaar examples dekhein
 
@@ -90,9 +90,9 @@ Poora comparison aur clean ZIP replay step-by-step [CODELAB.md](docs/CODELAB.md)
 | Host analysis, CLI, local API aur storage | Implemented; automated host checks pass. Final count packaged validation report mein dekhein. |
 | Synthetic examples, negative cases, comparison aur ZIP replay | Implemented aur host tests mein checked. |
 | UI HTML/CSS/JavaScript | Implemented; source/syntax aur API checks kiye gaye. |
-| UI ka actual rendered-browser walkthrough | **NOT_RUN** — yahan usable browser nahi tha aur cloud browser workspace service tak connect nahi kar saka. Apne browser mein pehla walkthrough karna baqi hai. |
+| UI ka rendered-browser workflow | Windows Chrome par pass. |
 | Native QNX sample | Actual QNX APIs wala C source diya gaya hai; build/run **UNVERIFIED**. |
-| Public GitHub/GitLab repository | Abhi publish nahi hua. |
+| Public GitHub repository | [Source available](https://github.com/MustafaMoin/ipc-casebook-qnx). |
 | Demo video / YouTube upload | Abhi record ya upload nahi hua. |
 | Devpost submission | Abhi submit nahi hui. |
 

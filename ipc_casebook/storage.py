@@ -189,6 +189,22 @@ def _shared_lock(root):
         return lock
 
 
+def _exceeds_compression_ratio(info):
+    return info.file_size > 1024 * 1024 and info.file_size > 200 * max(1, info.compress_size)
+
+
+def _write_bundle(files, uncompressed=()):
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        for name, content in sorted(files.items()):
+            info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+            info.external_attr = (stat.S_IFREG | 0o600) << 16
+            compression = zipfile.ZIP_STORED if name in uncompressed else zipfile.ZIP_DEFLATED
+            archive.writestr(info, content, compress_type=compression, compresslevel=6)
+        excessive = {info.filename for info in archive.infolist() if _exceeds_compression_ratio(info)}
+    return buffer.getvalue(), excessive
+
+
 def read_bundle(data):
     """Validate an in-memory bundle; never extract archive paths to disk."""
     if len(data) > MAX_IMPORT_BYTES:
@@ -221,7 +237,7 @@ def read_bundle(data):
                 expanded += info.file_size
                 if expanded > MAX_EXPANDED_BYTES or info.file_size > MAX_IMPORT_BYTES:
                     raise StorageError("Expanded bundle exceeds the size limit.")
-                if info.file_size > 1024 * 1024 and info.file_size / max(1, info.compress_size) > 200:
+                if _exceeds_compression_ratio(info):
                     raise StorageError("Archive compression ratio exceeds the safety limit.")
                 content = archive.read(info)
                 if len(content) != info.file_size:
@@ -448,14 +464,9 @@ class CaseStore:
                                        "policy": comparison.get("policy", {})} if comparison else None,
                         "files": {name: digest(content) for name, content in sorted(files.items())}}
             files["bundle.json"] = canonical_bytes(manifest)
-            buffer = io.BytesIO()
-            with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
-                for name, content in sorted(files.items()):
-                    info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
-                    info.compress_type = zipfile.ZIP_DEFLATED
-                    info.external_attr = (stat.S_IFREG | 0o600) << 16
-                    archive.writestr(info, content)
-            data = buffer.getvalue()
+            data, excessive = _write_bundle(files)
+            if excessive:
+                data, _ = _write_bundle(files, uncompressed=excessive)
             if len(data) > MAX_IMPORT_BYTES:
                 raise StorageError("Export exceeds the replay import size limit.")
             # Every export must also satisfy this release's own replay boundaries.

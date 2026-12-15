@@ -6,9 +6,9 @@ This release contains an implemented **local host analyzer** using Python 3.10+ 
 
 The source also contains a native QNX sample using real message-passing APIs. **Native compilation and target execution are UNVERIFIED:** `qcc` and QEMU were unavailable in the development environment. The native sample is one process with client/controller/telemetry role threads, plus a worker in asynchronous mode; it is not a three-process isolation demonstration.
 
-Automated host checks, UI source/syntax checks and API checks have passed. Use the release's final validation report for the exact test count and commands. **Rendered-browser walkthrough: NOT_RUN.** A usable local browser was unavailable and the cloud browser could not connect to the workspace service. The UI must receive a real visual/interaction walkthrough before recording the demo.
+Automated host and live Chrome workflows passed in Windows. See [release status](RELEASE_STATUS.md) for evidence and manual accessibility follow-up.
 
-**Publication status:** public repository NOT_DONE; recorded demo NOT_DONE; video upload NOT_DONE; Devpost entry/submission NOT_DONE. No public URLs are invented in this document.
+Source is available in the [public GitHub repository](https://github.com/MustafaMoin/ipc-casebook-qnx). The owner handles the video and Devpost entry.
 
 ## 1. What the demonstration must establish
 

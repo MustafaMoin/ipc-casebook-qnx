@@ -106,6 +106,12 @@ def main():
     log = stream.getvalue() + "\nSTATIC CHECKS\n" + json.dumps(checks, indent=2) + "\n"
     (output / "VALIDATION.log").write_text(log, encoding="utf-8")
     (output / "QNX_ENVIRONMENT.json").write_text(json.dumps(environment, indent=2) + "\n", encoding="utf-8")
+    for case in result.cases:
+        if case["status"] in ("FAIL", "ERROR"):
+            print(case["status"] + ": " + case["id"], file=sys.stderr)
+    for item in checks:
+        if item["status"] == "FAIL":
+            print("FAIL: " + " ".join(item["command"]), file=sys.stderr)
     print(json.dumps({"tests": record["automated_host_tests"]["run"], "passed": record["automated_host_tests"]["passed"],
                       "failures": len(result.failures), "errors": len(result.errors), "skipped": len(result.skipped),
                       "source_sha256": source_hash, "report": "evidence/VALIDATION.json",

@@ -87,7 +87,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _authenticate(self):
         tokens = self.headers.get_all("X-Casebook-Token", [])
-        if len(tokens) != 1 or not hmac.compare_digest(tokens[0], self.server.token):
+        if len(tokens) != 1 or not tokens[0].isascii() or not hmac.compare_digest(tokens[0], self.server.token):
             raise HTTPError(401, "Missing or expired local session token. Reload the app.")
 
     def _body(self):

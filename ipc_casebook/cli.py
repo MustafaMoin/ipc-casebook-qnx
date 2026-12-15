@@ -42,7 +42,8 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command")
     serve = commands.add_parser("serve", help="Start the loopback UI")
     serve.add_argument("--port", type=int, default=8765)
-    serve.add_argument("--open", action="store_true", help="Open the local URL in your browser")
+    serve.add_argument("--open", action=argparse.BooleanOptionalAction, default=False,
+                       help="Open the local URL in your browser")
     commands.add_parser("doctor", help="Report host/native availability without claiming target verification")
     examples = commands.add_parser("examples", help="List or save explicitly synthetic examples")
     examples.add_argument("example_id", nargs="?")

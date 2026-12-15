@@ -327,6 +327,7 @@
     if (!analysis) return;
     $('pageTitle').textContent = 'Trace the request. Verify the change.';
     $('pageDescription').textContent = analysis.manifest.label || 'An investigation backed by capture records.';
+    $('pageDescription').title = analysis.manifest.label || '';
     const source = sourceDescription(analysis.source_kind || analysis.manifest.source_kind);
     $('sourceBadge').className = 'badge badge-' + source.category;
     $('sourceBadge').textContent = source.label;
@@ -915,6 +916,7 @@
       if (!Number.isFinite(value)) throw new Error('Relative tolerance is outside the supported numeric range.');
       return value;
     });
+    hideNotice();
     invalidateComparison('Comparing the selected captures and policy…');
     const sequence = state.comparisonSequence, loadSequence = state.loadSequence;
     let comparison;
@@ -1038,6 +1040,7 @@
     });
     document.querySelectorAll('[data-go-tab]').forEach(control => control.addEventListener('click', () => { showTab(control.dataset.goTab, true); document.querySelector('.tabs').scrollIntoView({ block: 'start', behavior: 'auto' }); }));
     for (const id of ['manifestButton', 'evidenceManifestButton']) $(id).addEventListener('click', openManifest);
+    $('viewFindingEvidence').addEventListener('click', () => $('evidenceRailTitle').focus());
     $('policyDetailsButton').addEventListener('click', openPolicy); $('qualityButton').addEventListener('click', openQuality);
     $('budgetForm').addEventListener('submit', event => { event.preventDefault(); task('Recomputing policy findings…', applyBudget, $('budgetApplyButton')); });
     $('requestSearch').addEventListener('input', () => { state.requestPage = 0; renderRequestTable(); });

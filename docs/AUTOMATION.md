@@ -1,6 +1,6 @@
 # Automation and repeatable verification
 
-The shipped GitHub Actions workflow is prepared source. It has **not run on GitHub in this release**. Local Linux outcomes are recorded separately in `evidence/VALIDATION.json`. A future CI artifact only supports the environment and checks recorded in that artifact.
+The [public Host validation workflow](https://github.com/MustafaMoin/ipc-casebook-qnx/actions) records each host and browser job. Local Windows outcomes are available in [host evidence](../evidence/VALIDATION.json) and [browser evidence](../evidence/BROWSER_WINDOWS.json). Each result applies to its own environment and recorded checks.
 
 ## Host checks
 

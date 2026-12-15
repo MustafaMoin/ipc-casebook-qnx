@@ -18,10 +18,10 @@ test_output_is_exclusive_and_digest_matches (tests.test_capture_package.CaptureP
 test_packaged_fixture_matches_engine_contract (tests.test_capture_package.CapturePackageTests.test_packaged_fixture_matches_engine_contract) ... ok
 test_packaged_output_must_fit_the_import_limit (tests.test_capture_package.CapturePackageTests.test_packaged_output_must_fit_the_import_limit) ... ok
 test_path_traversal_rejected (tests.test_capture_package.CapturePackageTests.test_path_traversal_rejected) ... ok
-test_symlink_source_rejected (tests.test_capture_package.CapturePackageTests.test_symlink_source_rejected) ... ok
+test_symlink_source_rejected (tests.test_capture_package.CapturePackageTests.test_symlink_source_rejected) ... skipped 'This host cannot create test symlinks.'
 test_uint64_bounds_and_nonfinite_values_rejected (tests.test_capture_package.CapturePackageTests.test_uint64_bounds_and_nonfinite_values_rejected) ... ok
 test_absent_sdk_report_is_honest (tests.test_capture_package.DoctorAndQueueTests.test_absent_sdk_report_is_honest) ... ok
-test_portable_queue_on_host (tests.test_capture_package.DoctorAndQueueTests.test_portable_queue_on_host) ... ok
+test_portable_queue_on_host (tests.test_capture_package.DoctorAndQueueTests.test_portable_queue_on_host) ... skipped 'No host C compiler. QNX execution remains unverified.'
 test_analysis_and_report_are_actual_outputs (tests.test_cli.CLITests.test_analysis_and_report_are_actual_outputs) ... ok
 test_bad_input_has_controlled_exit_and_no_traceback (tests.test_cli.CLITests.test_bad_input_has_controlled_exit_and_no_traceback) ... ok
 test_comparison_gate_writes_evidence_on_regression_and_mismatch (tests.test_cli.CLITests.test_comparison_gate_writes_evidence_on_regression_and_mismatch) ... ok
@@ -124,7 +124,7 @@ test_malformed_build_metadata_is_a_reported_failure (tests.test_native_verificat
 test_missing_summary_cannot_be_expected_negative_success (tests.test_native_verification.NativeVerificationTests.test_missing_summary_cannot_be_expected_negative_success) ... ok
 test_negative_exit_without_failure_records_does_not_pass (tests.test_native_verification.NativeVerificationTests.test_negative_exit_without_failure_records_does_not_pass) ... ok
 test_signal_negative_needs_application_and_runner_signal_evidence (tests.test_native_verification.NativeVerificationTests.test_signal_negative_needs_application_and_runner_signal_evidence) ... ok
-test_symlink_input_is_rejected (tests.test_native_verification.NativeVerificationTests.test_symlink_input_is_rejected) ... ok
+test_symlink_input_is_rejected (tests.test_native_verification.NativeVerificationTests.test_symlink_input_is_rejected) ... skipped 'Host cannot create test symlinks.'
 test_tampered_command_and_weakened_budget_are_rejected (tests.test_native_verification.NativeVerificationTests.test_tampered_command_and_weakened_budget_are_rejected) ... ok
 test_written_reports_are_reviewable_and_outputs_are_exclusive (tests.test_native_verification.NativeVerificationTests.test_written_reports_are_reviewable_and_outputs_are_exclusive) ... ok
 test_absent_qcc_records_not_run_without_compiling (tests.test_native_verification.RecordedBuildTests.test_absent_qcc_records_not_run_without_compiling) ... ok
@@ -160,6 +160,7 @@ test_original_json_bytes_preserved (tests.test_storage.StorageTests.test_origina
 test_oversize_derived_comparison_is_rejected_before_saving (tests.test_storage.StorageTests.test_oversize_derived_comparison_is_rejected_before_saving) ... ok
 test_raw_tampering_is_detected (tests.test_storage.StorageTests.test_raw_tampering_is_detected) ... ok
 test_reopen_preserves_saved_evidence (tests.test_storage.StorageTests.test_reopen_preserves_saved_evidence) ... ok
+test_repetitive_original_bytes_export_and_replay_within_zip_limits (tests.test_storage.StorageTests.test_repetitive_original_bytes_export_and_replay_within_zip_limits) ... ok
 test_saved_derived_analysis_is_not_trusted_on_replay (tests.test_storage.StorageTests.test_saved_derived_analysis_is_not_trusted_on_replay) ... ok
 test_untrusted_report_content_is_escaped (tests.test_storage.StorageTests.test_untrusted_report_content_is_escaped) ... ok
 test_container_depth_boundary_including_empty_container (tests.test_store_concurrency.JsonHardeningTests.test_container_depth_boundary_including_empty_container) ... ok
@@ -185,15 +186,15 @@ test_unverified_pair_does_not_become_a_complete_visual_interval (tests.test_ui_s
 test_scrolling_regions_and_policy_errors_have_accessible_targets (tests.test_ui_static.UIStaticTests.test_scrolling_regions_and_policy_errors_have_accessible_targets) ... ok
 
 ----------------------------------------------------------------------
-Ran 185 tests in 11.146s
+Ran 186 tests in 115.769s
 
-OK
+OK (skipped=3)
 
 STATIC CHECKS
 [
   {
     "command": [
-      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "<user-profile>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
       "-m",
       "compileall",
       "-q",
@@ -203,28 +204,28 @@ STATIC CHECKS
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.0522,
+    "seconds": 0.438,
     "output": ""
   },
   {
     "command": [
-      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "<user-profile>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
       "scripts/check_ui_static.py"
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.1049,
-    "output": "{\n  \"schema_version\": \"casebook.ui-static.v1\",\n  \"html_ids\": 92,\n  \"checks\": {\n    \"unique_html_ids\": \"PASS\",\n    \"aria_and_label_targets_exist\": \"PASS\",\n    \"no_inline_event_handlers\": \"PASS\",\n    \"no_unsafe_html_assignment_or_eval\": \"PASS\",\n    \"no_remote_script_or_stylesheet_urls\": \"PASS\",\n    \"literal_js_element_ids_exist\": \"PASS\"\n  },\n  \"javascript_syntax\": {\n    \"status\": \"PASS\",\n    \"diagnostic\": \"\"\n  },\n  \"automated_css_parse\": {\n    \"status\": \"NOT_RUN\",\n    \"reason\": \"No CSS parser is available in the recorded development environment; CSS source was manually reviewed.\"\n  },\n  \"rendered_browser\": \"NOT_RUN\",\n  \"keyboard_and_screen_reader\": \"NOT_RUN\",\n  \"status\": \"PASS\"\n}\n"
+    "seconds": 0.671,
+    "output": "{\n  \"schema_version\": \"casebook.ui-static.v1\",\n  \"html_ids\": 93,\n  \"checks\": {\n    \"unique_html_ids\": \"PASS\",\n    \"aria_and_label_targets_exist\": \"PASS\",\n    \"no_inline_event_handlers\": \"PASS\",\n    \"no_unsafe_html_assignment_or_eval\": \"PASS\",\n    \"no_remote_script_or_stylesheet_urls\": \"PASS\",\n    \"literal_js_element_ids_exist\": \"PASS\"\n  },\n  \"javascript_syntax\": {\n    \"status\": \"PASS\",\n    \"diagnostic\": \"\"\n  },\n  \"automated_css_parse\": {\n    \"status\": \"NOT_RUN\",\n    \"reason\": \"No CSS parser is available in the recorded development environment; CSS source was manually reviewed.\"\n  },\n  \"rendered_browser\": \"NOT_RUN\",\n  \"keyboard_and_screen_reader\": \"NOT_RUN\",\n  \"status\": \"PASS\"\n}\n"
   },
   {
     "command": [
-      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "C:\\Program Files\\nodejs\\node.EXE",
       "--check",
       "ipc_casebook/static/app.js"
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.0726,
+    "seconds": 0.188,
     "output": ""
   },
   {
@@ -235,7 +236,7 @@ STATIC CHECKS
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.0014,
+    "seconds": 0.125,
     "output": ""
   },
   {
@@ -246,7 +247,7 @@ STATIC CHECKS
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.0015,
+    "seconds": 0.141,
     "output": ""
   },
   {
@@ -257,7 +258,7 @@ STATIC CHECKS
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.0011,
+    "seconds": 0.156,
     "output": ""
   }
 ]

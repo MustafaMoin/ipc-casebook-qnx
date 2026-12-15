@@ -100,6 +100,8 @@ def main(argv=None):
                 passed("Baseline fixture is analyzed, labeled synthetic, and drawn from API data")
 
                 page.locator("#findingList .finding-row").first.click()
+                page.locator("#viewFindingEvidence").click()
+                expect(page.locator("#evidenceRailTitle")).to_be_focused()
                 page.locator("#evidenceContent .evidence-event-button").first.click()
                 expect(page.get_by_role("heading", name="Original captured record", exact=True)).to_be_visible()
                 expect(page.locator("#dialogBody")).to_contain_text("casebook.capture.v1")
@@ -165,6 +167,7 @@ def main(argv=None):
                 passed("Invalid comparison tolerance opens its disclosure and focuses the field")
                 page.locator("#compareButton").click()
                 expect(page.locator("#comparisonStatus")).to_contain_text("checks passed")
+                expect(page.locator("#globalNotice")).to_be_hidden()
                 expect(page.locator("#comparisonStatus")).to_contain_text("synthetic evidence")
                 expect(page.locator("#comparisonMetricBody")).to_contain_text("Latency samples")
                 expect(page.locator("#compareButton")).to_be_enabled()
@@ -242,6 +245,7 @@ def main(argv=None):
                 finally:
                     page.unroute(unavailable_url, unavailable_run)
 
+                page.locator("#dismissNotice").click()
                 page.locator("#tabInvestigate").click()
                 for width, height, label in [(1440, 1050, "desktop"), (900, 1100, "tablet"), (390, 844, "phone")]:
                     page.set_viewport_size({"width": width, "height": height})
@@ -250,6 +254,9 @@ def main(argv=None):
                     assert not overflow, "Whole-page horizontal overflow at " + str(width) + "px; internal trace/table scrolling is allowed."
                     expect(page.locator("#importButton")).to_be_visible()
                     expect(page.locator("#qualityButton")).to_be_visible()
+                    if label == "phone":
+                        assert page.locator("#pageDescription").evaluate("(el) => el.scrollHeight > el.clientHeight")
+                        assert page.locator("#pageDescription").get_attribute("title") == literal
                     passed("No whole-page overflow at " + str(width) + "px")
 
                 page.set_viewport_size({"width": 1440, "height": 1050})

@@ -6,6 +6,13 @@
 
 The host application can analyze and replay its labeled synthetic examples without installing QNX. That is the immediate usable route. Do not relabel those examples as native captures.
 
+## Windows host with an x86-64 QEMU target
+
+1. Sign in through [QNX Everywhere](https://www.qnx.com/products/everywhere/) and accept and deploy your non-commercial SDP 8.0 license using myQNX License Manager.
+2. Download the Windows installer from the [QNX Software Center](https://www.qnx.com/download/group.html?programid=29178). Use the official [installation guide](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.quickstart/topic/install_host.html) to install SDP 8.0 and initialize its command environment. Choose a drive with sufficient free space for the SDK and target image.
+3. Install the **QNX SDP 8.0 Quick Start Target Image for QEMU** in Software Center. Follow the [QNX target-image guide](https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.target_images/topic/qsti/install.html) and the package's QEMU instructions. Use a supported emulator and restrict development network access to the host and target.
+4. On the target, record `uname -srm`. On the host, run `python scripts/qnx_doctor.py --require-sdk`, inspect the compiler target list, and follow the recorded verification procedure below. Transfer the binary and LF shell scripts without text conversion.
+
 ## Deliberate implementation scope
 
 `qnx-sample/casebook_demo.c` uses actual QNX `ChannelCreate`, `ConnectAttach`, `MsgSend`, `MsgReceive` and `MsgReply` calls. One process contains client, controller and telemetry role threads, each with separate producer identity; asynchronous mode adds a worker. Private channels support same-process communication without requiring public-channel abilities. This release does **not** demonstrate process isolation or three independent processes. The smaller fixture avoids unrelated process supervision and public-channel setup while preserving native synchronous messaging.

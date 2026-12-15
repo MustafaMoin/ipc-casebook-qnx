@@ -4,7 +4,7 @@
 
 IPC Casebook is a working local host application for investigating versioned application instrumentation of QNX message passing. It combines an evidence-linked request timeline, deterministic analysis, guarded before/after comparisons and portable case bundles. It runs without an account, network service, frontend build step or Python runtime dependencies beyond the standard library.
 
-**Release scope:** the host analyzer, API, storage, reports, fixtures and capture-packaging workflow have automated tests. The UI is implemented and statically checked. Actual rendered-browser validation and native QNX compilation/execution remain unverified in this development environment. Read `evidence/VALIDATION.json` and `docs/RELEASE_STATUS.md` for the exact release evidence; do not treat a synthetic demonstration as QNX runtime proof.
+**Release status.** The Windows host workflow and Chrome browser checks passed. Open a labeled example to investigate, compare, export and replay a case. Native QNX compilation and target execution need an authorized SDP 8.0 installation and a QNX target. See [release evidence](docs/RELEASE_STATUS.md) and the [native verification procedure](docs/NATIVE_VERIFICATION.md).
 
 ## Start in under a minute
 
@@ -30,7 +30,7 @@ The default data directory is `~/.ipc-casebook`. To keep a self-contained worksp
 python -m ipc_casebook serve --data-dir ./case-data --port 8765
 ```
 
-Stop with Ctrl+C. Saved cases remain on disk. The server binds to `127.0.0.1`; it is a local engineering tool, not an Internet deployment server. The Windows/macOS launch paths are supplied but were not executed on those operating systems here; the recorded host tests ran on Linux.
+Stop with Ctrl+C. Saved cases remain on disk. The server binds to `127.0.0.1`; it is a local engineering tool, not an Internet deployment server. The release smoke tests exercised the Windows host. See [setup and troubleshooting](docs/HOST_GUIDE.md) for additional launch options.
 
 ## What is implemented
 
@@ -102,7 +102,7 @@ python scripts/validate_release.py
 
 The second command writes the actual test log, machine-readable results and environment details to `evidence/`. Native execution and rendered browser checks are separate statuses; they are not silently counted as passed host tests.
 
-The optional `scripts/browser_smoke.py` runs UI tests when Playwright and a real supported browser are installed. Its installation/use instructions and the manual keyboard, zoom and responsive checks are in `docs/UI_REVIEW.md`. It was not run successfully in this environment.
+The optional `scripts/browser_smoke.py` runs UI tests when Playwright and a real supported browser are installed. Its installation/use instructions and the manual keyboard, zoom and responsive checks are in `docs/UI_REVIEW.md`. See the [Windows browser report](evidence/BROWSER_WINDOWS.json) for the executed checks.
 
 ## Project layout
 
@@ -116,7 +116,7 @@ docs/                 Architecture, data/API contract, QNX setup, UI review and 
 evidence/             Actual host validation records and labeled example evidence
 ```
 
-Read `docs/ARCHITECTURE.md` for boundaries, `docs/API_AND_DATA.md` for the supported contract, `docs/CODELAB.md` for a complete walkthrough and `docs/DEMO_AND_SUBMISSION.md` for the release-specific demo/submission materials.
+Read the [architecture](docs/ARCHITECTURE.md), [capture and API specification](docs/API_AND_DATA.md), [codelab](docs/CODELAB.md), [security notes](docs/SECURITY.md) and [release notes](docs/RELEASE_NOTES.md).
 
 ## Limits of this release
 
@@ -130,4 +130,4 @@ Source code is supplied under the MIT license in `LICENSE`. Runtime uses only th
 
 The hardened release uses engine v2, preserves exact decimal policy thresholds, aggregates independent failure evidence, and bounds malformed inputs. It adds process-safe local storage, explicit CLI verdict gates, UI comparison/focus fixes and a recorded native verification workflow. The full change record is in [CHANGELOG.md](docs/CHANGELOG.md).
 
-Actual host results are in `evidence/VALIDATION.json`; native QNX and browser execution remain separate gates in [RELEASE_STATUS.md](docs/RELEASE_STATUS.md). The prepared [GitHub workflow](.github/workflows/host-validation.yml) has not run remotely in this release.
+Actual host results are in `evidence/VALIDATION.json`; native QNX and browser execution remain separate gates in [RELEASE_STATUS.md](docs/RELEASE_STATUS.md). The [Host validation workflow](.github/workflows/host-validation.yml) publishes test artifacts by platform and Python version. See the [live Actions results](https://github.com/MustafaMoin/ipc-casebook-qnx/actions).

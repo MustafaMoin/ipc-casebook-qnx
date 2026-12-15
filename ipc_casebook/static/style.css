@@ -93,7 +93,6 @@ select { text-overflow: ellipsis; }
 .tabs { display: flex; gap: 5px; border-bottom: 1px solid var(--line); margin-bottom: 23px; }
 .tab { border: 0; border-bottom: 3px solid transparent; border-radius: 6px 6px 0 0; background: transparent; padding: 13px 19px 14px; min-height: 48px; color: var(--muted); font-size: 13px; font-weight: 600; }
 .tab[aria-selected=true] { color: var(--accent); border-bottom-color: var(--accent); background: linear-gradient(transparent,var(--accent-soft)); }
-.tab-number { font: 10px var(--mono); margin-right: 9px; color: var(--muted); }
 .tab-panel { min-height: 400px; }
 .analysis-strip { display: flex; justify-content: space-between; gap: 15px; align-items: center; margin-bottom: 17px; flex-wrap: wrap; }
 .analysis-stats { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
@@ -109,6 +108,7 @@ select { text-overflow: ellipsis; }
 .input-suffix span { position: absolute; right: 9px; top: 9px; color: var(--muted); font-size: 11px; pointer-events: none; }
 .policy-row .subtle-copy { font-size: 11px; }
 .policy-row > .text-button { margin-left: auto; font-size: 11px; }
+.view-finding-evidence { margin-top: 10px; }
 .investigation-grid { display: grid; grid-template-columns: minmax(0,1fr) 330px; gap: 22px; align-items: start; }
 .investigation-main, .evidence-rail { min-width: 0; }
 .panel { border: 1px solid var(--line); background: var(--surface); border-radius: 11px; overflow: hidden; min-width: 0; }
@@ -370,6 +370,12 @@ pre { padding: 15px; background: #e9eee3; border: 1px solid #d0d9cc; border-radi
   .intro { margin-top: 25px; }
   .intro h1 { font-size: 32px; letter-spacing: -1.1px; }
   .intro p { font-size: 12px; }
+  #pageDescription {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
   .intro .eyebrow { font-size: 9px; }
   .intro-actions { width: 100%; }
   .intro-actions .button { flex: 1; }
@@ -384,7 +390,6 @@ pre { padding: 15px; background: #e9eee3; border: 1px solid #d0d9cc; border-radi
   .run-select-row select { font-size: 12px; }
   .tabs { gap: 0; }
   .tab { flex: 1; padding: 10px 8px; font-size: 11px; }
-  .tab-number { display: block; margin: 0 0 3px; font-size: 9px; }
   .analysis-strip { gap: 9px; }
   .analysis-stats { gap: 10px 15px; }
   .stat { font-size: 10px; gap: 5px; }
@@ -412,7 +417,7 @@ pre { padding: 15px; background: #e9eee3; border: 1px solid #d0d9cc; border-radi
   .finding-row { gap: 9px; padding: 15px 13px; }
   .finding-title { font-size: 12px; }
   .finding-observation { font-size: 11px; }
-  .evidence-rail { display: flex; }
+  .evidence-rail { display: flex; align-items: stretch; }
   .evidence-card { padding: 20px; }
   .next-step { display: block; padding: 17px; }
   .next-step p { font-size: 11px; }

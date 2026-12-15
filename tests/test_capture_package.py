@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -203,7 +204,7 @@ class DoctorAndQueueTests(unittest.TestCase):
         if not compiler:
             self.skipTest("No host C compiler. QNX execution remains unverified.")
         with tempfile.TemporaryDirectory() as tmp:
-            executable = Path(tmp) / "queue_test"
+            executable = Path(tmp) / ("queue_test.exe" if os.name == "nt" else "queue_test")
             built = subprocess.run([compiler, "-std=c11", "-Wall", "-Wextra", "-Werror", "-pthread",
                                     str(ROOT / "qnx-sample/queue.c"), str(ROOT / "qnx-sample/queue_host_test.c"),
                                     "-o", str(executable)], capture_output=True, text=True, timeout=15)

@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "native_qnx_execution": "NOT_RUN",
+  "checks": [
+    {
+      "name": "Fresh local store shows an honest empty state",
+      "status": "PASS"
+    },
+    {
+      "name": "Baseline fixture is analyzed, labeled synthetic, and drawn from API data",
+      "status": "PASS"
+    },
+    {
+      "name": "Finding opens preserved original JSON with an exact source reference",
+      "status": "PASS"
+    },
+    {
+      "name": "Tabs and the tabular span alternative work with the keyboard",
+      "status": "PASS"
+    },
+    {
+      "name": "Budget edit creates a recomputed analysis and can be restored",
+      "status": "PASS"
+    },
+    {
+      "name": "Explanation is a real deterministic guide and labeled accordingly",
+      "status": "PASS"
+    },
+    {
+      "name": "Candidate timeline shows explicitly linked background work without implying a synchronous wait",
+      "status": "PASS"
+    },
+    {
+      "name": "Original capture download preserves stored source bytes exactly",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid comparison tolerance opens its disclosure and focuses the field",
+      "status": "PASS"
+    },
+    {
+      "name": "Comparable synthetic candidate passes the actual verification policy",
+      "status": "PASS"
+    },
+    {
+      "name": "Editing comparison policy clears the earlier verdict until recomputed",
+      "status": "PASS"
+    },
+    {
+      "name": "Fast candidate with dropped work does not receive a pass",
+      "status": "PASS"
+    },
+    {
+      "name": "Real evidence ZIP downloads with comparison and bundle manifest",
+      "status": "PASS"
+    },
+    {
+      "name": "Exported ZIP reimports through the actual upload route",
+      "status": "PASS"
+    },
+    {
+      "name": "JSON import renders source labels literally, without injected markup",
+      "status": "PASS"
+    },
+    {
+      "name": "Malformed import reports an error and preserves the current investigation",
+      "status": "PASS"
+    },
+    {
+      "name": "Simulated run-load failure restores the selector and keeps the displayed evidence",
+      "status": "PASS"
+    },
+    {
+      "name": "No whole-page overflow at 1440px",
+      "status": "PASS"
+    },
+    {
+      "name": "No whole-page overflow at 900px",
+      "status": "PASS"
+    },
+    {
+      "name": "No whole-page overflow at 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "200% CSS zoom emulation preserves primary controls (manual browser zoom still required)",
+      "status": "PASS"
+    },
+    {
+      "name": "No browser JavaScript exceptions during the workflow",
+      "status": "PASS"
+    }
+  ],
+  "limitations": [
+    "Uses synthetic fixtures and a real local host server, not a QNX runtime.",
+    "Automated layout checks supplement, not replace, manual visual and screen-reader review.",
+    "CSS zoom emulation is labeled separately from browser-native zoom."
+  ],
+  "browser": {
+    "name": "Chromium",
+    "version": "158.0.8127.108"
+  },
+  "browser_errors": []
+}

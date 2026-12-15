@@ -59,6 +59,7 @@ class APITests(unittest.TestCase):
         self.assertEqual(self.server.token, data["token"])
         self.assertEqual(401, self.request("GET", "/api/v1/runs", auth=False)[0])
         self.assertEqual(401, self.request("GET", "/api/v1/runs", headers={"X-Casebook-Token": "wrong"})[0])
+        self.assertEqual(401, self.request("GET", "/api/v1/runs", headers={"X-Casebook-Token": "é"})[0])
         self.assertEqual(403, self.request("GET", "/api/v1/session", auth=False, headers={"Host": "evil.example"})[0])
         self.assertEqual(403, self.request("GET", "/api/v1/session", auth=False, headers={"Origin": "https://evil.example"})[0])
         self.assertEqual(403, self.request("GET", "/api/v1/session", auth=False, headers={"Sec-Fetch-Site": "cross-site"})[0])
