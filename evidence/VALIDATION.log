@@ -155,6 +155,7 @@ test_bad_comparison_bundle_does_not_write_runs (tests.test_storage.StorageTests.
 test_bundle_round_trip_recomputes_exact_analysis (tests.test_storage.StorageTests.test_bundle_round_trip_recomputes_exact_analysis) ... ok
 test_capture_is_immutable_and_reanalysis_is_versioned (tests.test_storage.StorageTests.test_capture_is_immutable_and_reanalysis_is_versioned) ... ok
 test_comparison_bundle_pins_analysis_revisions (tests.test_storage.StorageTests.test_comparison_bundle_pins_analysis_revisions) ... ok
+test_deep_store_can_import_compare_export_and_replay (tests.test_storage.StorageTests.test_deep_store_can_import_compare_export_and_replay) ... ok
 test_integrity_and_path_attack_rejected (tests.test_storage.StorageTests.test_integrity_and_path_attack_rejected) ... ok
 test_original_json_bytes_preserved (tests.test_storage.StorageTests.test_original_json_bytes_preserved) ... ok
 test_oversize_derived_comparison_is_rejected_before_saving (tests.test_storage.StorageTests.test_oversize_derived_comparison_is_rejected_before_saving) ... ok
@@ -186,7 +187,7 @@ test_unverified_pair_does_not_become_a_complete_visual_interval (tests.test_ui_s
 test_scrolling_regions_and_policy_errors_have_accessible_targets (tests.test_ui_static.UIStaticTests.test_scrolling_regions_and_policy_errors_have_accessible_targets) ... ok
 
 ----------------------------------------------------------------------
-Ran 186 tests in 115.769s
+Ran 187 tests in 118.730s
 
 OK (skipped=3)
 
@@ -204,7 +205,7 @@ STATIC CHECKS
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.438,
+    "seconds": 0.422,
     "output": ""
   },
   {
@@ -214,7 +215,7 @@ STATIC CHECKS
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.671,
+    "seconds": 0.625,
     "output": "{\n  \"schema_version\": \"casebook.ui-static.v1\",\n  \"html_ids\": 93,\n  \"checks\": {\n    \"unique_html_ids\": \"PASS\",\n    \"aria_and_label_targets_exist\": \"PASS\",\n    \"no_inline_event_handlers\": \"PASS\",\n    \"no_unsafe_html_assignment_or_eval\": \"PASS\",\n    \"no_remote_script_or_stylesheet_urls\": \"PASS\",\n    \"literal_js_element_ids_exist\": \"PASS\"\n  },\n  \"javascript_syntax\": {\n    \"status\": \"PASS\",\n    \"diagnostic\": \"\"\n  },\n  \"automated_css_parse\": {\n    \"status\": \"NOT_RUN\",\n    \"reason\": \"No CSS parser is available in the recorded development environment; CSS source was manually reviewed.\"\n  },\n  \"rendered_browser\": \"NOT_RUN\",\n  \"keyboard_and_screen_reader\": \"NOT_RUN\",\n  \"status\": \"PASS\"\n}\n"
   },
   {
@@ -225,7 +226,7 @@ STATIC CHECKS
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.188,
+    "seconds": 0.203,
     "output": ""
   },
   {
@@ -236,7 +237,7 @@ STATIC CHECKS
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.125,
+    "seconds": 0.156,
     "output": ""
   },
   {
@@ -258,7 +259,7 @@ STATIC CHECKS
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.156,
+    "seconds": 0.141,
     "output": ""
   }
 ]

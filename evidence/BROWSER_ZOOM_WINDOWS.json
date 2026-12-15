@@ -1,7 +1,7 @@
 {
   "status": "PASS",
   "kind": "Chrome built-in site zoom",
-  "utc": "2026-12-15T16:14:21.393890+00:00",
+  "utc": "2026-12-15T16:21:00.669544+00:00",
   "data": "synthetic",
   "before": {
     "width": 1280,
@@ -19,5 +19,5 @@
     "Incompatible synthetic workload remains inconclusive with no horizontal page overflow"
   ],
   "browser_errors": [],
-  "tested_application_commit": "d244318d6718609b157576b2eb48b36712656617"
+  "tested_source_sha256": "d9a51c3c85cbfb45b142f6c8bc0380a728bc88efbcf7e7a6f4d4d9a9cf1201c1"
 }

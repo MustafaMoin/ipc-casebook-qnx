@@ -16,6 +16,7 @@ import zipfile
 SMOKE = r'''
 import json
 from pathlib import Path
+import sys
 import threading
 import urllib.request
 from ipc_casebook import __version__
@@ -23,7 +24,8 @@ from ipc_casebook.engine import ENGINE_VERSION
 from ipc_casebook.server import create_server
 from ipc_casebook.storage import CaseStore
 
-server = create_server(Path('package-smoke-data'), port=0)
+workspace = Path(sys.argv[1])
+server = create_server(workspace / 'package-smoke-data', port=0)
 thread = threading.Thread(target=server.serve_forever, daemon=True)
 thread.start()
 url = 'http://127.0.0.1:' + str(server.server_address[1])
@@ -54,7 +56,7 @@ try:
         'run_id': 'synthetic-baseline', 'comparison_id': comparison['comparison_id']}, token)
     exported = json.loads(raw)
     _, bundle = request(exported['download_url'], token=token)
-    fresh = CaseStore('package-replay-data')
+    fresh = CaseStore(workspace / 'package-replay-data')
     replay = fresh.import_bundle(bundle)
     assert fresh.get_comparison(replay['comparison_id']) == comparison
     assert fresh.get_raw_bytes('synthetic-baseline') == server.store.get_raw_bytes('synthetic-baseline')
@@ -126,7 +128,7 @@ def check_package(path):
         if aggregate != evidence["source_sha256"]:
             raise ValueError("Validated source index changed.")
         record["checks"].append({"name": "validated_source_matches_exact_archive", "status": "PASS", "source_sha256": aggregate})
-        proc = subprocess.run([sys.executable, "-S", "-c", SMOKE], cwd=source,
+        proc = subprocess.run([sys.executable, "-S", "-c", SMOKE, str(root)], cwd=source,
                               capture_output=True, text=True, timeout=30)
         if proc.returncode:
             raise ValueError("Extracted-source smoke failed: " + proc.stdout + proc.stderr)

@@ -1,8 +1,8 @@
 {
   "schema_version": "casebook.validation.v1",
   "product_version": "0.2.0",
-  "recorded_at_utc": "2026-12-15T16:09:15.169106+00:00",
-  "recorded_at_pakistan": "2026-12-15T21:09:15.169106+05:00",
+  "recorded_at_utc": "2026-12-15T16:22:40.129971+00:00",
+  "recorded_at_pakistan": "2026-12-15T21:22:40.129971+05:00",
   "environment": {
     "python": "3.12.3",
     "system": "Windows",
@@ -10,7 +10,7 @@
     "runtime_dependencies": "Python standard library only",
     "cc_available": false
   },
-  "source_sha256": "2155c0c09eb633542888a63a04c1691fdac10a753883df914cc56e5b7a0fe814",
+  "source_sha256": "d9a51c3c85cbfb45b142f6c8bc0380a728bc88efbcf7e7a6f4d4d9a9cf1201c1",
   "source_files": [
     {
       "path": "ipc_casebook/__init__.py",
@@ -54,7 +54,7 @@
     },
     {
       "path": "ipc_casebook/storage.py",
-      "sha256": "c9742ae4c4072a2d3acc8b3174c95c77719b9a63b38a812de833a55c56cdabb1"
+      "sha256": "da67429396ec8516fe95bb552f1b59d93777e3146639104a2a3c1c8025de99b5"
     },
     {
       "path": "qnx-sample/casebook_demo.c",
@@ -98,7 +98,7 @@
     },
     {
       "path": "scripts/check_source_package.py",
-      "sha256": "a0e0e36fea1982eb7bd28bfedab145a7c40650eb90149c1df4d8cf54ba111343"
+      "sha256": "b16359aebfaed1a9d438bfe3e9d601007b7abdb9e370e1240a69254fc2fd56d5"
     },
     {
       "path": "scripts/check_ui_static.py",
@@ -162,7 +162,7 @@
     },
     {
       "path": "tests/test_storage.py",
-      "sha256": "bb2b48dadbfe6990323f0768fac7dca90b2d72d96591b3be04c904172321469b"
+      "sha256": "c6833751b068e32f2aee3d734adc687cab4f78e9efe71ea8be914b2c3a283125"
     },
     {
       "path": "tests/test_store_concurrency.py",
@@ -175,12 +175,12 @@
   ],
   "automated_host_tests": {
     "status": "PASS",
-    "run": 186,
-    "passed": 183,
+    "run": 187,
+    "passed": 184,
     "failed": 0,
     "errors": 0,
     "skipped": 3,
-    "seconds": 118.391,
+    "seconds": 121.438,
     "cases": [
       {
         "id": "tests.test_api.APITests.test_01_session_security_and_loopback_health",
@@ -814,6 +814,10 @@
         "status": "PASS"
       },
       {
+        "id": "tests.test_storage.StorageTests.test_deep_store_can_import_compare_export_and_replay",
+        "status": "PASS"
+      },
+      {
         "id": "tests.test_storage.StorageTests.test_integrity_and_path_attack_rejected",
         "status": "PASS"
       },
@@ -944,7 +948,7 @@
       ],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.438,
+      "seconds": 0.422,
       "output": ""
     },
     {
@@ -954,7 +958,7 @@
       ],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.671,
+      "seconds": 0.625,
       "output": "{\n  \"schema_version\": \"casebook.ui-static.v1\",\n  \"html_ids\": 93,\n  \"checks\": {\n    \"unique_html_ids\": \"PASS\",\n    \"aria_and_label_targets_exist\": \"PASS\",\n    \"no_inline_event_handlers\": \"PASS\",\n    \"no_unsafe_html_assignment_or_eval\": \"PASS\",\n    \"no_remote_script_or_stylesheet_urls\": \"PASS\",\n    \"literal_js_element_ids_exist\": \"PASS\"\n  },\n  \"javascript_syntax\": {\n    \"status\": \"PASS\",\n    \"diagnostic\": \"\"\n  },\n  \"automated_css_parse\": {\n    \"status\": \"NOT_RUN\",\n    \"reason\": \"No CSS parser is available in the recorded development environment; CSS source was manually reviewed.\"\n  },\n  \"rendered_browser\": \"NOT_RUN\",\n  \"keyboard_and_screen_reader\": \"NOT_RUN\",\n  \"status\": \"PASS\"\n}\n"
     },
     {
@@ -965,7 +969,7 @@
       ],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.188,
+      "seconds": 0.203,
       "output": ""
     },
     {
@@ -976,7 +980,7 @@
       ],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.125,
+      "seconds": 0.156,
       "output": ""
     },
     {
@@ -998,7 +1002,7 @@
       ],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.156,
+      "seconds": 0.141,
       "output": ""
     }
   ],

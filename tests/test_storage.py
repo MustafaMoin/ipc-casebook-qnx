@@ -1,7 +1,9 @@
 import copy
 import io
 import json
+import os
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -90,6 +92,20 @@ class StorageTests(unittest.TestCase):
         replay = CaseStore(Path(self.temporary.name) / "repetitive-replay")
         replay.import_bundle(data)
         self.assertEqual(replay.get_raw_bytes(self.run_id), original)
+
+    def test_deep_store_can_import_compare_export_and_replay(self):
+        directory = Path(self.temporary.name).resolve() / ("release-" + "a" * 140)
+        if os.name == "nt":
+            self.addCleanup(shutil.rmtree, "\\\\?\\" + str(directory), True)
+        store = CaseStore(directory / "cases")
+        store.import_capture(self.capture)
+        candidate_id = store.import_capture(get_example("candidate"))["run_id"]
+        compared = store.compare(self.run_id, candidate_id)
+        exported = store.export(self.run_id, compared["comparison_id"])
+        restored = CaseStore(directory / "restored")
+        restored.import_bundle(store.get_export(exported["export_id"]))
+        self.assertEqual(compared, restored.get_comparison(compared["comparison_id"]))
+        self.assertEqual(len(restored.list_runs()), 2)
 
     def test_integrity_and_path_attack_rejected(self):
         result = self.store.export(self.run_id)

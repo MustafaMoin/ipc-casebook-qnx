@@ -100,5 +100,6 @@
     "name": "Chromium",
     "version": "158.0.8127.108"
   },
-  "browser_errors": []
+  "browser_errors": [],
+  "tested_source_sha256": "d9a51c3c85cbfb45b142f6c8bc0380a728bc88efbcf7e7a6f4d4d9a9cf1201c1"
 }

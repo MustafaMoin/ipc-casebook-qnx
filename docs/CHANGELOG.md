@@ -7,6 +7,7 @@
 - Preserved Unix line endings for QNX scripts transferred from Windows.
 - Kept the portable queue's signal-to-thread test active on MinGW and added a `--no-open` launcher option for repeatable host checks.
 - Kept unusually compressible original evidence exportable and replayable within the existing ZIP limits.
+- Kept analysis storage and atomic writes working in deep Windows release paths.
 - Returned the same session error for invalid ASCII and non-ASCII credentials.
 
 ## 0.2.0 — engine `casebook.engine.v2`

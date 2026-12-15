@@ -84,7 +84,7 @@ def parse_json(data, max_bytes=MAX_IMPORT_BYTES, max_depth=MAX_JSON_DEPTH):
 
 def _write(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    descriptor, filename = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=path.parent)
+    descriptor, filename = tempfile.mkstemp(prefix=".casebook-", suffix=".tmp", dir=path.parent)
     temporary = Path(filename)
     try:
         with os.fdopen(descriptor, "wb") as stream:
@@ -295,12 +295,19 @@ def read_bundle(data):
 class CaseStore:
     def __init__(self, root):
         self.root = Path(root).expanduser().resolve()
+        self._root = self.root
+        if os.name == "nt":
+            # Hash-named runs and revisions can exceed the legacy Windows path limit.
+            path = str(self.root)
+            if not path.startswith("\\\\?\\"):
+                extended = "\\\\?\\UNC\\" + path[2:] if path.startswith("\\\\") else "\\\\?\\" + path
+                self._root = Path(extended)
         for name in ("runs", "comparisons", "exports"):
-            (self.root / name).mkdir(parents=True, exist_ok=True)
-        self.lock = _shared_lock(self.root)
+            (self._root / name).mkdir(parents=True, exist_ok=True)
+        self.lock = _shared_lock(self._root)
 
     def _run_dir(self, run_id):
-        return self.root / "runs" / _key(run_id)
+        return self._root / "runs" / _key(run_id)
 
     def _metadata(self, run_id):
         path = self._run_dir(run_id) / "metadata.json"
@@ -347,7 +354,7 @@ class CaseStore:
     def list_runs(self):
         with self.lock:
             result = []
-            for path in (self.root / "runs").glob("*/metadata.json"):
+            for path in (self._root / "runs").glob("*/metadata.json"):
                 meta = parse_json(path.read_bytes())
                 result.append(self._summary(self.get_analysis(meta["run_id"]), meta))
             return sorted(result, key=lambda item: (item["created_at"], item["run_id"]), reverse=True)
@@ -409,11 +416,11 @@ class CaseStore:
             encoded = canonical_bytes(result)
             if len(encoded) > MAX_EXPANDED_BYTES:
                 raise StorageError("Derived comparison exceeds 100 MiB. Reduce redundant metadata or split the experiment into smaller complete runs.")
-            _write(self.root / "comparisons" / (_key(result["comparison_id"]) + ".json"), encoded)
+            _write(self._root / "comparisons" / (_key(result["comparison_id"]) + ".json"), encoded)
             return result
 
     def get_comparison(self, comparison_id):
-        path = self.root / "comparisons" / (_key(comparison_id) + ".json")
+        path = self._root / "comparisons" / (_key(comparison_id) + ".json")
         if not path.is_file():
             raise KeyError("Comparison not found.")
         result = parse_json(path.read_bytes(), max_bytes=MAX_EXPANDED_BYTES, max_depth=MAX_JSON_DEPTH + 8)
@@ -472,14 +479,14 @@ class CaseStore:
             # Every export must also satisfy this release's own replay boundaries.
             read_bundle(data)
             export_id = digest(data)
-            _write(self.root / "exports" / (export_id + ".zip"), data)
+            _write(self._root / "exports" / (export_id + ".zip"), data)
             return {"export_id": export_id, "download_url": "/api/v1/exports/" + export_id + "/download",
                     "sha256": export_id, "bytes": len(data)}
 
     def get_export(self, export_id):
         if not isinstance(export_id, str) or len(export_id) != 64 or any(c not in "0123456789abcdef" for c in export_id):
             raise KeyError("Export not found.")
-        path = self.root / "exports" / (export_id + ".zip")
+        path = self._root / "exports" / (export_id + ".zip")
         if not path.is_file():
             raise KeyError("Export not found.")
         data = path.read_bytes()
