@@ -1,12 +1,10 @@
 # Native build, collection and verification
 
-## Current status and remaining dependency
+## Verified setup and requirements
 
-**The native executable has not been compiled or run on QNX in this development environment.** `qcc`, an initialized QNX SDP environment and a running QNX target are absent. The portable queue/signal tests and verifier tests run on the host. They do not exercise QNX messaging or establish ABI compatibility.
+QNX SDP 8.0 on Windows compiled the demo with `qcc`, and a QNX 8.0.0 x86-64 VirtualBox guest passed the six-scenario suite. The delivery records the compilation, execution, captured data, comparison and clean replay. [Recorded QNX 8.0.0 results](../03_QNX_NATIVE_EVIDENCE/QNX_8_X86_64/README.md)
 
-The remaining dependency is concrete: an operator must use an authorized QNX SDP 8 installation and a booted QNX 8 target of the matching architecture. Obtain and initialize those through the official [QNX Everywhere](https://qnx.software/en/developers/get-started/qnx-everywhere) and [QNX 8 Quick Start](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.quickstart/topic/about.html) workflow. This project supplies no SDK, license, target image, account credentials or installation bypass.
-
-Once that environment exists, the supplied workflow records the build, runs six target scenarios, packages the original application records, analyzes them and writes reviewable reports. It requires no Python on the target. The host uses Python 3.10 or later; the target uses the standard shell and basic utilities invoked by `run_verification.sh`.
+For a fresh environment, use a licensed QNX SDP 8 installation and a booted QNX 8 target of the matching architecture. Follow [QNX Everywhere](https://qnx.software/en/developers/get-started/qnx-everywhere) and the [QNX 8 Quick Start](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.quickstart/topic/about.html). The host uses Python 3.10 or later. The target runner uses the shell and basic command-line utilities.
 
 ## 1. Record the compiler invocation on the SDK host
 

@@ -129,7 +129,7 @@ test_tampered_command_and_weakened_budget_are_rejected (tests.test_native_verifi
 test_written_reports_are_reviewable_and_outputs_are_exclusive (tests.test_native_verification.NativeVerificationTests.test_written_reports_are_reviewable_and_outputs_are_exclusive) ... ok
 test_absent_qcc_records_not_run_without_compiling (tests.test_native_verification.RecordedBuildTests.test_absent_qcc_records_not_run_without_compiling) ... ok
 test_recorded_build_refuses_unlisted_target_and_existing_output (tests.test_native_verification.RecordedBuildTests.test_recorded_build_refuses_unlisted_target_and_existing_output) ... ok
-test_target_runner_refuses_host_execution (tests.test_native_verification.RecordedBuildTests.test_target_runner_refuses_host_execution) ... ok
+test_target_runner_refuses_host_execution (tests.test_native_verification.RecordedBuildTests.test_target_runner_refuses_host_execution) ... skipped 'This guard test requires a non-QNX POSIX host.'
 test_bad_capture_manifest_is_a_controlled_input_error (tests.test_security_extra.EvidenceIntegrityExtraTests.test_bad_capture_manifest_is_a_controlled_input_error) ... ok
 test_bad_comparison_policy_does_not_persist_captures (tests.test_security_extra.EvidenceIntegrityExtraTests.test_bad_comparison_policy_does_not_persist_captures) ... ok
 test_bad_descriptor_types_are_controlled_input_errors (tests.test_security_extra.EvidenceIntegrityExtraTests.test_bad_descriptor_types_are_controlled_input_errors) ... ok
@@ -182,14 +182,15 @@ test_invalid_hidden_tolerance_is_revealed_and_focused (tests.test_ui_static.UIDO
 test_modal_clipboard_fallback_keeps_the_copy_target_inside_the_dialog (tests.test_ui_static.UIDOMLogicTests.test_modal_clipboard_fallback_keeps_the_copy_target_inside_the_dialog) ... ok
 test_new_case_resets_filters_and_reanalysis_preserves_background_selection (tests.test_ui_static.UIDOMLogicTests.test_new_case_resets_filters_and_reanalysis_preserves_background_selection) ... ok
 test_pagination_restores_focus_after_replacing_controls (tests.test_ui_static.UIDOMLogicTests.test_pagination_restores_focus_after_replacing_controls) ... ok
+test_runs_with_the_same_label_show_their_unique_ids (tests.test_ui_static.UIDOMLogicTests.test_runs_with_the_same_label_show_their_unique_ids) ... ok
 test_saved_comparison_matches_its_exact_selectors_policy_and_revision (tests.test_ui_static.UIDOMLogicTests.test_saved_comparison_matches_its_exact_selectors_policy_and_revision) ... ok
 test_unverified_pair_does_not_become_a_complete_visual_interval (tests.test_ui_static.UIDOMLogicTests.test_unverified_pair_does_not_become_a_complete_visual_interval) ... ok
 test_scrolling_regions_and_policy_errors_have_accessible_targets (tests.test_ui_static.UIStaticTests.test_scrolling_regions_and_policy_errors_have_accessible_targets) ... ok
 
 ----------------------------------------------------------------------
-Ran 187 tests in 119.238s
+Ran 188 tests in 97.370s
 
-OK (skipped=3)
+OK (skipped=4)
 
 STATIC CHECKS
 [
@@ -205,7 +206,7 @@ STATIC CHECKS
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.437,
+    "seconds": 0.265,
     "output": ""
   },
   {
@@ -215,7 +216,7 @@ STATIC CHECKS
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.625,
+    "seconds": 0.266,
     "output": "{\n  \"schema_version\": \"casebook.ui-static.v1\",\n  \"html_ids\": 93,\n  \"checks\": {\n    \"unique_html_ids\": \"PASS\",\n    \"aria_and_label_targets_exist\": \"PASS\",\n    \"no_inline_event_handlers\": \"PASS\",\n    \"no_unsafe_html_assignment_or_eval\": \"PASS\",\n    \"no_remote_script_or_stylesheet_urls\": \"PASS\",\n    \"literal_js_element_ids_exist\": \"PASS\"\n  },\n  \"javascript_syntax\": {\n    \"status\": \"PASS\",\n    \"diagnostic\": \"\"\n  },\n  \"automated_css_parse\": {\n    \"status\": \"NOT_RUN\",\n    \"reason\": \"No CSS parser is available in the recorded development environment; CSS source was manually reviewed.\"\n  },\n  \"rendered_browser\": \"NOT_RUN\",\n  \"keyboard_and_screen_reader\": \"NOT_RUN\",\n  \"status\": \"PASS\"\n}\n"
   },
   {
@@ -226,40 +227,7 @@ STATIC CHECKS
     ],
     "status": "PASS",
     "returncode": 0,
-    "seconds": 0.234,
-    "output": ""
-  },
-  {
-    "command": [
-      "sh",
-      "-n",
-      "start.sh"
-    ],
-    "status": "PASS",
-    "returncode": 0,
-    "seconds": 0.157,
-    "output": ""
-  },
-  {
-    "command": [
-      "sh",
-      "-n",
-      "qnx-sample/run_pair.sh"
-    ],
-    "status": "PASS",
-    "returncode": 0,
-    "seconds": 0.14,
-    "output": ""
-  },
-  {
-    "command": [
-      "sh",
-      "-n",
-      "qnx-sample/run_verification.sh"
-    ],
-    "status": "PASS",
-    "returncode": 0,
-    "seconds": 0.141,
+    "seconds": 0.109,
     "output": ""
   }
 ]

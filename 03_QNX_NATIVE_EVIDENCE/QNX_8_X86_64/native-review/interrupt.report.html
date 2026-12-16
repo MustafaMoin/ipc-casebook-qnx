@@ -1,0 +1,1706 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>IPC Casebook — QNX application capture: deferred telemetry</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f3f3ec;color:#172b24;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:40px auto;padding:36px;background:#fcfcf8;border:1px solid #d8ddd3;border-radius:16px}
+h1{font-size:36px;line-height:1.12;letter-spacing:-1px}h2{margin-top:32px}h4{margin:18px 0 4px}p{margin:8px 0 14px}
+.eyebrow{font:12px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:#456254}.notice{border-left:4px solid #94722e;padding:12px 18px;background:#f2e9d6}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 12px;border-bottom:1px solid #dde1d7;vertical-align:top}th{width:45%;font-weight:500}td{font-family:ui-monospace,monospace}
+article{border:1px solid #d8ddd3;border-radius:12px;padding:20px;margin:16px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace;padding:16px;background:#edf0e8;border-radius:8px}
+summary{cursor:pointer}footer{margin-top:36px;color:#536459;font-size:13px}.states{display:flex;gap:24px;flex-wrap:wrap}
+@media print{body,main{background:white}main{margin:0;padding:0;border:0}article{break-inside:avoid}details{display:block}pre{font-size:10px}}
+@media(max-width:600px){main{margin:0;padding:20px;border:0}h1{font-size:28px}}
+</style></head><body><main><p class="eyebrow">IPC CASEBOOK / EVIDENCE REPORT</p><h1>QNX application capture: deferred telemetry</h1><p class='notice'>Source: <strong>qnx_app_capture</strong>. The capture declares its source. This report does not independently authenticate the target or certify native execution.</p><div class='states'><p>Timing: <strong>fail</strong></p><p>Capture quality: <strong>pass</strong></p><p>Functional evidence: <strong>fail</strong></p></div><section><h2>Measured summary</h2><p>Nanosecond values are exact decimal strings. Missing metrics remain unavailable. p95 requires the engine's minimum sample count.</p><table><tr><th>state</th><td>fail</td></tr><tr><th>total requests</th><td>64</td></tr><tr><th>complete requests</th><td>64</td></tr><tr><th>successful requests</th><td>64</td></tr><tr><th>incomplete requests</th><td>0</td></tr><tr><th>error requests</th><td>0</td></tr><tr><th>runtime errors</th><td>60</td></tr><tr><th>budget misses</th><td>0</td></tr><tr><th>median ns</th><td>22749.5</td></tr><tr><th>p95 ns</th><td>Not available</td></tr><tr><th>max ns</th><td>1257828</td></tr><tr><th>budget ns</th><td>10000000</td></tr><tr><th>latency sample count</th><td>64</td></tr><tr><th>warmup requests</th><td>0</td></tr><tr><th>metric definition</th><td>application_msgsend_elapsed_ns</td></tr><tr><th>sample policy</th><td>Complete successful root requests, excluding the declared warmup_count; errors and incomplete attempts remain in totals.</td></tr><tr><th>p95 method</th><td>nearest_rank</td></tr><tr><th>p95 min samples</th><td>100</td></tr></table></section><section><h2>Findings and reasoning</h2><article><p class='eyebrow'>R003 · fail · observed</p><h3>Capture reports a runtime failure</h3><h4>Observed</h4><p>The capture explicitly reports an operation, run or collector error. Successful request timing cannot override this failure.</p><h4>Hypothesis</h4><p>Not available</p><h4>Next check</h4><p>Inspect the referenced event outcomes, run.end, capture status and producer error counters before claiming a successful run.</p><details><summary>Evidence references and exact metrics</summary><pre>{
+  &quot;event_ids&quot;: [
+    &quot;casebook-qnx8-s01-interrupt.client.129&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.101&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.103&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.105&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.107&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.109&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.111&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.113&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.115&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.117&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.119&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.121&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.123&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.125&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.127&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.129&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.131&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.133&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.135&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.137&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.139&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.141&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.143&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.145&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.34&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.35&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.37&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.39&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.41&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.43&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.45&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.47&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.49&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.51&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.53&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.55&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.57&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.59&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.61&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.63&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.65&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.67&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.69&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.71&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.73&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.75&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.77&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.79&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.81&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.83&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.85&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.87&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.89&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.91&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.93&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.95&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.97&quot;,
+    &quot;casebook-qnx8-s01-interrupt.worker.99&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;execution_failures&quot;: [
+      {
+        &quot;kind&quot;: &quot;run_end&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.client.129&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;ipc.send.return&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.34&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.35&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.37&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.39&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.41&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.43&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.45&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.47&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.49&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.51&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.53&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.55&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.57&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.59&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.61&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.63&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.65&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.67&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.69&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.71&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.73&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.75&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.77&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.79&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.81&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.83&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.85&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.87&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.89&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.91&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.93&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.95&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.97&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.99&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.101&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.103&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.105&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.107&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.109&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.111&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.113&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.115&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.117&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.119&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.121&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.123&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.125&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.127&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.129&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.131&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.133&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.135&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.137&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.139&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.141&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.143&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-interrupt.worker.145&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;manifest_run_error&quot;,
+        &quot;event_id&quot;: null,
+        &quot;value&quot;: 1,
+        &quot;source&quot;: &quot;manifest.capture_status&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;capture_interrupted&quot;,
+        &quot;event_id&quot;: null,
+        &quot;value&quot;: true,
+        &quot;source&quot;: &quot;manifest.capture_status&quot;
+      }
+    ]
+  },
+  &quot;limitations&quot;: []
+}</pre></details></article></section><section><h2>Capture quality</h2><pre>{
+  &quot;state&quot;: &quot;pass&quot;,
+  &quot;issues&quot;: [],
+  &quot;issue_count&quot;: 0,
+  &quot;accepted_events&quot;: 563,
+  &quot;rejected_events&quot;: 0,
+  &quot;incomplete_spans&quot;: 0,
+  &quot;dropped_events&quot;: 0,
+  &quot;drop_count_complete&quot;: true
+}</pre></section><section><h2>Functional evidence</h2><pre>{
+  &quot;state&quot;: &quot;fail&quot;,
+  &quot;responses&quot;: {
+    &quot;state&quot;: &quot;pass&quot;,
+    &quot;expected_requests&quot;: 64,
+    &quot;checked&quot;: 64,
+    &quot;passed&quot;: 64,
+    &quot;mismatched_ids&quot;: [],
+    &quot;missing_ids&quot;: [],
+    &quot;unexpected_ids&quot;: [],
+    &quot;duplicate_ids&quot;: [],
+    &quot;error_ids&quot;: [],
+    &quot;invalid_records&quot;: 0,
+    &quot;results&quot;: [
+      {
+        &quot;request_id&quot;: &quot;req000001&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 3,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 3,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000002&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 5,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 5,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000003&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 7,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 7,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000004&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 9,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 9,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000005&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 11,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 11,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000006&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 13,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 13,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000007&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 15,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 15,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000008&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 17,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 17,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000009&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 19,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 19,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000010&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 21,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 21,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000011&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 23,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 23,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000012&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 25,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 25,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000013&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 27,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 27,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000014&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 29,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 29,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000015&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 31,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 31,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000016&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 33,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 33,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000017&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 35,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 35,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000018&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 37,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 37,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000019&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 39,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 39,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000020&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 41,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 41,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000021&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 43,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 43,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000022&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 45,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 45,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000023&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 47,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 47,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000024&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 49,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 49,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000025&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 51,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 51,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000026&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 53,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 53,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000027&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 55,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 55,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000028&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 57,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 57,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000029&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 59,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 59,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000030&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 61,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 61,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000031&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 63,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 63,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000032&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 65,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 65,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000033&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 67,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 67,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000034&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 69,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 69,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000035&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 71,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 71,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000036&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 73,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 73,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000037&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 75,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 75,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000038&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 77,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 77,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000039&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 79,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 79,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000040&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 81,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 81,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000041&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 83,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 83,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000042&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 85,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 85,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000043&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 87,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 87,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000044&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 89,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 89,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000045&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 91,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 91,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000046&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 93,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 93,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000047&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 95,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 95,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000048&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 97,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 97,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000049&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 99,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 99,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000050&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 101,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 101,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000051&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 103,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 103,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000052&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 105,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 105,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000053&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 107,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 107,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000054&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 109,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 109,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000055&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 111,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 111,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000056&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 113,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 113,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000057&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 115,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 115,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000058&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 117,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 117,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000059&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 119,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 119,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000060&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 121,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 121,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000061&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 123,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 123,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000062&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 125,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 125,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000063&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 127,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 127,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000064&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 129,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 129,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      }
+    ],
+    &quot;event_conflict_ids&quot;: []
+  },
+  &quot;telemetry&quot;: {
+    &quot;state&quot;: &quot;fail&quot;,
+    &quot;expected_ids&quot;: [
+      &quot;item000001&quot;,
+      &quot;item000002&quot;,
+      &quot;item000003&quot;,
+      &quot;item000004&quot;,
+      &quot;item000005&quot;,
+      &quot;item000006&quot;,
+      &quot;item000007&quot;,
+      &quot;item000008&quot;,
+      &quot;item000009&quot;,
+      &quot;item000010&quot;,
+      &quot;item000011&quot;,
+      &quot;item000012&quot;,
+      &quot;item000013&quot;,
+      &quot;item000014&quot;,
+      &quot;item000015&quot;,
+      &quot;item000016&quot;,
+      &quot;item000017&quot;,
+      &quot;item000018&quot;,
+      &quot;item000019&quot;,
+      &quot;item000020&quot;,
+      &quot;item000021&quot;,
+      &quot;item000022&quot;,
+      &quot;item000023&quot;,
+      &quot;item000024&quot;,
+      &quot;item000025&quot;,
+      &quot;item000026&quot;,
+      &quot;item000027&quot;,
+      &quot;item000028&quot;,
+      &quot;item000029&quot;,
+      &quot;item000030&quot;,
+      &quot;item000031&quot;,
+      &quot;item000032&quot;,
+      &quot;item000033&quot;,
+      &quot;item000034&quot;,
+      &quot;item000035&quot;,
+      &quot;item000036&quot;,
+      &quot;item000037&quot;,
+      &quot;item000038&quot;,
+      &quot;item000039&quot;,
+      &quot;item000040&quot;,
+      &quot;item000041&quot;,
+      &quot;item000042&quot;,
+      &quot;item000043&quot;,
+      &quot;item000044&quot;,
+      &quot;item000045&quot;,
+      &quot;item000046&quot;,
+      &quot;item000047&quot;,
+      &quot;item000048&quot;,
+      &quot;item000049&quot;,
+      &quot;item000050&quot;,
+      &quot;item000051&quot;,
+      &quot;item000052&quot;,
+      &quot;item000053&quot;,
+      &quot;item000054&quot;,
+      &quot;item000055&quot;,
+      &quot;item000056&quot;,
+      &quot;item000057&quot;,
+      &quot;item000058&quot;,
+      &quot;item000059&quot;,
+      &quot;item000060&quot;,
+      &quot;item000061&quot;,
+      &quot;item000062&quot;,
+      &quot;item000063&quot;,
+      &quot;item000064&quot;
+    ],
+    &quot;accepted_ids&quot;: [
+      &quot;item000001&quot;,
+      &quot;item000002&quot;,
+      &quot;item000003&quot;,
+      &quot;item000004&quot;,
+      &quot;item000005&quot;,
+      &quot;item000006&quot;,
+      &quot;item000007&quot;,
+      &quot;item000008&quot;,
+      &quot;item000009&quot;,
+      &quot;item000010&quot;,
+      &quot;item000011&quot;,
+      &quot;item000012&quot;,
+      &quot;item000013&quot;,
+      &quot;item000014&quot;,
+      &quot;item000015&quot;,
+      &quot;item000016&quot;,
+      &quot;item000017&quot;,
+      &quot;item000018&quot;,
+      &quot;item000019&quot;,
+      &quot;item000020&quot;,
+      &quot;item000021&quot;,
+      &quot;item000022&quot;,
+      &quot;item000023&quot;,
+      &quot;item000024&quot;,
+      &quot;item000025&quot;,
+      &quot;item000026&quot;,
+      &quot;item000027&quot;,
+      &quot;item000028&quot;,
+      &quot;item000029&quot;,
+      &quot;item000030&quot;,
+      &quot;item000031&quot;,
+      &quot;item000032&quot;,
+      &quot;item000033&quot;,
+      &quot;item000034&quot;,
+      &quot;item000035&quot;,
+      &quot;item000036&quot;,
+      &quot;item000037&quot;,
+      &quot;item000038&quot;,
+      &quot;item000039&quot;,
+      &quot;item000040&quot;,
+      &quot;item000041&quot;,
+      &quot;item000042&quot;,
+      &quot;item000043&quot;,
+      &quot;item000044&quot;,
+      &quot;item000045&quot;,
+      &quot;item000046&quot;,
+      &quot;item000047&quot;,
+      &quot;item000048&quot;,
+      &quot;item000049&quot;,
+      &quot;item000050&quot;,
+      &quot;item000051&quot;,
+      &quot;item000052&quot;,
+      &quot;item000053&quot;,
+      &quot;item000054&quot;,
+      &quot;item000055&quot;,
+      &quot;item000056&quot;,
+      &quot;item000057&quot;,
+      &quot;item000058&quot;,
+      &quot;item000059&quot;,
+      &quot;item000060&quot;,
+      &quot;item000061&quot;,
+      &quot;item000062&quot;,
+      &quot;item000063&quot;,
+      &quot;item000064&quot;
+    ],
+    &quot;completed_ids&quot;: [
+      &quot;item000001&quot;,
+      &quot;item000002&quot;,
+      &quot;item000003&quot;,
+      &quot;item000004&quot;,
+      &quot;item000005&quot;,
+      &quot;item000006&quot;,
+      &quot;item000007&quot;,
+      &quot;item000008&quot;
+    ],
+    &quot;failed_ids&quot;: [
+      &quot;item000009&quot;,
+      &quot;item000010&quot;,
+      &quot;item000011&quot;,
+      &quot;item000012&quot;,
+      &quot;item000013&quot;,
+      &quot;item000014&quot;,
+      &quot;item000015&quot;,
+      &quot;item000016&quot;,
+      &quot;item000017&quot;,
+      &quot;item000018&quot;,
+      &quot;item000019&quot;,
+      &quot;item000020&quot;,
+      &quot;item000021&quot;,
+      &quot;item000022&quot;,
+      &quot;item000023&quot;,
+      &quot;item000024&quot;,
+      &quot;item000025&quot;,
+      &quot;item000026&quot;,
+      &quot;item000027&quot;,
+      &quot;item000028&quot;,
+      &quot;item000029&quot;,
+      &quot;item000030&quot;,
+      &quot;item000031&quot;,
+      &quot;item000032&quot;,
+      &quot;item000033&quot;,
+      &quot;item000034&quot;,
+      &quot;item000035&quot;,
+      &quot;item000036&quot;,
+      &quot;item000037&quot;,
+      &quot;item000038&quot;,
+      &quot;item000039&quot;,
+      &quot;item000040&quot;,
+      &quot;item000041&quot;,
+      &quot;item000042&quot;,
+      &quot;item000043&quot;,
+      &quot;item000044&quot;,
+      &quot;item000045&quot;,
+      &quot;item000046&quot;,
+      &quot;item000047&quot;,
+      &quot;item000048&quot;,
+      &quot;item000049&quot;,
+      &quot;item000050&quot;,
+      &quot;item000051&quot;,
+      &quot;item000052&quot;,
+      &quot;item000053&quot;,
+      &quot;item000054&quot;,
+      &quot;item000055&quot;,
+      &quot;item000056&quot;,
+      &quot;item000057&quot;,
+      &quot;item000058&quot;,
+      &quot;item000059&quot;,
+      &quot;item000060&quot;,
+      &quot;item000061&quot;,
+      &quot;item000062&quot;,
+      &quot;item000063&quot;,
+      &quot;item000064&quot;
+    ],
+    &quot;rejected_ids&quot;: [],
+    &quot;expected&quot;: 64,
+    &quot;accepted&quot;: 64,
+    &quot;completed&quot;: 8,
+    &quot;failed&quot;: 56,
+    &quot;rejected&quot;: 0,
+    &quot;outstanding_ids&quot;: [],
+    &quot;unaccounted_ids&quot;: [],
+    &quot;unexpected_ids&quot;: [],
+    &quot;duplicate_ids&quot;: {
+      &quot;expected_ids&quot;: [],
+      &quot;accepted_ids&quot;: [],
+      &quot;completed_ids&quot;: [],
+      &quot;failed_ids&quot;: [],
+      &quot;rejected_ids&quot;: []
+    },
+    &quot;conflicting_ids&quot;: [],
+    &quot;unaccepted_completion_ids&quot;: [],
+    &quot;drain_complete&quot;: false,
+    &quot;queue_capacity&quot;: 64,
+    &quot;overflow_policy&quot;: &quot;reject_new_with_explicit_error&quot;,
+    &quot;issues&quot;: [
+      &quot;Telemetry events explicitly report an error or timeout.&quot;
+    ],
+    &quot;event_discrepancies&quot;: [],
+    &quot;event_error_ids&quot;: [
+      &quot;casebook-qnx8-s01-interrupt.worker.101&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.103&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.105&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.107&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.109&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.111&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.113&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.115&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.117&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.119&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.121&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.123&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.125&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.127&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.129&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.131&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.133&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.135&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.137&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.139&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.141&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.143&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.145&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.35&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.37&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.39&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.41&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.43&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.45&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.47&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.49&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.51&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.53&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.55&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.57&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.59&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.61&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.63&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.65&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.67&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.69&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.71&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.73&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.75&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.77&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.79&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.81&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.83&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.85&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.87&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.89&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.91&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.93&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.95&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.97&quot;,
+      &quot;casebook-qnx8-s01-interrupt.worker.99&quot;
+    ],
+    &quot;sink_records&quot;: [
+      {
+        &quot;work_item_id&quot;: &quot;item000001&quot;,
+        &quot;expected_value&quot;: 1,
+        &quot;actual_value&quot;: 1,
+        &quot;deliveries&quot;: 1
+      },
+      {
+        &quot;work_item_id&quot;: &quot;item000002&quot;,
+        &quot;expected_value&quot;: 2,
+        &quot;actual_value&quot;: 2,
+        &quot;deliveries&quot;: 1
+      },
+      {
+        &quot;work_item_id&quot;: &quot;item000003&quot;,
+        &quot;expected_value&quot;: 3,
+        &quot;actual_value&quot;: 3,
+        &quot;deliveries&quot;: 1
+      },
+      {
+        &quot;work_item_id&quot;: &quot;item000004&quot;,
+        &quot;expected_value&quot;: 4,
+        &quot;actual_value&quot;: 4,
+        &quot;deliveries&quot;: 1
+      },
+      {
+        &quot;work_item_id&quot;: &quot;item000005&quot;,
+        &quot;expected_value&quot;: 5,
+        &quot;actual_value&quot;: 5,
+        &quot;deliveries&quot;: 1
+      },
+      {
+        &quot;work_item_id&quot;: &quot;item000006&quot;,
+        &quot;expected_value&quot;: 6,
+        &quot;actual_value&quot;: 6,
+        &quot;deliveries&quot;: 1
+      },
+      {
+        &quot;work_item_id&quot;: &quot;item000007&quot;,
+        &quot;expected_value&quot;: 7,
+        &quot;actual_value&quot;: 7,
+        &quot;deliveries&quot;: 1
+      },
+      {
+        &quot;work_item_id&quot;: &quot;item000008&quot;,
+        &quot;expected_value&quot;: 8,
+        &quot;actual_value&quot;: 8,
+        &quot;deliveries&quot;: 1
+      }
+    ],
+    &quot;payload_state&quot;: &quot;pass&quot;,
+    &quot;payload_issues&quot;: [],
+    &quot;verification_scope&quot;: &quot;Work-item identity and recorded sink payloads&quot;,
+    &quot;contract&quot;: &quot;Each expected item is accepted and completed exactly once; errors, rejected work and undrained items prevent a successful fix verdict.&quot;
+  }
+}</pre></section><section><h2>Provenance and policy</h2><pre>{
+  &quot;manifest&quot;: {
+    &quot;run_id&quot;: &quot;casebook-qnx8-s01-interrupt&quot;,
+    &quot;label&quot;: &quot;QNX application capture: deferred telemetry&quot;,
+    &quot;source_kind&quot;: &quot;qnx_app_capture&quot;,
+    &quot;target_session_id&quot;: &quot;casebook-qnx8-s01&quot;,
+    &quot;clock_domain_id&quot;: &quot;casebook-qnx8-s01:CLOCK_MONOTONIC&quot;,
+    &quot;target&quot;: {
+      &quot;os&quot;: &quot;QNX&quot;,
+      &quot;version&quot;: &quot;8.0.0&quot;,
+      &quot;architecture&quot;: &quot;x86pc&quot;,
+      &quot;profile&quot;: &quot;one-process-private-native-channels&quot;
+    },
+    &quot;workload_id&quot;: &quot;control.v1.n64.delay100.timeout2000&quot;,
+    &quot;response_contract&quot;: &quot;control.response.v1:value=2*request+1;telemetry_accepted=true&quot;,
+    &quot;instrumentation_version&quot;: &quot;buffered-app-spans.v1&quot;,
+    &quot;expected_producers&quot;: [
+      &quot;client&quot;,
+      &quot;controller&quot;,
+      &quot;telemetry&quot;,
+      &quot;worker&quot;
+    ],
+    &quot;source_revision&quot;: &quot;src-521b9cb5193969fdb0812e043046e7eb&quot;,
+    &quot;provenance_note&quot;: &quot;Application-emitted QNX record. One process and distinct role threads; no process-isolation claim. Operator provenance is not cryptographic attestation.&quot;,
+    &quot;schema_version&quot;: &quot;casebook.manifest.v1&quot;,
+    &quot;files&quot;: [
+      {
+        &quot;path&quot;: &quot;run_meta.json&quot;,
+        &quot;size_bytes&quot;: 1352,
+        &quot;sha256&quot;: &quot;2d64f04837e8907d6e0afc8fa9263925beefcd745ba94195ca0859c313e57c54&quot;
+      },
+      {
+        &quot;path&quot;: &quot;client.events.jsonl&quot;,
+        &quot;size_bytes&quot;: 110564,
+        &quot;sha256&quot;: &quot;bb9e4a0dd08665a69e1a9870565455e2e28f834e202244ebd85596d579d6b01b&quot;
+      },
+      {
+        &quot;path&quot;: &quot;controller.events.jsonl&quot;,
+        &quot;size_bytes&quot;: 223109,
+        &quot;sha256&quot;: &quot;528a2307077dcc178bed195ce19eca9d06070a2f3e69f68c95d2c21b287d0a3a&quot;
+      },
+      {
+        &quot;path&quot;: &quot;telemetry.events.jsonl&quot;,
+        &quot;size_bytes&quot;: 24470,
+        &quot;sha256&quot;: &quot;1c62e560d6be53b66367e5eff9c46dda0b245dd32b0b3bd133fd939843a15944&quot;
+      },
+      {
+        &quot;path&quot;: &quot;worker.events.jsonl&quot;,
+        &quot;size_bytes&quot;: 126044,
+        &quot;sha256&quot;: &quot;1ad1ee3ba42eab384f6cefa388140262ebf17567299d6feec1ea15154914f20d&quot;
+      },
+      {
+        &quot;path&quot;: &quot;responses.json&quot;,
+        &quot;size_bytes&quot;: 9880,
+        &quot;sha256&quot;: &quot;4de842d23f479c6c0174819866964432a378fde6f4131e415b093d1f387f40ac&quot;
+      },
+      {
+        &quot;path&quot;: &quot;telemetry.json&quot;,
+        &quot;size_bytes&quot;: 3396,
+        &quot;sha256&quot;: &quot;ebec9c26c74b3e7f5b4ea92e1bfc3c8fdd8d2683f25425eb3c74956b106cfe83&quot;
+      }
+    ],
+    &quot;sequence_bounds&quot;: {
+      &quot;client&quot;: {
+        &quot;last&quot;: 130,
+        &quot;summary_count&quot;: 1
+      },
+      &quot;controller&quot;: {
+        &quot;last&quot;: 256,
+        &quot;summary_count&quot;: 1
+      },
+      &quot;telemetry&quot;: {
+        &quot;last&quot;: 27,
+        &quot;summary_count&quot;: 1
+      },
+      &quot;worker&quot;: {
+        &quot;last&quot;: 146,
+        &quot;summary_count&quot;: 1
+      }
+    },
+    &quot;verification&quot;: {
+      &quot;host_validated&quot;: false,
+      &quot;qnx_build_verified&quot;: false,
+      &quot;target_execution_verified&quot;: false,
+      &quot;note&quot;: &quot;Packaging checks byte integrity and record scope only. Provenance is an operator assertion, not an authenticated runtime attestation.&quot;
+    },
+    &quot;runtime&quot;: {
+      &quot;process_model&quot;: &quot;one process; role threads&quot;,
+      &quot;clock&quot;: &quot;CLOCK_MONOTONIC&quot;,
+      &quot;session_method&quot;: &quot;operator-assigned session ID&quot;
+    },
+    &quot;scenario&quot;: {
+      &quot;mode&quot;: &quot;async&quot;,
+      &quot;requests&quot;: 64,
+      &quot;delay_ms&quot;: 100,
+      &quot;timeout_ms&quot;: 2000,
+      &quot;drain_ms&quot;: 10000,
+      &quot;queue_capacity&quot;: 64
+    },
+    &quot;capture_status&quot;: {
+      &quot;run_error&quot;: 1,
+      &quot;interrupted&quot;: true,
+      &quot;signal_number&quot;: 15,
+      &quot;signal_name&quot;: &quot;SIGTERM&quot;,
+      &quot;shutdown_requested&quot;: true
+    }
+  },
+  &quot;policy&quot;: {
+    &quot;operation&quot;: &quot;control.request&quot;,
+    &quot;budget_ns&quot;: &quot;10000000&quot;,
+    &quot;nested_min_ns&quot;: &quot;1000000&quot;,
+    &quot;nested_share_threshold&quot;: 0.5,
+    &quot;warmup_count&quot;: 0,
+    &quot;comparison_metric&quot;: &quot;median_ns&quot;,
+    &quot;absolute_tolerance_ns&quot;: &quot;1000000&quot;,
+    &quot;relative_tolerance&quot;: 0.1
+  },
+  &quot;analysis_id&quot;: &quot;analysis-d4fbe8573846f2266631f8ad&quot;,
+  &quot;policy_hash&quot;: &quot;fdcb4a0530fa9da810332d328b73139edf9a03f2d158989d87dd2684de4b6d2a&quot;,
+  &quot;content_digest&quot;: &quot;c70b51eb07285fcf0880b824f586fd377087f2726dd5b35adb1dbb2e8f65e1e2&quot;
+}</pre></section><section><h2>Limits of this evidence</h2><pre>[
+  &quot;Intervals are observed application-call elapsed time, not pure CPU time or exact kernel SEND/REPLY wait states.&quot;,
+  &quot;A nested interval suggests a path to investigate; it does not prove deadlock, priority inversion, or a universal root cause.&quot;,
+  &quot;Capture origin and target verification are operator assertions; hashes establish integrity, not authenticity.&quot;,
+  &quot;Synthetic fixtures validate host behavior and do not establish a QNX build, target execution, or measured production performance.&quot;,
+  &quot;Finite captures and emulator runs do not establish worst-case real-time bounds.&quot;
+]</pre></section><footer>Generated locally by IPC Casebook. No external fonts, scripts or services. Preserve the original capture and policy with this report. SHA-256 digests are integrity checks, not digital signatures.</footer></main></body></html>

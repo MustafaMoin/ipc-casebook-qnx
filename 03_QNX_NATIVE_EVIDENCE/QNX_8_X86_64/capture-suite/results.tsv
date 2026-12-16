@@ -1,0 +1,7 @@
+scenario	exit_code	expected_exit_code
+baseline	0	0
+async	0	0
+queue-full	1	1
+timeout	1	1
+drain-expiry	1	1
+interrupt	1	1

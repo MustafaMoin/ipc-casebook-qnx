@@ -204,15 +204,21 @@
     if (focus) $('tab' + name).focus();
     updateHash();
   }
-  function runOption(run) {
-    const option = node('option', '', str(run.label || run.run_id) + (run.source_kind === 'synthetic_fixture' ? ' · synthetic' : ''));
-    option.value = str(run.run_id);
-    return option;
-  }
   function renderRunOptions() {
     const baseline = $('baselineSelect').value;
     const candidate = $('candidateSelect').value;
-    for (const name of ['runSelect', 'baselineSelect', 'candidateSelect']) $('' + name).replaceChildren(...state.runs.map(runOption));
+    const labels = state.runs.map(run => str(run.label || run.run_id) + (run.source_kind === 'synthetic_fixture' ? ' · synthetic' : ''));
+    const labelCounts = new Map();
+    for (const label of labels) labelCounts.set(label, (labelCounts.get(label) || 0) + 1);
+    for (const name of ['runSelect', 'baselineSelect', 'candidateSelect']) {
+      $(name).replaceChildren(...state.runs.map((run, index) => {
+        const label = labels[index];
+        const runId = str(run.run_id);
+        const option = node('option', '', labelCounts.get(label) > 1 ? `${runId} · ${label}` : label);
+        option.value = runId;
+        return option;
+      }));
+    }
     const currentId = str(state.analysis?.run_id);
     if (state.runs.some(run => same(run.run_id, currentId))) $('runSelect').value = currentId;
     const valid = id => state.runs.some(run => same(run.run_id, id));

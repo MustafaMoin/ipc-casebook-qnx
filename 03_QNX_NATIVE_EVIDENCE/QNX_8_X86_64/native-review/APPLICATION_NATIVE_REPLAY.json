@@ -1,0 +1,33 @@
+{
+  "state": "pass",
+  "recorded_at_utc": "2026-12-16T18:26:58.700305+00:00",
+  "application": "IPC Casebook Windows CLI from the final D-drive application folder",
+  "imported_runs": {
+    "baseline": "casebook-qnx8-s01-baseline",
+    "async": "casebook-qnx8-s01-async",
+    "queue-full": "casebook-qnx8-s01-queue-full",
+    "timeout": "casebook-qnx8-s01-timeout",
+    "drain-expiry": "casebook-qnx8-s01-drain-expiry",
+    "interrupt": "casebook-qnx8-s01-interrupt"
+  },
+  "original_capture_sha256": {
+    "baseline": "e1e6708793a3725da0c3dd3c19291e95639001ac8afa637cb50adf604f14a1a1",
+    "async": "877752a59acd37cb900c2075f25b10a80b7bdefcab47f292ca7ae2fc02305593",
+    "queue-full": "6605aa0d701f8f4b5b63c7f6e735c6faf4062b5be58a16ddb293ff314033193a",
+    "timeout": "49fdb51341ee96ce4b933d81fd4e5cde962a8f8d359b7b26eb3e9ae551d6ab1e",
+    "drain-expiry": "3c6bd61ddfc249f7aca68005882f56789e559d2d02181957bc227c19f2803fb8",
+    "interrupt": "8254b8cc71c21899fca557562a1cecfafdc9cf82322001c4ee31982b2075d406"
+  },
+  "comparison_id": "comparison-3c0837f4894c388d93825368",
+  "comparison_state": "pass",
+  "bundle": {
+    "path": "native-qnx8-evidence.zip",
+    "bytes": 274314,
+    "sha256": "f69132701d4be3a2940c926cc19eb8f5b4b86134456cf3e71b5ac078b38ebdc6"
+  },
+  "clean_replayed_run_ids": [
+    "casebook-qnx8-s01-baseline",
+    "casebook-qnx8-s01-async"
+  ],
+  "clean_replay_state": "pass"
+}

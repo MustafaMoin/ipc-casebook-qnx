@@ -1,0 +1,6 @@
+Capture saved to repeat-02/baseline. Result: completed. Package on the host; inspect all evidence.
+Capture saved to repeat-02/async. Result: completed. Package on the host; inspect all evidence.
+Both captures completed. Copy the two directories to the host and package them separately.
+Capture saved to repeat-03/baseline. Result: completed. Package on the host; inspect all evidence.
+Capture saved to repeat-03/async. Result: completed. Package on the host; inspect all evidence.
+Both captures completed. Copy the two directories to the host and package them separately.

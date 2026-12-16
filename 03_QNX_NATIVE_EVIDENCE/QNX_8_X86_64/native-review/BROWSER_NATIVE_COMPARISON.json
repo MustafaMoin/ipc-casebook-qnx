@@ -1,0 +1,15 @@
+{
+  "state": "pass",
+  "browser": "Chrome on Windows",
+  "target_identity_displayed": "QNX 8.0.0 x86pc",
+  "baseline_run_id": "casebook-qnx8-s01-baseline",
+  "candidate_run_id": "casebook-qnx8-s01-async",
+  "passing_verdict": "The reported comparison checks passed.",
+  "displayed_median": {
+    "baseline": "22.384 ms",
+    "candidate": "11.999 \u00b5s"
+  },
+  "responses": "pass",
+  "telemetry": "pass",
+  "duplicate_labels": "Resolved with run IDs in the selectors"
+}

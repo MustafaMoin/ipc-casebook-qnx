@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>IPC Casebook — QNX application capture: deferred telemetry</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f3f3ec;color:#172b24;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:40px auto;padding:36px;background:#fcfcf8;border:1px solid #d8ddd3;border-radius:16px}
+h1{font-size:36px;line-height:1.12;letter-spacing:-1px}h2{margin-top:32px}h4{margin:18px 0 4px}p{margin:8px 0 14px}
+.eyebrow{font:12px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:#456254}.notice{border-left:4px solid #94722e;padding:12px 18px;background:#f2e9d6}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 12px;border-bottom:1px solid #dde1d7;vertical-align:top}th{width:45%;font-weight:500}td{font-family:ui-monospace,monospace}
+article{border:1px solid #d8ddd3;border-radius:12px;padding:20px;margin:16px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace;padding:16px;background:#edf0e8;border-radius:8px}
+summary{cursor:pointer}footer{margin-top:36px;color:#536459;font-size:13px}.states{display:flex;gap:24px;flex-wrap:wrap}
+@media print{body,main{background:white}main{margin:0;padding:0;border:0}article{break-inside:avoid}details{display:block}pre{font-size:10px}}
+@media(max-width:600px){main{margin:0;padding:20px;border:0}h1{font-size:28px}}
+</style></head><body><main><p class="eyebrow">IPC CASEBOOK / EVIDENCE REPORT</p><h1>QNX application capture: deferred telemetry</h1><p class='notice'>Source: <strong>qnx_app_capture</strong>. The capture declares its source. This report does not independently authenticate the target or certify native execution.</p><div class='states'><p>Timing: <strong>fail</strong></p><p>Capture quality: <strong>pass</strong></p><p>Functional evidence: <strong>fail</strong></p></div><section><h2>Measured summary</h2><p>Nanosecond values are exact decimal strings. Missing metrics remain unavailable. p95 requires the engine's minimum sample count.</p><table><tr><th>state</th><td>fail</td></tr><tr><th>total requests</th><td>8</td></tr><tr><th>complete requests</th><td>8</td></tr><tr><th>successful requests</th><td>8</td></tr><tr><th>incomplete requests</th><td>0</td></tr><tr><th>error requests</th><td>0</td></tr><tr><th>runtime errors</th><td>20</td></tr><tr><th>budget misses</th><td>0</td></tr><tr><th>median ns</th><td>9461</td></tr><tr><th>p95 ns</th><td>Not available</td></tr><tr><th>max ns</th><td>42843</td></tr><tr><th>budget ns</th><td>10000000</td></tr><tr><th>latency sample count</th><td>8</td></tr><tr><th>warmup requests</th><td>0</td></tr><tr><th>metric definition</th><td>application_msgsend_elapsed_ns</td></tr><tr><th>sample policy</th><td>Complete successful root requests, excluding the declared warmup_count; errors and incomplete attempts remain in totals.</td></tr><tr><th>p95 method</th><td>nearest_rank</td></tr><tr><th>p95 min samples</th><td>100</td></tr></table></section><section><h2>Findings and reasoning</h2><article><p class='eyebrow'>R003 · fail · observed</p><h3>Capture reports a runtime failure</h3><h4>Observed</h4><p>The capture explicitly reports an operation, run or collector error. Successful request timing cannot override this failure.</p><h4>Hypothesis</h4><p>Not available</p><h4>Next check</h4><p>Inspect the referenced event outcomes, run.end, capture status and producer error counters before claiming a successful run.</p><details><summary>Evidence references and exact metrics</summary><pre>{
+  &quot;event_ids&quot;: [
+    &quot;casebook-qnx8-s01-timeout.client.17&quot;,
+    &quot;casebook-qnx8-s01-timeout.telemetry.2&quot;,
+    &quot;casebook-qnx8-s01-timeout.telemetry.3&quot;,
+    &quot;casebook-qnx8-s01-timeout.worker.10&quot;,
+    &quot;casebook-qnx8-s01-timeout.worker.11&quot;,
+    &quot;casebook-qnx8-s01-timeout.worker.14&quot;,
+    &quot;casebook-qnx8-s01-timeout.worker.15&quot;,
+    &quot;casebook-qnx8-s01-timeout.worker.18&quot;,
+    &quot;casebook-qnx8-s01-timeout.worker.19&quot;,
+    &quot;casebook-qnx8-s01-timeout.worker.2&quot;,
+    &quot;casebook-qnx8-s01-timeout.worker.22&quot;,
+    &quot;casebook-qnx8-s01-timeout.worker.23&quot;,
+    &quot;casebook-qnx8-s01-timeout.worker.26&quot;,
+    &quot;casebook-qnx8-s01-timeout.worker.27&quot;,
+    &quot;casebook-qnx8-s01-timeout.worker.3&quot;,
+    &quot;casebook-qnx8-s01-timeout.worker.30&quot;,
+    &quot;casebook-qnx8-s01-timeout.worker.31&quot;,
+    &quot;casebook-qnx8-s01-timeout.worker.6&quot;,
+    &quot;casebook-qnx8-s01-timeout.worker.7&quot;
+  ],
+  &quot;metrics&quot;: {
+    &quot;execution_failures&quot;: [
+      {
+        &quot;kind&quot;: &quot;run_end&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-timeout.client.17&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;ipc.reply.return&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-timeout.telemetry.2&quot;,
+        &quot;value&quot;: &quot;error&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;reply_errors&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-timeout.telemetry.3&quot;,
+        &quot;value&quot;: 1
+      },
+      {
+        &quot;kind&quot;: &quot;ipc.send.return&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-timeout.worker.2&quot;,
+        &quot;value&quot;: &quot;timeout&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-timeout.worker.3&quot;,
+        &quot;value&quot;: &quot;timeout&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;ipc.send.return&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-timeout.worker.6&quot;,
+        &quot;value&quot;: &quot;timeout&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-timeout.worker.7&quot;,
+        &quot;value&quot;: &quot;timeout&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;ipc.send.return&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-timeout.worker.10&quot;,
+        &quot;value&quot;: &quot;timeout&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-timeout.worker.11&quot;,
+        &quot;value&quot;: &quot;timeout&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;ipc.send.return&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-timeout.worker.14&quot;,
+        &quot;value&quot;: &quot;timeout&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-timeout.worker.15&quot;,
+        &quot;value&quot;: &quot;timeout&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;ipc.send.return&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-timeout.worker.18&quot;,
+        &quot;value&quot;: &quot;timeout&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-timeout.worker.19&quot;,
+        &quot;value&quot;: &quot;timeout&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;ipc.send.return&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-timeout.worker.22&quot;,
+        &quot;value&quot;: &quot;timeout&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-timeout.worker.23&quot;,
+        &quot;value&quot;: &quot;timeout&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;ipc.send.return&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-timeout.worker.26&quot;,
+        &quot;value&quot;: &quot;timeout&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-timeout.worker.27&quot;,
+        &quot;value&quot;: &quot;timeout&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;ipc.send.return&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-timeout.worker.30&quot;,
+        &quot;value&quot;: &quot;timeout&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;telemetry.failed&quot;,
+        &quot;event_id&quot;: &quot;casebook-qnx8-s01-timeout.worker.31&quot;,
+        &quot;value&quot;: &quot;timeout&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;manifest_run_error&quot;,
+        &quot;event_id&quot;: null,
+        &quot;value&quot;: 1,
+        &quot;source&quot;: &quot;manifest.capture_status&quot;
+      }
+    ]
+  },
+  &quot;limitations&quot;: []
+}</pre></details></article></section><section><h2>Capture quality</h2><pre>{
+  &quot;state&quot;: &quot;pass&quot;,
+  &quot;issues&quot;: [],
+  &quot;issue_count&quot;: 0,
+  &quot;accepted_events&quot;: 89,
+  &quot;rejected_events&quot;: 0,
+  &quot;incomplete_spans&quot;: 0,
+  &quot;dropped_events&quot;: 0,
+  &quot;drop_count_complete&quot;: true
+}</pre></section><section><h2>Functional evidence</h2><pre>{
+  &quot;state&quot;: &quot;fail&quot;,
+  &quot;responses&quot;: {
+    &quot;state&quot;: &quot;pass&quot;,
+    &quot;expected_requests&quot;: 8,
+    &quot;checked&quot;: 8,
+    &quot;passed&quot;: 8,
+    &quot;mismatched_ids&quot;: [],
+    &quot;missing_ids&quot;: [],
+    &quot;unexpected_ids&quot;: [],
+    &quot;duplicate_ids&quot;: [],
+    &quot;error_ids&quot;: [],
+    &quot;invalid_records&quot;: 0,
+    &quot;results&quot;: [
+      {
+        &quot;request_id&quot;: &quot;req000001&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 3,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 3,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000002&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 5,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 5,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000003&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 7,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 7,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000004&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 9,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 9,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000005&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 11,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 11,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000006&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 13,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 13,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000007&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 15,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 15,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;request_id&quot;: &quot;req000008&quot;,
+        &quot;expected&quot;: {
+          &quot;value&quot;: 17,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;actual&quot;: {
+          &quot;value&quot;: 17,
+          &quot;telemetry_accepted&quot;: true
+        },
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;state&quot;: &quot;pass&quot;
+      }
+    ],
+    &quot;event_conflict_ids&quot;: []
+  },
+  &quot;telemetry&quot;: {
+    &quot;state&quot;: &quot;fail&quot;,
+    &quot;expected_ids&quot;: [
+      &quot;item000001&quot;,
+      &quot;item000002&quot;,
+      &quot;item000003&quot;,
+      &quot;item000004&quot;,
+      &quot;item000005&quot;,
+      &quot;item000006&quot;,
+      &quot;item000007&quot;,
+      &quot;item000008&quot;
+    ],
+    &quot;accepted_ids&quot;: [
+      &quot;item000001&quot;,
+      &quot;item000002&quot;,
+      &quot;item000003&quot;,
+      &quot;item000004&quot;,
+      &quot;item000005&quot;,
+      &quot;item000006&quot;,
+      &quot;item000007&quot;,
+      &quot;item000008&quot;
+    ],
+    &quot;completed_ids&quot;: [],
+    &quot;failed_ids&quot;: [
+      &quot;item000001&quot;,
+      &quot;item000002&quot;,
+      &quot;item000003&quot;,
+      &quot;item000004&quot;,
+      &quot;item000005&quot;,
+      &quot;item000006&quot;,
+      &quot;item000007&quot;,
+      &quot;item000008&quot;
+    ],
+    &quot;rejected_ids&quot;: [],
+    &quot;expected&quot;: 8,
+    &quot;accepted&quot;: 8,
+    &quot;completed&quot;: 0,
+    &quot;failed&quot;: 8,
+    &quot;rejected&quot;: 0,
+    &quot;outstanding_ids&quot;: [],
+    &quot;unaccounted_ids&quot;: [],
+    &quot;unexpected_ids&quot;: [],
+    &quot;duplicate_ids&quot;: {
+      &quot;expected_ids&quot;: [],
+      &quot;accepted_ids&quot;: [],
+      &quot;completed_ids&quot;: [],
+      &quot;failed_ids&quot;: [],
+      &quot;rejected_ids&quot;: []
+    },
+    &quot;conflicting_ids&quot;: [],
+    &quot;unaccepted_completion_ids&quot;: [],
+    &quot;drain_complete&quot;: false,
+    &quot;queue_capacity&quot;: 8,
+    &quot;overflow_policy&quot;: &quot;reject_new_with_explicit_error&quot;,
+    &quot;issues&quot;: [
+      &quot;Telemetry events explicitly report an error or timeout.&quot;
+    ],
+    &quot;event_discrepancies&quot;: [],
+    &quot;event_error_ids&quot;: [
+      &quot;casebook-qnx8-s01-timeout.worker.11&quot;,
+      &quot;casebook-qnx8-s01-timeout.worker.15&quot;,
+      &quot;casebook-qnx8-s01-timeout.worker.19&quot;,
+      &quot;casebook-qnx8-s01-timeout.worker.23&quot;,
+      &quot;casebook-qnx8-s01-timeout.worker.27&quot;,
+      &quot;casebook-qnx8-s01-timeout.worker.3&quot;,
+      &quot;casebook-qnx8-s01-timeout.worker.31&quot;,
+      &quot;casebook-qnx8-s01-timeout.worker.7&quot;
+    ],
+    &quot;sink_records&quot;: [
+      {
+        &quot;work_item_id&quot;: &quot;item000001&quot;,
+        &quot;expected_value&quot;: 1,
+        &quot;actual_value&quot;: 1,
+        &quot;deliveries&quot;: 1
+      }
+    ],
+    &quot;payload_state&quot;: &quot;fail&quot;,
+    &quot;payload_issues&quot;: [
+      &quot;Sink effects exist for items not recorded as successfully completed.&quot;
+    ],
+    &quot;verification_scope&quot;: &quot;Work-item identity and recorded sink payloads&quot;,
+    &quot;contract&quot;: &quot;Each expected item is accepted and completed exactly once; errors, rejected work and undrained items prevent a successful fix verdict.&quot;
+  }
+}</pre></section><section><h2>Provenance and policy</h2><pre>{
+  &quot;manifest&quot;: {
+    &quot;run_id&quot;: &quot;casebook-qnx8-s01-timeout&quot;,
+    &quot;label&quot;: &quot;QNX application capture: deferred telemetry&quot;,
+    &quot;source_kind&quot;: &quot;qnx_app_capture&quot;,
+    &quot;target_session_id&quot;: &quot;casebook-qnx8-s01&quot;,
+    &quot;clock_domain_id&quot;: &quot;casebook-qnx8-s01:CLOCK_MONOTONIC&quot;,
+    &quot;target&quot;: {
+      &quot;os&quot;: &quot;QNX&quot;,
+      &quot;version&quot;: &quot;8.0.0&quot;,
+      &quot;architecture&quot;: &quot;x86pc&quot;,
+      &quot;profile&quot;: &quot;one-process-private-native-channels&quot;
+    },
+    &quot;workload_id&quot;: &quot;control.v1.n8.delay200.timeout10&quot;,
+    &quot;response_contract&quot;: &quot;control.response.v1:value=2*request+1;telemetry_accepted=true&quot;,
+    &quot;instrumentation_version&quot;: &quot;buffered-app-spans.v1&quot;,
+    &quot;expected_producers&quot;: [
+      &quot;client&quot;,
+      &quot;controller&quot;,
+      &quot;telemetry&quot;,
+      &quot;worker&quot;
+    ],
+    &quot;source_revision&quot;: &quot;src-521b9cb5193969fdb0812e043046e7eb&quot;,
+    &quot;provenance_note&quot;: &quot;Application-emitted QNX record. One process and distinct role threads; no process-isolation claim. Operator provenance is not cryptographic attestation.&quot;,
+    &quot;schema_version&quot;: &quot;casebook.manifest.v1&quot;,
+    &quot;files&quot;: [
+      {
+        &quot;path&quot;: &quot;run_meta.json&quot;,
+        &quot;size_bytes&quot;: 1338,
+        &quot;sha256&quot;: &quot;746bfee7f88d5eef74217a23defd21a8c8408f9d720e96358da2f3271936e0e0&quot;
+      },
+      {
+        &quot;path&quot;: &quot;client.events.jsonl&quot;,
+        &quot;size_bytes&quot;: 15844,
+        &quot;sha256&quot;: &quot;c802a19b068d80fa64f72637cb9d385990e146475fd1438fdc1c0214dec36d3a&quot;
+      },
+      {
+        &quot;path&quot;: &quot;controller.events.jsonl&quot;,
+        &quot;size_bytes&quot;: 28416,
+        &quot;sha256&quot;: &quot;f01a0e1f58a8e6430c88c57fe07545fc9c8d2e0b40b00262daf0b76d9c405561&quot;
+      },
+      {
+        &quot;path&quot;: &quot;telemetry.events.jsonl&quot;,
+        &quot;size_bytes&quot;: 3505,
+        &quot;sha256&quot;: &quot;80d0c4db0ffc7276c00eb1520cb431e5394a6026cf6546f520c0145b6a978206&quot;
+      },
+      {
+        &quot;path&quot;: &quot;worker.events.jsonl&quot;,
+        &quot;size_bytes&quot;: 28108,
+        &quot;sha256&quot;: &quot;102d8f72aba02b9a25e05f00d0532c688af1643734f8c462c5c744b3f5343633&quot;
+      },
+      {
+        &quot;path&quot;: &quot;responses.json&quot;,
+        &quot;size_bytes&quot;: 1226,
+        &quot;sha256&quot;: &quot;d42af03211c981ffbf736d318ffeeac241e6321ccfd42661a59bf8c11a05255c&quot;
+      },
+      {
+        &quot;path&quot;: &quot;telemetry.json&quot;,
+        &quot;size_bytes&quot;: 643,
+        &quot;sha256&quot;: &quot;108fba39ef054942da18e7763f2a908901a51b8f250c8d491a80bcfb800f7fc2&quot;
+      }
+    ],
+    &quot;sequence_bounds&quot;: {
+      &quot;client&quot;: {
+        &quot;last&quot;: 18,
+        &quot;summary_count&quot;: 1
+      },
+      &quot;controller&quot;: {
+        &quot;last&quot;: 32,
+        &quot;summary_count&quot;: 1
+      },
+      &quot;telemetry&quot;: {
+        &quot;last&quot;: 3,
+        &quot;summary_count&quot;: 1
+      },
+      &quot;worker&quot;: {
+        &quot;last&quot;: 32,
+        &quot;summary_count&quot;: 1
+      }
+    },
+    &quot;verification&quot;: {
+      &quot;host_validated&quot;: false,
+      &quot;qnx_build_verified&quot;: false,
+      &quot;target_execution_verified&quot;: false,
+      &quot;note&quot;: &quot;Packaging checks byte integrity and record scope only. Provenance is an operator assertion, not an authenticated runtime attestation.&quot;
+    },
+    &quot;runtime&quot;: {
+      &quot;process_model&quot;: &quot;one process; role threads&quot;,
+      &quot;clock&quot;: &quot;CLOCK_MONOTONIC&quot;,
+      &quot;session_method&quot;: &quot;operator-assigned session ID&quot;
+    },
+    &quot;scenario&quot;: {
+      &quot;mode&quot;: &quot;async&quot;,
+      &quot;requests&quot;: 8,
+      &quot;delay_ms&quot;: 200,
+      &quot;timeout_ms&quot;: 10,
+      &quot;drain_ms&quot;: 2000,
+      &quot;queue_capacity&quot;: 8
+    },
+    &quot;capture_status&quot;: {
+      &quot;run_error&quot;: 1,
+      &quot;interrupted&quot;: false,
+      &quot;signal_number&quot;: 0,
+      &quot;signal_name&quot;: null,
+      &quot;shutdown_requested&quot;: false
+    }
+  },
+  &quot;policy&quot;: {
+    &quot;operation&quot;: &quot;control.request&quot;,
+    &quot;budget_ns&quot;: &quot;10000000&quot;,
+    &quot;nested_min_ns&quot;: &quot;1000000&quot;,
+    &quot;nested_share_threshold&quot;: 0.5,
+    &quot;warmup_count&quot;: 0,
+    &quot;comparison_metric&quot;: &quot;median_ns&quot;,
+    &quot;absolute_tolerance_ns&quot;: &quot;1000000&quot;,
+    &quot;relative_tolerance&quot;: 0.1
+  },
+  &quot;analysis_id&quot;: &quot;analysis-3bc2f29344e4e5b7c66a800b&quot;,
+  &quot;policy_hash&quot;: &quot;fdcb4a0530fa9da810332d328b73139edf9a03f2d158989d87dd2684de4b6d2a&quot;,
+  &quot;content_digest&quot;: &quot;43d95bedc49e1435d88267bbbe1443d897c7aa83f822e510e3e57d191980c262&quot;
+}</pre></section><section><h2>Limits of this evidence</h2><pre>[
+  &quot;Intervals are observed application-call elapsed time, not pure CPU time or exact kernel SEND/REPLY wait states.&quot;,
+  &quot;A nested interval suggests a path to investigate; it does not prove deadlock, priority inversion, or a universal root cause.&quot;,
+  &quot;Capture origin and target verification are operator assertions; hashes establish integrity, not authenticity.&quot;,
+  &quot;Synthetic fixtures validate host behavior and do not establish a QNX build, target execution, or measured production performance.&quot;,
+  &quot;Finite captures and emulator runs do not establish worst-case real-time bounds.&quot;
+]</pre></section><footer>Generated locally by IPC Casebook. No external fonts, scripts or services. Preserve the original capture and policy with this report. SHA-256 digests are integrity checks, not digital signatures.</footer></main></body></html>

@@ -1,0 +1,3 @@
+QNX casebook-qnx8 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+PASS: receive_one consumed one native pulse and returned the next ordinary request
+PASS: invalid native channel counted one receive error and requested shutdown (errno=3)

@@ -163,7 +163,7 @@ python -m unittest discover -s tests -v
 
 Consult the packaged final validation report for the release's tested commands, count and environment. Some checks can be skipped when their required tool is unavailable; do not relabel skipped checks as passed.
 
-The optional portable queue test uses a host C compiler. It does not execute QNX APIs. Native source and actual setup instructions are in [QNX_SETUP.md](QNX_SETUP.md). Native build/run remain unverified until they are performed using an authorized SDK and real target or supported emulation.
+The optional portable queue test uses a host C compiler. It does not execute QNX APIs. Native source and actual setup instructions are in [QNX_SETUP.md](QNX_SETUP.md). The D-drive delivery includes genuine results from a licensed QNX 8.0.0 VM. [Native results](../03_QNX_NATIVE_EVIDENCE/QNX_8_X86_64/README.md)
 
 ## Troubleshooting and completion
 

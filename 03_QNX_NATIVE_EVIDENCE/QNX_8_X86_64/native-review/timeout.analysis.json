@@ -1,0 +1,5384 @@
+{
+  "schema_version": "casebook.analysis.v1",
+  "engine_version": "casebook.engine.v2",
+  "analysis_id": "analysis-3bc2f29344e4e5b7c66a800b",
+  "run_id": "casebook-qnx8-s01-timeout",
+  "manifest": {
+    "run_id": "casebook-qnx8-s01-timeout",
+    "label": "QNX application capture: deferred telemetry",
+    "source_kind": "qnx_app_capture",
+    "target_session_id": "casebook-qnx8-s01",
+    "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+    "target": {
+      "os": "QNX",
+      "version": "8.0.0",
+      "architecture": "x86pc",
+      "profile": "one-process-private-native-channels"
+    },
+    "workload_id": "control.v1.n8.delay200.timeout10",
+    "response_contract": "control.response.v1:value=2*request+1;telemetry_accepted=true",
+    "instrumentation_version": "buffered-app-spans.v1",
+    "expected_producers": [
+      "client",
+      "controller",
+      "telemetry",
+      "worker"
+    ],
+    "source_revision": "src-521b9cb5193969fdb0812e043046e7eb",
+    "provenance_note": "Application-emitted QNX record. One process and distinct role threads; no process-isolation claim. Operator provenance is not cryptographic attestation.",
+    "schema_version": "casebook.manifest.v1",
+    "files": [
+      {
+        "path": "run_meta.json",
+        "size_bytes": 1338,
+        "sha256": "746bfee7f88d5eef74217a23defd21a8c8408f9d720e96358da2f3271936e0e0"
+      },
+      {
+        "path": "client.events.jsonl",
+        "size_bytes": 15844,
+        "sha256": "c802a19b068d80fa64f72637cb9d385990e146475fd1438fdc1c0214dec36d3a"
+      },
+      {
+        "path": "controller.events.jsonl",
+        "size_bytes": 28416,
+        "sha256": "f01a0e1f58a8e6430c88c57fe07545fc9c8d2e0b40b00262daf0b76d9c405561"
+      },
+      {
+        "path": "telemetry.events.jsonl",
+        "size_bytes": 3505,
+        "sha256": "80d0c4db0ffc7276c00eb1520cb431e5394a6026cf6546f520c0145b6a978206"
+      },
+      {
+        "path": "worker.events.jsonl",
+        "size_bytes": 28108,
+        "sha256": "102d8f72aba02b9a25e05f00d0532c688af1643734f8c462c5c744b3f5343633"
+      },
+      {
+        "path": "responses.json",
+        "size_bytes": 1226,
+        "sha256": "d42af03211c981ffbf736d318ffeeac241e6321ccfd42661a59bf8c11a05255c"
+      },
+      {
+        "path": "telemetry.json",
+        "size_bytes": 643,
+        "sha256": "108fba39ef054942da18e7763f2a908901a51b8f250c8d491a80bcfb800f7fc2"
+      }
+    ],
+    "sequence_bounds": {
+      "client": {
+        "last": 18,
+        "summary_count": 1
+      },
+      "controller": {
+        "last": 32,
+        "summary_count": 1
+      },
+      "telemetry": {
+        "last": 3,
+        "summary_count": 1
+      },
+      "worker": {
+        "last": 32,
+        "summary_count": 1
+      }
+    },
+    "verification": {
+      "host_validated": false,
+      "qnx_build_verified": false,
+      "target_execution_verified": false,
+      "note": "Packaging checks byte integrity and record scope only. Provenance is an operator assertion, not an authenticated runtime attestation."
+    },
+    "runtime": {
+      "process_model": "one process; role threads",
+      "clock": "CLOCK_MONOTONIC",
+      "session_method": "operator-assigned session ID"
+    },
+    "scenario": {
+      "mode": "async",
+      "requests": 8,
+      "delay_ms": 200,
+      "timeout_ms": 10,
+      "drain_ms": 2000,
+      "queue_capacity": 8
+    },
+    "capture_status": {
+      "run_error": 1,
+      "interrupted": false,
+      "signal_number": 0,
+      "signal_name": null,
+      "shutdown_requested": false
+    }
+  },
+  "policy": {
+    "operation": "control.request",
+    "budget_ns": "10000000",
+    "nested_min_ns": "1000000",
+    "nested_share_threshold": 0.5,
+    "warmup_count": 0,
+    "comparison_metric": "median_ns",
+    "absolute_tolerance_ns": "1000000",
+    "relative_tolerance": 0.1
+  },
+  "policy_hash": "fdcb4a0530fa9da810332d328b73139edf9a03f2d158989d87dd2684de4b6d2a",
+  "source_kind": "qnx_app_capture",
+  "capture_digest": "53bfd92e7c8ee8f6a031fee3a7626f31511a4d0f5115e80f03e3ecb7e67ca6b2",
+  "quality": {
+    "state": "pass",
+    "issues": [],
+    "issue_count": 0,
+    "accepted_events": 89,
+    "rejected_events": 0,
+    "incomplete_spans": 0,
+    "dropped_events": 0,
+    "drop_count_complete": true
+  },
+  "summary": {
+    "state": "fail",
+    "total_requests": 8,
+    "complete_requests": 8,
+    "successful_requests": 8,
+    "incomplete_requests": 0,
+    "error_requests": 0,
+    "runtime_errors": 20,
+    "budget_misses": 0,
+    "median_ns": "9461",
+    "p95_ns": null,
+    "max_ns": "42843",
+    "budget_ns": "10000000",
+    "latency_sample_count": 8,
+    "warmup_requests": 0,
+    "metric_definition": "application_msgsend_elapsed_ns",
+    "sample_policy": "Complete successful root requests, excluding the declared warmup_count; errors and incomplete attempts remain in totals.",
+    "p95_method": "nearest_rank",
+    "p95_min_samples": 100
+  },
+  "requests": [
+    {
+      "request_id": "req000001",
+      "span_id": "req000001.client",
+      "operation": "control.request",
+      "process_name": "casebook_demo",
+      "start_ns": "224562349199",
+      "end_ns": "224562392042",
+      "duration_ns": "42843",
+      "status": "ok",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.client.1",
+        "casebook-qnx8-s01-timeout.client.2",
+        "casebook-qnx8-s01-timeout.controller.0",
+        "casebook-qnx8-s01-timeout.controller.2",
+        "casebook-qnx8-s01-timeout.controller.3"
+      ],
+      "budget_ns": "10000000",
+      "over_budget": false,
+      "warmup": false,
+      "included_in_metrics": true,
+      "spans": [
+        {
+          "span_id": "req000001.client",
+          "parent_span_id": null,
+          "request_id": "req000001",
+          "process_name": "casebook_demo",
+          "producer_id": "client",
+          "operation": "control.request",
+          "start_ns": "224562349199",
+          "end_ns": "224562392042",
+          "duration_ns": "42843",
+          "status": "ok",
+          "event_ids": [
+            "casebook-qnx8-s01-timeout.client.1",
+            "casebook-qnx8-s01-timeout.client.2",
+            "casebook-qnx8-s01-timeout.controller.0",
+            "casebook-qnx8-s01-timeout.controller.2",
+            "casebook-qnx8-s01-timeout.controller.3"
+          ],
+          "linked_request_id": null,
+          "work_item_id": "item000001",
+          "source_kind": "qnx_app_capture"
+        }
+      ],
+      "nested_overlap_ns": "0",
+      "nested_share": "0"
+    },
+    {
+      "request_id": "req000002",
+      "span_id": "req000002.client",
+      "operation": "control.request",
+      "process_name": "casebook_demo",
+      "start_ns": "224562392274",
+      "end_ns": "224562402833",
+      "duration_ns": "10559",
+      "status": "ok",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.client.3",
+        "casebook-qnx8-s01-timeout.client.4",
+        "casebook-qnx8-s01-timeout.controller.4",
+        "casebook-qnx8-s01-timeout.controller.6",
+        "casebook-qnx8-s01-timeout.controller.7"
+      ],
+      "budget_ns": "10000000",
+      "over_budget": false,
+      "warmup": false,
+      "included_in_metrics": true,
+      "spans": [
+        {
+          "span_id": "req000002.client",
+          "parent_span_id": null,
+          "request_id": "req000002",
+          "process_name": "casebook_demo",
+          "producer_id": "client",
+          "operation": "control.request",
+          "start_ns": "224562392274",
+          "end_ns": "224562402833",
+          "duration_ns": "10559",
+          "status": "ok",
+          "event_ids": [
+            "casebook-qnx8-s01-timeout.client.3",
+            "casebook-qnx8-s01-timeout.client.4",
+            "casebook-qnx8-s01-timeout.controller.4",
+            "casebook-qnx8-s01-timeout.controller.6",
+            "casebook-qnx8-s01-timeout.controller.7"
+          ],
+          "linked_request_id": null,
+          "work_item_id": "item000002",
+          "source_kind": "qnx_app_capture"
+        }
+      ],
+      "nested_overlap_ns": "0",
+      "nested_share": "0"
+    },
+    {
+      "request_id": "req000003",
+      "span_id": "req000003.client",
+      "operation": "control.request",
+      "process_name": "casebook_demo",
+      "start_ns": "224562403001",
+      "end_ns": "224562412702",
+      "duration_ns": "9701",
+      "status": "ok",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.client.5",
+        "casebook-qnx8-s01-timeout.client.6",
+        "casebook-qnx8-s01-timeout.controller.10",
+        "casebook-qnx8-s01-timeout.controller.11",
+        "casebook-qnx8-s01-timeout.controller.8"
+      ],
+      "budget_ns": "10000000",
+      "over_budget": false,
+      "warmup": false,
+      "included_in_metrics": true,
+      "spans": [
+        {
+          "span_id": "req000003.client",
+          "parent_span_id": null,
+          "request_id": "req000003",
+          "process_name": "casebook_demo",
+          "producer_id": "client",
+          "operation": "control.request",
+          "start_ns": "224562403001",
+          "end_ns": "224562412702",
+          "duration_ns": "9701",
+          "status": "ok",
+          "event_ids": [
+            "casebook-qnx8-s01-timeout.client.5",
+            "casebook-qnx8-s01-timeout.client.6",
+            "casebook-qnx8-s01-timeout.controller.10",
+            "casebook-qnx8-s01-timeout.controller.11",
+            "casebook-qnx8-s01-timeout.controller.8"
+          ],
+          "linked_request_id": null,
+          "work_item_id": "item000003",
+          "source_kind": "qnx_app_capture"
+        }
+      ],
+      "nested_overlap_ns": "0",
+      "nested_share": "0"
+    },
+    {
+      "request_id": "req000004",
+      "span_id": "req000004.client",
+      "operation": "control.request",
+      "process_name": "casebook_demo",
+      "start_ns": "224562412864",
+      "end_ns": "224562422331",
+      "duration_ns": "9467",
+      "status": "ok",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.client.7",
+        "casebook-qnx8-s01-timeout.client.8",
+        "casebook-qnx8-s01-timeout.controller.12",
+        "casebook-qnx8-s01-timeout.controller.14",
+        "casebook-qnx8-s01-timeout.controller.15"
+      ],
+      "budget_ns": "10000000",
+      "over_budget": false,
+      "warmup": false,
+      "included_in_metrics": true,
+      "spans": [
+        {
+          "span_id": "req000004.client",
+          "parent_span_id": null,
+          "request_id": "req000004",
+          "process_name": "casebook_demo",
+          "producer_id": "client",
+          "operation": "control.request",
+          "start_ns": "224562412864",
+          "end_ns": "224562422331",
+          "duration_ns": "9467",
+          "status": "ok",
+          "event_ids": [
+            "casebook-qnx8-s01-timeout.client.7",
+            "casebook-qnx8-s01-timeout.client.8",
+            "casebook-qnx8-s01-timeout.controller.12",
+            "casebook-qnx8-s01-timeout.controller.14",
+            "casebook-qnx8-s01-timeout.controller.15"
+          ],
+          "linked_request_id": null,
+          "work_item_id": "item000004",
+          "source_kind": "qnx_app_capture"
+        }
+      ],
+      "nested_overlap_ns": "0",
+      "nested_share": "0"
+    },
+    {
+      "request_id": "req000005",
+      "span_id": "req000005.client",
+      "operation": "control.request",
+      "process_name": "casebook_demo",
+      "start_ns": "224562422492",
+      "end_ns": "224562431866",
+      "duration_ns": "9374",
+      "status": "ok",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.client.10",
+        "casebook-qnx8-s01-timeout.client.9",
+        "casebook-qnx8-s01-timeout.controller.16",
+        "casebook-qnx8-s01-timeout.controller.18",
+        "casebook-qnx8-s01-timeout.controller.19"
+      ],
+      "budget_ns": "10000000",
+      "over_budget": false,
+      "warmup": false,
+      "included_in_metrics": true,
+      "spans": [
+        {
+          "span_id": "req000005.client",
+          "parent_span_id": null,
+          "request_id": "req000005",
+          "process_name": "casebook_demo",
+          "producer_id": "client",
+          "operation": "control.request",
+          "start_ns": "224562422492",
+          "end_ns": "224562431866",
+          "duration_ns": "9374",
+          "status": "ok",
+          "event_ids": [
+            "casebook-qnx8-s01-timeout.client.10",
+            "casebook-qnx8-s01-timeout.client.9",
+            "casebook-qnx8-s01-timeout.controller.16",
+            "casebook-qnx8-s01-timeout.controller.18",
+            "casebook-qnx8-s01-timeout.controller.19"
+          ],
+          "linked_request_id": null,
+          "work_item_id": "item000005",
+          "source_kind": "qnx_app_capture"
+        }
+      ],
+      "nested_overlap_ns": "0",
+      "nested_share": "0"
+    },
+    {
+      "request_id": "req000006",
+      "span_id": "req000006.client",
+      "operation": "control.request",
+      "process_name": "casebook_demo",
+      "start_ns": "224562432027",
+      "end_ns": "224562441482",
+      "duration_ns": "9455",
+      "status": "ok",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.client.11",
+        "casebook-qnx8-s01-timeout.client.12",
+        "casebook-qnx8-s01-timeout.controller.20",
+        "casebook-qnx8-s01-timeout.controller.22",
+        "casebook-qnx8-s01-timeout.controller.23"
+      ],
+      "budget_ns": "10000000",
+      "over_budget": false,
+      "warmup": false,
+      "included_in_metrics": true,
+      "spans": [
+        {
+          "span_id": "req000006.client",
+          "parent_span_id": null,
+          "request_id": "req000006",
+          "process_name": "casebook_demo",
+          "producer_id": "client",
+          "operation": "control.request",
+          "start_ns": "224562432027",
+          "end_ns": "224562441482",
+          "duration_ns": "9455",
+          "status": "ok",
+          "event_ids": [
+            "casebook-qnx8-s01-timeout.client.11",
+            "casebook-qnx8-s01-timeout.client.12",
+            "casebook-qnx8-s01-timeout.controller.20",
+            "casebook-qnx8-s01-timeout.controller.22",
+            "casebook-qnx8-s01-timeout.controller.23"
+          ],
+          "linked_request_id": null,
+          "work_item_id": "item000006",
+          "source_kind": "qnx_app_capture"
+        }
+      ],
+      "nested_overlap_ns": "0",
+      "nested_share": "0"
+    },
+    {
+      "request_id": "req000007",
+      "span_id": "req000007.client",
+      "operation": "control.request",
+      "process_name": "casebook_demo",
+      "start_ns": "224562441642",
+      "end_ns": "224562451013",
+      "duration_ns": "9371",
+      "status": "ok",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.client.13",
+        "casebook-qnx8-s01-timeout.client.14",
+        "casebook-qnx8-s01-timeout.controller.24",
+        "casebook-qnx8-s01-timeout.controller.26",
+        "casebook-qnx8-s01-timeout.controller.27"
+      ],
+      "budget_ns": "10000000",
+      "over_budget": false,
+      "warmup": false,
+      "included_in_metrics": true,
+      "spans": [
+        {
+          "span_id": "req000007.client",
+          "parent_span_id": null,
+          "request_id": "req000007",
+          "process_name": "casebook_demo",
+          "producer_id": "client",
+          "operation": "control.request",
+          "start_ns": "224562441642",
+          "end_ns": "224562451013",
+          "duration_ns": "9371",
+          "status": "ok",
+          "event_ids": [
+            "casebook-qnx8-s01-timeout.client.13",
+            "casebook-qnx8-s01-timeout.client.14",
+            "casebook-qnx8-s01-timeout.controller.24",
+            "casebook-qnx8-s01-timeout.controller.26",
+            "casebook-qnx8-s01-timeout.controller.27"
+          ],
+          "linked_request_id": null,
+          "work_item_id": "item000007",
+          "source_kind": "qnx_app_capture"
+        }
+      ],
+      "nested_overlap_ns": "0",
+      "nested_share": "0"
+    },
+    {
+      "request_id": "req000008",
+      "span_id": "req000008.client",
+      "operation": "control.request",
+      "process_name": "casebook_demo",
+      "start_ns": "224562451172",
+      "end_ns": "224562460459",
+      "duration_ns": "9287",
+      "status": "ok",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.client.15",
+        "casebook-qnx8-s01-timeout.client.16",
+        "casebook-qnx8-s01-timeout.controller.28",
+        "casebook-qnx8-s01-timeout.controller.30",
+        "casebook-qnx8-s01-timeout.controller.31"
+      ],
+      "budget_ns": "10000000",
+      "over_budget": false,
+      "warmup": false,
+      "included_in_metrics": true,
+      "spans": [
+        {
+          "span_id": "req000008.client",
+          "parent_span_id": null,
+          "request_id": "req000008",
+          "process_name": "casebook_demo",
+          "producer_id": "client",
+          "operation": "control.request",
+          "start_ns": "224562451172",
+          "end_ns": "224562460459",
+          "duration_ns": "9287",
+          "status": "ok",
+          "event_ids": [
+            "casebook-qnx8-s01-timeout.client.15",
+            "casebook-qnx8-s01-timeout.client.16",
+            "casebook-qnx8-s01-timeout.controller.28",
+            "casebook-qnx8-s01-timeout.controller.30",
+            "casebook-qnx8-s01-timeout.controller.31"
+          ],
+          "linked_request_id": null,
+          "work_item_id": "item000008",
+          "source_kind": "qnx_app_capture"
+        }
+      ],
+      "nested_overlap_ns": "0",
+      "nested_share": "0"
+    }
+  ],
+  "spans": [
+    {
+      "span_id": "req000001.client",
+      "parent_span_id": null,
+      "request_id": "req000001",
+      "process_name": "casebook_demo",
+      "producer_id": "client",
+      "operation": "control.request",
+      "start_ns": "224562349199",
+      "end_ns": "224562392042",
+      "duration_ns": "42843",
+      "status": "ok",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.client.1",
+        "casebook-qnx8-s01-timeout.client.2",
+        "casebook-qnx8-s01-timeout.controller.0",
+        "casebook-qnx8-s01-timeout.controller.2",
+        "casebook-qnx8-s01-timeout.controller.3"
+      ],
+      "linked_request_id": null,
+      "work_item_id": "item000001",
+      "source_kind": "qnx_app_capture"
+    },
+    {
+      "span_id": "req000001.telemetry",
+      "parent_span_id": null,
+      "request_id": "req000001",
+      "process_name": "casebook_demo",
+      "producer_id": "worker",
+      "operation": "telemetry.write",
+      "start_ns": "224562379069",
+      "end_ns": "224574412826",
+      "duration_ns": "12033757",
+      "status": "timeout",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.controller.1",
+        "casebook-qnx8-s01-timeout.telemetry.0",
+        "casebook-qnx8-s01-timeout.telemetry.1",
+        "casebook-qnx8-s01-timeout.telemetry.2",
+        "casebook-qnx8-s01-timeout.worker.0",
+        "casebook-qnx8-s01-timeout.worker.1",
+        "casebook-qnx8-s01-timeout.worker.2",
+        "casebook-qnx8-s01-timeout.worker.3"
+      ],
+      "linked_request_id": "req000001",
+      "work_item_id": "item000001",
+      "source_kind": "qnx_app_capture"
+    },
+    {
+      "span_id": "req000002.client",
+      "parent_span_id": null,
+      "request_id": "req000002",
+      "process_name": "casebook_demo",
+      "producer_id": "client",
+      "operation": "control.request",
+      "start_ns": "224562392274",
+      "end_ns": "224562402833",
+      "duration_ns": "10559",
+      "status": "ok",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.client.3",
+        "casebook-qnx8-s01-timeout.client.4",
+        "casebook-qnx8-s01-timeout.controller.4",
+        "casebook-qnx8-s01-timeout.controller.6",
+        "casebook-qnx8-s01-timeout.controller.7"
+      ],
+      "linked_request_id": null,
+      "work_item_id": "item000002",
+      "source_kind": "qnx_app_capture"
+    },
+    {
+      "span_id": "req000003.client",
+      "parent_span_id": null,
+      "request_id": "req000003",
+      "process_name": "casebook_demo",
+      "producer_id": "client",
+      "operation": "control.request",
+      "start_ns": "224562403001",
+      "end_ns": "224562412702",
+      "duration_ns": "9701",
+      "status": "ok",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.client.5",
+        "casebook-qnx8-s01-timeout.client.6",
+        "casebook-qnx8-s01-timeout.controller.10",
+        "casebook-qnx8-s01-timeout.controller.11",
+        "casebook-qnx8-s01-timeout.controller.8"
+      ],
+      "linked_request_id": null,
+      "work_item_id": "item000003",
+      "source_kind": "qnx_app_capture"
+    },
+    {
+      "span_id": "req000004.client",
+      "parent_span_id": null,
+      "request_id": "req000004",
+      "process_name": "casebook_demo",
+      "producer_id": "client",
+      "operation": "control.request",
+      "start_ns": "224562412864",
+      "end_ns": "224562422331",
+      "duration_ns": "9467",
+      "status": "ok",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.client.7",
+        "casebook-qnx8-s01-timeout.client.8",
+        "casebook-qnx8-s01-timeout.controller.12",
+        "casebook-qnx8-s01-timeout.controller.14",
+        "casebook-qnx8-s01-timeout.controller.15"
+      ],
+      "linked_request_id": null,
+      "work_item_id": "item000004",
+      "source_kind": "qnx_app_capture"
+    },
+    {
+      "span_id": "req000005.client",
+      "parent_span_id": null,
+      "request_id": "req000005",
+      "process_name": "casebook_demo",
+      "producer_id": "client",
+      "operation": "control.request",
+      "start_ns": "224562422492",
+      "end_ns": "224562431866",
+      "duration_ns": "9374",
+      "status": "ok",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.client.10",
+        "casebook-qnx8-s01-timeout.client.9",
+        "casebook-qnx8-s01-timeout.controller.16",
+        "casebook-qnx8-s01-timeout.controller.18",
+        "casebook-qnx8-s01-timeout.controller.19"
+      ],
+      "linked_request_id": null,
+      "work_item_id": "item000005",
+      "source_kind": "qnx_app_capture"
+    },
+    {
+      "span_id": "req000006.client",
+      "parent_span_id": null,
+      "request_id": "req000006",
+      "process_name": "casebook_demo",
+      "producer_id": "client",
+      "operation": "control.request",
+      "start_ns": "224562432027",
+      "end_ns": "224562441482",
+      "duration_ns": "9455",
+      "status": "ok",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.client.11",
+        "casebook-qnx8-s01-timeout.client.12",
+        "casebook-qnx8-s01-timeout.controller.20",
+        "casebook-qnx8-s01-timeout.controller.22",
+        "casebook-qnx8-s01-timeout.controller.23"
+      ],
+      "linked_request_id": null,
+      "work_item_id": "item000006",
+      "source_kind": "qnx_app_capture"
+    },
+    {
+      "span_id": "req000007.client",
+      "parent_span_id": null,
+      "request_id": "req000007",
+      "process_name": "casebook_demo",
+      "producer_id": "client",
+      "operation": "control.request",
+      "start_ns": "224562441642",
+      "end_ns": "224562451013",
+      "duration_ns": "9371",
+      "status": "ok",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.client.13",
+        "casebook-qnx8-s01-timeout.client.14",
+        "casebook-qnx8-s01-timeout.controller.24",
+        "casebook-qnx8-s01-timeout.controller.26",
+        "casebook-qnx8-s01-timeout.controller.27"
+      ],
+      "linked_request_id": null,
+      "work_item_id": "item000007",
+      "source_kind": "qnx_app_capture"
+    },
+    {
+      "span_id": "req000008.client",
+      "parent_span_id": null,
+      "request_id": "req000008",
+      "process_name": "casebook_demo",
+      "producer_id": "client",
+      "operation": "control.request",
+      "start_ns": "224562451172",
+      "end_ns": "224562460459",
+      "duration_ns": "9287",
+      "status": "ok",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.client.15",
+        "casebook-qnx8-s01-timeout.client.16",
+        "casebook-qnx8-s01-timeout.controller.28",
+        "casebook-qnx8-s01-timeout.controller.30",
+        "casebook-qnx8-s01-timeout.controller.31"
+      ],
+      "linked_request_id": null,
+      "work_item_id": "item000008",
+      "source_kind": "qnx_app_capture"
+    },
+    {
+      "span_id": "req000002.telemetry",
+      "parent_span_id": null,
+      "request_id": "req000002",
+      "process_name": "casebook_demo",
+      "producer_id": "worker",
+      "operation": "telemetry.write",
+      "start_ns": "224574418208",
+      "end_ns": "224585736653",
+      "duration_ns": "11318445",
+      "status": "timeout",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.controller.5",
+        "casebook-qnx8-s01-timeout.worker.4",
+        "casebook-qnx8-s01-timeout.worker.5",
+        "casebook-qnx8-s01-timeout.worker.6",
+        "casebook-qnx8-s01-timeout.worker.7"
+      ],
+      "linked_request_id": "req000002",
+      "work_item_id": "item000002",
+      "source_kind": "qnx_app_capture"
+    },
+    {
+      "span_id": "req000003.telemetry",
+      "parent_span_id": null,
+      "request_id": "req000003",
+      "process_name": "casebook_demo",
+      "producer_id": "worker",
+      "operation": "telemetry.write",
+      "start_ns": "224585742396",
+      "end_ns": "224596893696",
+      "duration_ns": "11151300",
+      "status": "timeout",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.controller.9",
+        "casebook-qnx8-s01-timeout.worker.10",
+        "casebook-qnx8-s01-timeout.worker.11",
+        "casebook-qnx8-s01-timeout.worker.8",
+        "casebook-qnx8-s01-timeout.worker.9"
+      ],
+      "linked_request_id": "req000003",
+      "work_item_id": "item000003",
+      "source_kind": "qnx_app_capture"
+    },
+    {
+      "span_id": "req000004.telemetry",
+      "parent_span_id": null,
+      "request_id": "req000004",
+      "process_name": "casebook_demo",
+      "producer_id": "worker",
+      "operation": "telemetry.write",
+      "start_ns": "224596899714",
+      "end_ns": "224608107174",
+      "duration_ns": "11207460",
+      "status": "timeout",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.controller.13",
+        "casebook-qnx8-s01-timeout.worker.12",
+        "casebook-qnx8-s01-timeout.worker.13",
+        "casebook-qnx8-s01-timeout.worker.14",
+        "casebook-qnx8-s01-timeout.worker.15"
+      ],
+      "linked_request_id": "req000004",
+      "work_item_id": "item000004",
+      "source_kind": "qnx_app_capture"
+    },
+    {
+      "span_id": "req000005.telemetry",
+      "parent_span_id": null,
+      "request_id": "req000005",
+      "process_name": "casebook_demo",
+      "producer_id": "worker",
+      "operation": "telemetry.write",
+      "start_ns": "224608111364",
+      "end_ns": "224620345878",
+      "duration_ns": "12234514",
+      "status": "timeout",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.controller.17",
+        "casebook-qnx8-s01-timeout.worker.16",
+        "casebook-qnx8-s01-timeout.worker.17",
+        "casebook-qnx8-s01-timeout.worker.18",
+        "casebook-qnx8-s01-timeout.worker.19"
+      ],
+      "linked_request_id": "req000005",
+      "work_item_id": "item000005",
+      "source_kind": "qnx_app_capture"
+    },
+    {
+      "span_id": "req000006.telemetry",
+      "parent_span_id": null,
+      "request_id": "req000006",
+      "process_name": "casebook_demo",
+      "producer_id": "worker",
+      "operation": "telemetry.write",
+      "start_ns": "224620349142",
+      "end_ns": "224631701323",
+      "duration_ns": "11352181",
+      "status": "timeout",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.controller.21",
+        "casebook-qnx8-s01-timeout.worker.20",
+        "casebook-qnx8-s01-timeout.worker.21",
+        "casebook-qnx8-s01-timeout.worker.22",
+        "casebook-qnx8-s01-timeout.worker.23"
+      ],
+      "linked_request_id": "req000006",
+      "work_item_id": "item000006",
+      "source_kind": "qnx_app_capture"
+    },
+    {
+      "span_id": "req000007.telemetry",
+      "parent_span_id": null,
+      "request_id": "req000007",
+      "process_name": "casebook_demo",
+      "producer_id": "worker",
+      "operation": "telemetry.write",
+      "start_ns": "224631704499",
+      "end_ns": "224642930235",
+      "duration_ns": "11225736",
+      "status": "timeout",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.controller.25",
+        "casebook-qnx8-s01-timeout.worker.24",
+        "casebook-qnx8-s01-timeout.worker.25",
+        "casebook-qnx8-s01-timeout.worker.26",
+        "casebook-qnx8-s01-timeout.worker.27"
+      ],
+      "linked_request_id": "req000007",
+      "work_item_id": "item000007",
+      "source_kind": "qnx_app_capture"
+    },
+    {
+      "span_id": "req000008.telemetry",
+      "parent_span_id": null,
+      "request_id": "req000008",
+      "process_name": "casebook_demo",
+      "producer_id": "worker",
+      "operation": "telemetry.write",
+      "start_ns": "224642933911",
+      "end_ns": "224653958844",
+      "duration_ns": "11024933",
+      "status": "timeout",
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.controller.29",
+        "casebook-qnx8-s01-timeout.worker.28",
+        "casebook-qnx8-s01-timeout.worker.29",
+        "casebook-qnx8-s01-timeout.worker.30",
+        "casebook-qnx8-s01-timeout.worker.31"
+      ],
+      "linked_request_id": "req000008",
+      "work_item_id": "item000008",
+      "source_kind": "qnx_app_capture"
+    }
+  ],
+  "findings": [
+    {
+      "analysis_id": "analysis-3bc2f29344e4e5b7c66a800b",
+      "rule_id": "R003",
+      "rule_version": 1,
+      "severity": "error",
+      "state": "fail",
+      "evidence_class": "observed",
+      "title": "Capture reports a runtime failure",
+      "observation": "The capture explicitly reports an operation, run or collector error. Successful request timing cannot override this failure.",
+      "hypothesis": null,
+      "next_check": "Inspect the referenced event outcomes, run.end, capture status and producer error counters before claiming a successful run.",
+      "request_id": null,
+      "span_id": null,
+      "event_ids": [
+        "casebook-qnx8-s01-timeout.client.17",
+        "casebook-qnx8-s01-timeout.telemetry.2",
+        "casebook-qnx8-s01-timeout.telemetry.3",
+        "casebook-qnx8-s01-timeout.worker.10",
+        "casebook-qnx8-s01-timeout.worker.11",
+        "casebook-qnx8-s01-timeout.worker.14",
+        "casebook-qnx8-s01-timeout.worker.15",
+        "casebook-qnx8-s01-timeout.worker.18",
+        "casebook-qnx8-s01-timeout.worker.19",
+        "casebook-qnx8-s01-timeout.worker.2",
+        "casebook-qnx8-s01-timeout.worker.22",
+        "casebook-qnx8-s01-timeout.worker.23",
+        "casebook-qnx8-s01-timeout.worker.26",
+        "casebook-qnx8-s01-timeout.worker.27",
+        "casebook-qnx8-s01-timeout.worker.3",
+        "casebook-qnx8-s01-timeout.worker.30",
+        "casebook-qnx8-s01-timeout.worker.31",
+        "casebook-qnx8-s01-timeout.worker.6",
+        "casebook-qnx8-s01-timeout.worker.7"
+      ],
+      "metrics": {
+        "execution_failures": [
+          {
+            "kind": "run_end",
+            "event_id": "casebook-qnx8-s01-timeout.client.17",
+            "value": "error"
+          },
+          {
+            "kind": "ipc.reply.return",
+            "event_id": "casebook-qnx8-s01-timeout.telemetry.2",
+            "value": "error"
+          },
+          {
+            "kind": "reply_errors",
+            "event_id": "casebook-qnx8-s01-timeout.telemetry.3",
+            "value": 1
+          },
+          {
+            "kind": "ipc.send.return",
+            "event_id": "casebook-qnx8-s01-timeout.worker.2",
+            "value": "timeout"
+          },
+          {
+            "kind": "telemetry.failed",
+            "event_id": "casebook-qnx8-s01-timeout.worker.3",
+            "value": "timeout"
+          },
+          {
+            "kind": "ipc.send.return",
+            "event_id": "casebook-qnx8-s01-timeout.worker.6",
+            "value": "timeout"
+          },
+          {
+            "kind": "telemetry.failed",
+            "event_id": "casebook-qnx8-s01-timeout.worker.7",
+            "value": "timeout"
+          },
+          {
+            "kind": "ipc.send.return",
+            "event_id": "casebook-qnx8-s01-timeout.worker.10",
+            "value": "timeout"
+          },
+          {
+            "kind": "telemetry.failed",
+            "event_id": "casebook-qnx8-s01-timeout.worker.11",
+            "value": "timeout"
+          },
+          {
+            "kind": "ipc.send.return",
+            "event_id": "casebook-qnx8-s01-timeout.worker.14",
+            "value": "timeout"
+          },
+          {
+            "kind": "telemetry.failed",
+            "event_id": "casebook-qnx8-s01-timeout.worker.15",
+            "value": "timeout"
+          },
+          {
+            "kind": "ipc.send.return",
+            "event_id": "casebook-qnx8-s01-timeout.worker.18",
+            "value": "timeout"
+          },
+          {
+            "kind": "telemetry.failed",
+            "event_id": "casebook-qnx8-s01-timeout.worker.19",
+            "value": "timeout"
+          },
+          {
+            "kind": "ipc.send.return",
+            "event_id": "casebook-qnx8-s01-timeout.worker.22",
+            "value": "timeout"
+          },
+          {
+            "kind": "telemetry.failed",
+            "event_id": "casebook-qnx8-s01-timeout.worker.23",
+            "value": "timeout"
+          },
+          {
+            "kind": "ipc.send.return",
+            "event_id": "casebook-qnx8-s01-timeout.worker.26",
+            "value": "timeout"
+          },
+          {
+            "kind": "telemetry.failed",
+            "event_id": "casebook-qnx8-s01-timeout.worker.27",
+            "value": "timeout"
+          },
+          {
+            "kind": "ipc.send.return",
+            "event_id": "casebook-qnx8-s01-timeout.worker.30",
+            "value": "timeout"
+          },
+          {
+            "kind": "telemetry.failed",
+            "event_id": "casebook-qnx8-s01-timeout.worker.31",
+            "value": "timeout"
+          },
+          {
+            "kind": "manifest_run_error",
+            "event_id": null,
+            "value": 1,
+            "source": "manifest.capture_status"
+          }
+        ]
+      },
+      "limitations": [],
+      "finding_id": "finding-02a8034b38ef32e273726ba7"
+    }
+  ],
+  "functional": {
+    "state": "fail",
+    "responses": {
+      "state": "pass",
+      "expected_requests": 8,
+      "checked": 8,
+      "passed": 8,
+      "mismatched_ids": [],
+      "missing_ids": [],
+      "unexpected_ids": [],
+      "duplicate_ids": [],
+      "error_ids": [],
+      "invalid_records": 0,
+      "results": [
+        {
+          "request_id": "req000001",
+          "expected": {
+            "value": 3,
+            "telemetry_accepted": true
+          },
+          "actual": {
+            "value": 3,
+            "telemetry_accepted": true
+          },
+          "status": "ok",
+          "state": "pass"
+        },
+        {
+          "request_id": "req000002",
+          "expected": {
+            "value": 5,
+            "telemetry_accepted": true
+          },
+          "actual": {
+            "value": 5,
+            "telemetry_accepted": true
+          },
+          "status": "ok",
+          "state": "pass"
+        },
+        {
+          "request_id": "req000003",
+          "expected": {
+            "value": 7,
+            "telemetry_accepted": true
+          },
+          "actual": {
+            "value": 7,
+            "telemetry_accepted": true
+          },
+          "status": "ok",
+          "state": "pass"
+        },
+        {
+          "request_id": "req000004",
+          "expected": {
+            "value": 9,
+            "telemetry_accepted": true
+          },
+          "actual": {
+            "value": 9,
+            "telemetry_accepted": true
+          },
+          "status": "ok",
+          "state": "pass"
+        },
+        {
+          "request_id": "req000005",
+          "expected": {
+            "value": 11,
+            "telemetry_accepted": true
+          },
+          "actual": {
+            "value": 11,
+            "telemetry_accepted": true
+          },
+          "status": "ok",
+          "state": "pass"
+        },
+        {
+          "request_id": "req000006",
+          "expected": {
+            "value": 13,
+            "telemetry_accepted": true
+          },
+          "actual": {
+            "value": 13,
+            "telemetry_accepted": true
+          },
+          "status": "ok",
+          "state": "pass"
+        },
+        {
+          "request_id": "req000007",
+          "expected": {
+            "value": 15,
+            "telemetry_accepted": true
+          },
+          "actual": {
+            "value": 15,
+            "telemetry_accepted": true
+          },
+          "status": "ok",
+          "state": "pass"
+        },
+        {
+          "request_id": "req000008",
+          "expected": {
+            "value": 17,
+            "telemetry_accepted": true
+          },
+          "actual": {
+            "value": 17,
+            "telemetry_accepted": true
+          },
+          "status": "ok",
+          "state": "pass"
+        }
+      ],
+      "event_conflict_ids": []
+    },
+    "telemetry": {
+      "state": "fail",
+      "expected_ids": [
+        "item000001",
+        "item000002",
+        "item000003",
+        "item000004",
+        "item000005",
+        "item000006",
+        "item000007",
+        "item000008"
+      ],
+      "accepted_ids": [
+        "item000001",
+        "item000002",
+        "item000003",
+        "item000004",
+        "item000005",
+        "item000006",
+        "item000007",
+        "item000008"
+      ],
+      "completed_ids": [],
+      "failed_ids": [
+        "item000001",
+        "item000002",
+        "item000003",
+        "item000004",
+        "item000005",
+        "item000006",
+        "item000007",
+        "item000008"
+      ],
+      "rejected_ids": [],
+      "expected": 8,
+      "accepted": 8,
+      "completed": 0,
+      "failed": 8,
+      "rejected": 0,
+      "outstanding_ids": [],
+      "unaccounted_ids": [],
+      "unexpected_ids": [],
+      "duplicate_ids": {
+        "expected_ids": [],
+        "accepted_ids": [],
+        "completed_ids": [],
+        "failed_ids": [],
+        "rejected_ids": []
+      },
+      "conflicting_ids": [],
+      "unaccepted_completion_ids": [],
+      "drain_complete": false,
+      "queue_capacity": 8,
+      "overflow_policy": "reject_new_with_explicit_error",
+      "issues": [
+        "Telemetry events explicitly report an error or timeout."
+      ],
+      "event_discrepancies": [],
+      "event_error_ids": [
+        "casebook-qnx8-s01-timeout.worker.11",
+        "casebook-qnx8-s01-timeout.worker.15",
+        "casebook-qnx8-s01-timeout.worker.19",
+        "casebook-qnx8-s01-timeout.worker.23",
+        "casebook-qnx8-s01-timeout.worker.27",
+        "casebook-qnx8-s01-timeout.worker.3",
+        "casebook-qnx8-s01-timeout.worker.31",
+        "casebook-qnx8-s01-timeout.worker.7"
+      ],
+      "sink_records": [
+        {
+          "work_item_id": "item000001",
+          "expected_value": 1,
+          "actual_value": 1,
+          "deliveries": 1
+        }
+      ],
+      "payload_state": "fail",
+      "payload_issues": [
+        "Sink effects exist for items not recorded as successfully completed."
+      ],
+      "verification_scope": "Work-item identity and recorded sink payloads",
+      "contract": "Each expected item is accepted and completed exactly once; errors, rejected work and undrained items prevent a successful fix verdict."
+    }
+  },
+  "execution": {
+    "state": "fail",
+    "failures": [
+      {
+        "kind": "run_end",
+        "event_id": "casebook-qnx8-s01-timeout.client.17",
+        "value": "error"
+      },
+      {
+        "kind": "ipc.reply.return",
+        "event_id": "casebook-qnx8-s01-timeout.telemetry.2",
+        "value": "error"
+      },
+      {
+        "kind": "reply_errors",
+        "event_id": "casebook-qnx8-s01-timeout.telemetry.3",
+        "value": 1
+      },
+      {
+        "kind": "ipc.send.return",
+        "event_id": "casebook-qnx8-s01-timeout.worker.2",
+        "value": "timeout"
+      },
+      {
+        "kind": "telemetry.failed",
+        "event_id": "casebook-qnx8-s01-timeout.worker.3",
+        "value": "timeout"
+      },
+      {
+        "kind": "ipc.send.return",
+        "event_id": "casebook-qnx8-s01-timeout.worker.6",
+        "value": "timeout"
+      },
+      {
+        "kind": "telemetry.failed",
+        "event_id": "casebook-qnx8-s01-timeout.worker.7",
+        "value": "timeout"
+      },
+      {
+        "kind": "ipc.send.return",
+        "event_id": "casebook-qnx8-s01-timeout.worker.10",
+        "value": "timeout"
+      },
+      {
+        "kind": "telemetry.failed",
+        "event_id": "casebook-qnx8-s01-timeout.worker.11",
+        "value": "timeout"
+      },
+      {
+        "kind": "ipc.send.return",
+        "event_id": "casebook-qnx8-s01-timeout.worker.14",
+        "value": "timeout"
+      },
+      {
+        "kind": "telemetry.failed",
+        "event_id": "casebook-qnx8-s01-timeout.worker.15",
+        "value": "timeout"
+      },
+      {
+        "kind": "ipc.send.return",
+        "event_id": "casebook-qnx8-s01-timeout.worker.18",
+        "value": "timeout"
+      },
+      {
+        "kind": "telemetry.failed",
+        "event_id": "casebook-qnx8-s01-timeout.worker.19",
+        "value": "timeout"
+      },
+      {
+        "kind": "ipc.send.return",
+        "event_id": "casebook-qnx8-s01-timeout.worker.22",
+        "value": "timeout"
+      },
+      {
+        "kind": "telemetry.failed",
+        "event_id": "casebook-qnx8-s01-timeout.worker.23",
+        "value": "timeout"
+      },
+      {
+        "kind": "ipc.send.return",
+        "event_id": "casebook-qnx8-s01-timeout.worker.26",
+        "value": "timeout"
+      },
+      {
+        "kind": "telemetry.failed",
+        "event_id": "casebook-qnx8-s01-timeout.worker.27",
+        "value": "timeout"
+      },
+      {
+        "kind": "ipc.send.return",
+        "event_id": "casebook-qnx8-s01-timeout.worker.30",
+        "value": "timeout"
+      },
+      {
+        "kind": "telemetry.failed",
+        "event_id": "casebook-qnx8-s01-timeout.worker.31",
+        "value": "timeout"
+      },
+      {
+        "kind": "manifest_run_error",
+        "event_id": null,
+        "value": 1,
+        "source": "manifest.capture_status"
+      }
+    ]
+  },
+  "events": [
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.client.0",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "client",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 0,
+      "ts_ns": "224559108114",
+      "pid": 1155074,
+      "tid": 1,
+      "process_name": "casebook_demo",
+      "event_type": "run.start",
+      "request_id": null,
+      "span_id": null,
+      "work_item_id": null,
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "capture",
+      "status": "ok",
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 0
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "main",
+        "line": 456,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "client"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/0",
+        "record_index": 0,
+        "raw_line": null,
+        "record_sha256": "f00717bcb05ab66539f6cceac930ab00429a0c117b2745555ff9a48801d36747"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.client.1",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "client",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 1,
+      "ts_ns": "224562349199",
+      "pid": 1155074,
+      "tid": 1,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.enter",
+      "request_id": "req000001",
+      "span_id": "req000001.client",
+      "work_item_id": "item000001",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": null,
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741826
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 113,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "client"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/1",
+        "record_index": 1,
+        "raw_line": null,
+        "record_sha256": "f5c48c5c66734fad7da9bf374d1dee19e39942648fad8fe537066d649f57eeca"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.client.2",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "client",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 2,
+      "ts_ns": "224562392042",
+      "pid": 1155074,
+      "tid": 1,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.return",
+      "request_id": "req000001",
+      "span_id": "req000001.client",
+      "work_item_id": "item000001",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 3,
+      "qnx_context": {
+        "scoped_id": 1073741826
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 116,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "client"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/2",
+        "record_index": 2,
+        "raw_line": null,
+        "record_sha256": "b64f249f221505928e209b3f67d35fa9745d1c077fd03c075743e1e044948485"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.client.3",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "client",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 3,
+      "ts_ns": "224562392274",
+      "pid": 1155074,
+      "tid": 1,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.enter",
+      "request_id": "req000002",
+      "span_id": "req000002.client",
+      "work_item_id": "item000002",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": null,
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741826
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 113,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "client"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/3",
+        "record_index": 3,
+        "raw_line": null,
+        "record_sha256": "5183ffc9ef5ff1c45d60a358d6f9588eca67b345fe72de78764c44f0981455eb"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.client.4",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "client",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 4,
+      "ts_ns": "224562402833",
+      "pid": 1155074,
+      "tid": 1,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.return",
+      "request_id": "req000002",
+      "span_id": "req000002.client",
+      "work_item_id": "item000002",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 5,
+      "qnx_context": {
+        "scoped_id": 1073741826
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 116,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "client"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/4",
+        "record_index": 4,
+        "raw_line": null,
+        "record_sha256": "baa4be58ec3509aaf58f1f9b41051c80bd5855cbf8dd467a846ac12cd0039e32"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.client.5",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "client",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 5,
+      "ts_ns": "224562403001",
+      "pid": 1155074,
+      "tid": 1,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.enter",
+      "request_id": "req000003",
+      "span_id": "req000003.client",
+      "work_item_id": "item000003",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": null,
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741826
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 113,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "client"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/5",
+        "record_index": 5,
+        "raw_line": null,
+        "record_sha256": "e4d541b2295034b455a5c4116d154800b135509da723c054ba4ec1b451bce14c"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.client.6",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "client",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 6,
+      "ts_ns": "224562412702",
+      "pid": 1155074,
+      "tid": 1,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.return",
+      "request_id": "req000003",
+      "span_id": "req000003.client",
+      "work_item_id": "item000003",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 7,
+      "qnx_context": {
+        "scoped_id": 1073741826
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 116,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "client"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/6",
+        "record_index": 6,
+        "raw_line": null,
+        "record_sha256": "bb17ec42d2d5212baa8846c57895ca615a18481b20f9743ede5c2a82d2106161"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.client.7",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "client",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 7,
+      "ts_ns": "224562412864",
+      "pid": 1155074,
+      "tid": 1,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.enter",
+      "request_id": "req000004",
+      "span_id": "req000004.client",
+      "work_item_id": "item000004",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": null,
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741826
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 113,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "client"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/7",
+        "record_index": 7,
+        "raw_line": null,
+        "record_sha256": "34da505baa0c13b9fec7e4d90062ef04fa46a953c1961d5e14c70d604dbb01c5"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.client.8",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "client",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 8,
+      "ts_ns": "224562422331",
+      "pid": 1155074,
+      "tid": 1,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.return",
+      "request_id": "req000004",
+      "span_id": "req000004.client",
+      "work_item_id": "item000004",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 9,
+      "qnx_context": {
+        "scoped_id": 1073741826
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 116,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "client"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/8",
+        "record_index": 8,
+        "raw_line": null,
+        "record_sha256": "a45234b9f13722d1c29b712bcf01c571e19e30f3e66e7283d54a10e5ba5ded01"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.client.9",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "client",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 9,
+      "ts_ns": "224562422492",
+      "pid": 1155074,
+      "tid": 1,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.enter",
+      "request_id": "req000005",
+      "span_id": "req000005.client",
+      "work_item_id": "item000005",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": null,
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741826
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 113,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "client"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/9",
+        "record_index": 9,
+        "raw_line": null,
+        "record_sha256": "2aa1ebdfef23dda16ba81b478039059b820e203e6f8c31f91d41ecd90648f8ab"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.client.10",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "client",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 10,
+      "ts_ns": "224562431866",
+      "pid": 1155074,
+      "tid": 1,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.return",
+      "request_id": "req000005",
+      "span_id": "req000005.client",
+      "work_item_id": "item000005",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 11,
+      "qnx_context": {
+        "scoped_id": 1073741826
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 116,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "client"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/10",
+        "record_index": 10,
+        "raw_line": null,
+        "record_sha256": "d0065ba81635498c14da8623499beb8c69ca1a7db901b4cb851b8c52fa0f5fd3"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.client.11",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "client",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 11,
+      "ts_ns": "224562432027",
+      "pid": 1155074,
+      "tid": 1,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.enter",
+      "request_id": "req000006",
+      "span_id": "req000006.client",
+      "work_item_id": "item000006",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": null,
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741826
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 113,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "client"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/11",
+        "record_index": 11,
+        "raw_line": null,
+        "record_sha256": "5b86433c63bf543b4281bdcf3f6eddcf89bbd54767a44672d9d723e6086864e1"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.client.12",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "client",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 12,
+      "ts_ns": "224562441482",
+      "pid": 1155074,
+      "tid": 1,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.return",
+      "request_id": "req000006",
+      "span_id": "req000006.client",
+      "work_item_id": "item000006",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 13,
+      "qnx_context": {
+        "scoped_id": 1073741826
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 116,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "client"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/12",
+        "record_index": 12,
+        "raw_line": null,
+        "record_sha256": "42a2e56d63ae13c0fc0cb1e314a7d98b6a60bade43f08aa78bb16e1a585860ea"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.client.13",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "client",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 13,
+      "ts_ns": "224562441642",
+      "pid": 1155074,
+      "tid": 1,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.enter",
+      "request_id": "req000007",
+      "span_id": "req000007.client",
+      "work_item_id": "item000007",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": null,
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741826
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 113,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "client"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/13",
+        "record_index": 13,
+        "raw_line": null,
+        "record_sha256": "55c2f755ac0bba02c515f61875beb4f067be4b8977b0af79437c95701cacafc0"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.client.14",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "client",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 14,
+      "ts_ns": "224562451013",
+      "pid": 1155074,
+      "tid": 1,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.return",
+      "request_id": "req000007",
+      "span_id": "req000007.client",
+      "work_item_id": "item000007",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 15,
+      "qnx_context": {
+        "scoped_id": 1073741826
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 116,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "client"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/14",
+        "record_index": 14,
+        "raw_line": null,
+        "record_sha256": "81441cfdcc3d57eaefea4d5708d7da413a333b81ad8e5d99347e5c82b6db09f6"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.client.15",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "client",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 15,
+      "ts_ns": "224562451172",
+      "pid": 1155074,
+      "tid": 1,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.enter",
+      "request_id": "req000008",
+      "span_id": "req000008.client",
+      "work_item_id": "item000008",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": null,
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741826
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 113,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "client"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/15",
+        "record_index": 15,
+        "raw_line": null,
+        "record_sha256": "ece20188b274078407291a0b74bc752a849db0d509ecb2a7b40dc97975cda544"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.client.16",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "client",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 16,
+      "ts_ns": "224562460459",
+      "pid": 1155074,
+      "tid": 1,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.return",
+      "request_id": "req000008",
+      "span_id": "req000008.client",
+      "work_item_id": "item000008",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 17,
+      "qnx_context": {
+        "scoped_id": 1073741826
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 116,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "client"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/16",
+        "record_index": 16,
+        "raw_line": null,
+        "record_sha256": "3c2ffb06c3805df4676979c2abd9e9b390978e0b13c3bfe052230636c0c987c3"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.client.17",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "client",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 17,
+      "ts_ns": "224783633266",
+      "pid": 1155074,
+      "tid": 1,
+      "process_name": "casebook_demo",
+      "event_type": "run.end",
+      "request_id": null,
+      "span_id": null,
+      "work_item_id": null,
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "capture",
+      "status": "error",
+      "error_code": 5,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 0
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "main",
+        "line": 492,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "client"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/17",
+        "record_index": 17,
+        "raw_line": null,
+        "record_sha256": "f2727cb55ec7c40fcdaece21c07b708ea5f517767c8295caaf88029cefd67eb9"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.client.18",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "client",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 18,
+      "ts_ns": "224789205822",
+      "pid": 1155074,
+      "tid": 1,
+      "process_name": "casebook_demo",
+      "event_type": "capture.summary",
+      "request_id": null,
+      "span_id": null,
+      "work_item_id": null,
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "capture",
+      "status": "ok",
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 0
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "flush_trace",
+        "line": 0,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "client",
+        "dropped_events": 0,
+        "flush_complete": true,
+        "recorded_events": 18,
+        "pulse_count": 0,
+        "receive_errors": 0,
+        "reply_errors": 0
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/18",
+        "record_index": 18,
+        "raw_line": null,
+        "record_sha256": "f30b4606291065d7e5c953f43059f09428b60be158f785cf335f35c98ab69c6b"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.0",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 0,
+      "ts_ns": "224562363505",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.receive.return",
+      "request_id": "req000001",
+      "span_id": "req000001.client",
+      "work_item_id": "item000001",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 1,
+      "qnx_context": {
+        "scoped_id": 4611686022722355202
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "controller_main",
+        "line": 276,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/19",
+        "record_index": 19,
+        "raw_line": null,
+        "record_sha256": "d51792aac1eb77cdbc14cef553f2d6a23358657cf67089fd8636a346cfaa6f88"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.1",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 1,
+      "ts_ns": "224562364058",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.enqueue",
+      "request_id": "req000001",
+      "span_id": "req000001.telemetry",
+      "work_item_id": "item000001",
+      "parent_span_id": null,
+      "linked_request_id": "req000001",
+      "operation": "telemetry.write",
+      "status": "ok",
+      "error_code": null,
+      "result": 1,
+      "qnx_context": {
+        "scoped_id": 0
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "admission_record",
+        "line": 255,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/20",
+        "record_index": 20,
+        "raw_line": null,
+        "record_sha256": "917755ce2602656f16e7aee09820a12950f18b2f5692aecda2b390dcba0bee30"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.2",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 2,
+      "ts_ns": "224562370814",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.reply.enter",
+      "request_id": "req000001",
+      "span_id": "req000001.client",
+      "work_item_id": "item000001",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": null,
+      "error_code": null,
+      "result": 3,
+      "qnx_context": {
+        "scoped_id": 4611686022722355202
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "reply_one",
+        "line": 158,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/21",
+        "record_index": 21,
+        "raw_line": null,
+        "record_sha256": "36b178cdc4c9d59aecd10d37c389ecd3904a6e4bb6f9b97f00fe9304b1e29ba6"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.3",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 3,
+      "ts_ns": "224562372401",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.reply.return",
+      "request_id": "req000001",
+      "span_id": "req000001.client",
+      "work_item_id": "item000001",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 3,
+      "qnx_context": {
+        "scoped_id": 4611686022722355202
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "reply_one",
+        "line": 161,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/22",
+        "record_index": 22,
+        "raw_line": null,
+        "record_sha256": "dc02fd0efedff610a935166f81954295700402e6802a815722b25a5b5c03ab4d"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.4",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 4,
+      "ts_ns": "224562396279",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.receive.return",
+      "request_id": "req000002",
+      "span_id": "req000002.client",
+      "work_item_id": "item000002",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 2,
+      "qnx_context": {
+        "scoped_id": 4611967497699065858
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "controller_main",
+        "line": 276,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/23",
+        "record_index": 23,
+        "raw_line": null,
+        "record_sha256": "0d21162a78cc3316057d67f6cc658bffeb1c6298986fd412e37089ef2ebd90dd"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.5",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 5,
+      "ts_ns": "224562396520",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.enqueue",
+      "request_id": "req000002",
+      "span_id": "req000002.telemetry",
+      "work_item_id": "item000002",
+      "parent_span_id": null,
+      "linked_request_id": "req000002",
+      "operation": "telemetry.write",
+      "status": "ok",
+      "error_code": null,
+      "result": 2,
+      "qnx_context": {
+        "scoped_id": 0
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "admission_record",
+        "line": 255,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/24",
+        "record_index": 24,
+        "raw_line": null,
+        "record_sha256": "c0565779a6ec6dbe4ab0f5fc43d66a3c0fd192a3ed4844209da8ca139cf53a26"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.6",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 6,
+      "ts_ns": "224562397737",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.reply.enter",
+      "request_id": "req000002",
+      "span_id": "req000002.client",
+      "work_item_id": "item000002",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": null,
+      "error_code": null,
+      "result": 5,
+      "qnx_context": {
+        "scoped_id": 4611967497699065858
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "reply_one",
+        "line": 158,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/25",
+        "record_index": 25,
+        "raw_line": null,
+        "record_sha256": "642198c376c4c27382becde50f7dba0129bb5defe87f652e7f71defc575f8bd0"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.7",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 7,
+      "ts_ns": "224562399028",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.reply.return",
+      "request_id": "req000002",
+      "span_id": "req000002.client",
+      "work_item_id": "item000002",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 5,
+      "qnx_context": {
+        "scoped_id": 4611967497699065858
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "reply_one",
+        "line": 161,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/26",
+        "record_index": 26,
+        "raw_line": null,
+        "record_sha256": "5c3bfedb7af9c986ecd436a7149d993465beb2d8f03c30fab03daa256444cf18"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.8",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 8,
+      "ts_ns": "224562406871",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.receive.return",
+      "request_id": "req000003",
+      "span_id": "req000003.client",
+      "work_item_id": "item000003",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 3,
+      "qnx_context": {
+        "scoped_id": 4612248972675776514
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "controller_main",
+        "line": 276,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/27",
+        "record_index": 27,
+        "raw_line": null,
+        "record_sha256": "89b08786853268abeb7fd5abc7b09913ec2bfda398c9c5652967eb4af1907195"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.9",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 9,
+      "ts_ns": "224562407036",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.enqueue",
+      "request_id": "req000003",
+      "span_id": "req000003.telemetry",
+      "work_item_id": "item000003",
+      "parent_span_id": null,
+      "linked_request_id": "req000003",
+      "operation": "telemetry.write",
+      "status": "ok",
+      "error_code": null,
+      "result": 3,
+      "qnx_context": {
+        "scoped_id": 0
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "admission_record",
+        "line": 255,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/28",
+        "record_index": 28,
+        "raw_line": null,
+        "record_sha256": "56fb9c36738a3d9ddd29149157f4f28d9514c66029efb50b571f8e4d514a4248"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.10",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 10,
+      "ts_ns": "224562407965",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.reply.enter",
+      "request_id": "req000003",
+      "span_id": "req000003.client",
+      "work_item_id": "item000003",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": null,
+      "error_code": null,
+      "result": 7,
+      "qnx_context": {
+        "scoped_id": 4612248972675776514
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "reply_one",
+        "line": 158,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/29",
+        "record_index": 29,
+        "raw_line": null,
+        "record_sha256": "4a87ba2dc154e43a93a76379c479728d8162b56a5e7567964d8bd30a436e4c6b"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.11",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 11,
+      "ts_ns": "224562409202",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.reply.return",
+      "request_id": "req000003",
+      "span_id": "req000003.client",
+      "work_item_id": "item000003",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 7,
+      "qnx_context": {
+        "scoped_id": 4612248972675776514
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "reply_one",
+        "line": 161,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/30",
+        "record_index": 30,
+        "raw_line": null,
+        "record_sha256": "ffc03ca5bad71f6c049e387f2aec9732912f46277ae5b7cd1f1641deebd46219"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.12",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 12,
+      "ts_ns": "224562416613",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.receive.return",
+      "request_id": "req000004",
+      "span_id": "req000004.client",
+      "work_item_id": "item000004",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 4,
+      "qnx_context": {
+        "scoped_id": 4612530447652487170
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "controller_main",
+        "line": 276,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/31",
+        "record_index": 31,
+        "raw_line": null,
+        "record_sha256": "352defae9d7b5dd14a1a46f278ac43caed78b8a6bc9a4af246bd78d7c9f8c924"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.13",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 13,
+      "ts_ns": "224562416757",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.enqueue",
+      "request_id": "req000004",
+      "span_id": "req000004.telemetry",
+      "work_item_id": "item000004",
+      "parent_span_id": null,
+      "linked_request_id": "req000004",
+      "operation": "telemetry.write",
+      "status": "ok",
+      "error_code": null,
+      "result": 4,
+      "qnx_context": {
+        "scoped_id": 0
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "admission_record",
+        "line": 255,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/32",
+        "record_index": 32,
+        "raw_line": null,
+        "record_sha256": "7cfbc8a57e35ee302a5715b19eb172b816a62ef0fa7cf5867825db93d578a90f"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.14",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 14,
+      "ts_ns": "224562417674",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.reply.enter",
+      "request_id": "req000004",
+      "span_id": "req000004.client",
+      "work_item_id": "item000004",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": null,
+      "error_code": null,
+      "result": 9,
+      "qnx_context": {
+        "scoped_id": 4612530447652487170
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "reply_one",
+        "line": 158,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/33",
+        "record_index": 33,
+        "raw_line": null,
+        "record_sha256": "ed6d3f47cf5e65eaad5c6cad09ee07488bbaee57d0226bda1e42086f06edbacb"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.15",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 15,
+      "ts_ns": "224562418909",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.reply.return",
+      "request_id": "req000004",
+      "span_id": "req000004.client",
+      "work_item_id": "item000004",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 9,
+      "qnx_context": {
+        "scoped_id": 4612530447652487170
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "reply_one",
+        "line": 161,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/34",
+        "record_index": 34,
+        "raw_line": null,
+        "record_sha256": "29733cb9df1fc24bcdfe764282fb54b31c2a909b644ff66c6471baf79f199cc2"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.16",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 16,
+      "ts_ns": "224562426140",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.receive.return",
+      "request_id": "req000005",
+      "span_id": "req000005.client",
+      "work_item_id": "item000005",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 5,
+      "qnx_context": {
+        "scoped_id": 4612811922629197826
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "controller_main",
+        "line": 276,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/35",
+        "record_index": 35,
+        "raw_line": null,
+        "record_sha256": "edf85310d5bb1a19f2ac917781a2f5d0dbcd9eaf9134a2d1d6960b686afb5c0a"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.17",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 17,
+      "ts_ns": "224562426302",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.enqueue",
+      "request_id": "req000005",
+      "span_id": "req000005.telemetry",
+      "work_item_id": "item000005",
+      "parent_span_id": null,
+      "linked_request_id": "req000005",
+      "operation": "telemetry.write",
+      "status": "ok",
+      "error_code": null,
+      "result": 5,
+      "qnx_context": {
+        "scoped_id": 0
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "admission_record",
+        "line": 255,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/36",
+        "record_index": 36,
+        "raw_line": null,
+        "record_sha256": "792c94e236beb2cd9cec46242d59f604033f8ce6f2903388db24c5d2321f57cf"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.18",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 18,
+      "ts_ns": "224562427221",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.reply.enter",
+      "request_id": "req000005",
+      "span_id": "req000005.client",
+      "work_item_id": "item000005",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": null,
+      "error_code": null,
+      "result": 11,
+      "qnx_context": {
+        "scoped_id": 4612811922629197826
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "reply_one",
+        "line": 158,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/37",
+        "record_index": 37,
+        "raw_line": null,
+        "record_sha256": "650eafecbf91c5b74daea21c4983dd4be38628ffb7a0e8f8c0d79f2d5608c5a0"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.19",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 19,
+      "ts_ns": "224562428461",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.reply.return",
+      "request_id": "req000005",
+      "span_id": "req000005.client",
+      "work_item_id": "item000005",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 11,
+      "qnx_context": {
+        "scoped_id": 4612811922629197826
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "reply_one",
+        "line": 161,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/38",
+        "record_index": 38,
+        "raw_line": null,
+        "record_sha256": "cdbb987f3e74aaaecc2874bfb011fbaa17c378739de5084a1ac3751e0c664a1b"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.20",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 20,
+      "ts_ns": "224562435693",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.receive.return",
+      "request_id": "req000006",
+      "span_id": "req000006.client",
+      "work_item_id": "item000006",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 6,
+      "qnx_context": {
+        "scoped_id": 4613093397605908482
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "controller_main",
+        "line": 276,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/39",
+        "record_index": 39,
+        "raw_line": null,
+        "record_sha256": "21413314cb67accc53856743028de789d922e35cbbdf31c58f8ddc817aaee75a"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.21",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 21,
+      "ts_ns": "224562435901",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.enqueue",
+      "request_id": "req000006",
+      "span_id": "req000006.telemetry",
+      "work_item_id": "item000006",
+      "parent_span_id": null,
+      "linked_request_id": "req000006",
+      "operation": "telemetry.write",
+      "status": "ok",
+      "error_code": null,
+      "result": 6,
+      "qnx_context": {
+        "scoped_id": 0
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "admission_record",
+        "line": 255,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/40",
+        "record_index": 40,
+        "raw_line": null,
+        "record_sha256": "6d9dd6cc63002f6460b2f20e696bdd490bbfbc819fe21d1437e06f84d17fcfdd"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.22",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 22,
+      "ts_ns": "224562436823",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.reply.enter",
+      "request_id": "req000006",
+      "span_id": "req000006.client",
+      "work_item_id": "item000006",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": null,
+      "error_code": null,
+      "result": 13,
+      "qnx_context": {
+        "scoped_id": 4613093397605908482
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "reply_one",
+        "line": 158,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/41",
+        "record_index": 41,
+        "raw_line": null,
+        "record_sha256": "369d6b46445fba91e47c6f503ba5f1e2e143063fbc9edd90f343ef00608330cb"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.23",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 23,
+      "ts_ns": "224562438061",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.reply.return",
+      "request_id": "req000006",
+      "span_id": "req000006.client",
+      "work_item_id": "item000006",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 13,
+      "qnx_context": {
+        "scoped_id": 4613093397605908482
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "reply_one",
+        "line": 161,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/42",
+        "record_index": 42,
+        "raw_line": null,
+        "record_sha256": "9f1655455c3c961489324489ee3b8746f8eeff02935329ebddf390aa322bfa44"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.24",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 24,
+      "ts_ns": "224562445336",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.receive.return",
+      "request_id": "req000007",
+      "span_id": "req000007.client",
+      "work_item_id": "item000007",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 7,
+      "qnx_context": {
+        "scoped_id": 4613374872582619138
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "controller_main",
+        "line": 276,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/43",
+        "record_index": 43,
+        "raw_line": null,
+        "record_sha256": "9510d69e74d29be1b992018c8286c27bc145a8dbfb82dc05c156fd7e002fb4f0"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.25",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 25,
+      "ts_ns": "224562445500",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.enqueue",
+      "request_id": "req000007",
+      "span_id": "req000007.telemetry",
+      "work_item_id": "item000007",
+      "parent_span_id": null,
+      "linked_request_id": "req000007",
+      "operation": "telemetry.write",
+      "status": "ok",
+      "error_code": null,
+      "result": 7,
+      "qnx_context": {
+        "scoped_id": 0
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "admission_record",
+        "line": 255,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/44",
+        "record_index": 44,
+        "raw_line": null,
+        "record_sha256": "7c63da7a2abbf37d0d74e53394b681288eb1244d5f564c15cad6fc3b24770886"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.26",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 26,
+      "ts_ns": "224562446435",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.reply.enter",
+      "request_id": "req000007",
+      "span_id": "req000007.client",
+      "work_item_id": "item000007",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": null,
+      "error_code": null,
+      "result": 15,
+      "qnx_context": {
+        "scoped_id": 4613374872582619138
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "reply_one",
+        "line": 158,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/45",
+        "record_index": 45,
+        "raw_line": null,
+        "record_sha256": "0831c7b472d24711e8f47c0b192e85419f7da71d7db5129e655c4e678b6b3a2a"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.27",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 27,
+      "ts_ns": "224562447632",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.reply.return",
+      "request_id": "req000007",
+      "span_id": "req000007.client",
+      "work_item_id": "item000007",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 15,
+      "qnx_context": {
+        "scoped_id": 4613374872582619138
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "reply_one",
+        "line": 161,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/46",
+        "record_index": 46,
+        "raw_line": null,
+        "record_sha256": "8ed9f1553b3dce1bfcd7093e8473deb865f0f824cdb8ffd9da50ffbdf22d3087"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.28",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 28,
+      "ts_ns": "224562454819",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.receive.return",
+      "request_id": "req000008",
+      "span_id": "req000008.client",
+      "work_item_id": "item000008",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 8,
+      "qnx_context": {
+        "scoped_id": 4613656347559329794
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "controller_main",
+        "line": 276,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/47",
+        "record_index": 47,
+        "raw_line": null,
+        "record_sha256": "c90ea8132eb46455a61c3634693307b45a18963866bd142965ddd9cf45c4d928"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.29",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 29,
+      "ts_ns": "224562455027",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.enqueue",
+      "request_id": "req000008",
+      "span_id": "req000008.telemetry",
+      "work_item_id": "item000008",
+      "parent_span_id": null,
+      "linked_request_id": "req000008",
+      "operation": "telemetry.write",
+      "status": "ok",
+      "error_code": null,
+      "result": 8,
+      "qnx_context": {
+        "scoped_id": 0
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "admission_record",
+        "line": 255,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/48",
+        "record_index": 48,
+        "raw_line": null,
+        "record_sha256": "07d6e31bc533069313d9c00365e311729740c4148bad493f2e70ecfb1bd5efd7"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.30",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 30,
+      "ts_ns": "224562455944",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.reply.enter",
+      "request_id": "req000008",
+      "span_id": "req000008.client",
+      "work_item_id": "item000008",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": null,
+      "error_code": null,
+      "result": 17,
+      "qnx_context": {
+        "scoped_id": 4613656347559329794
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "reply_one",
+        "line": 158,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/49",
+        "record_index": 49,
+        "raw_line": null,
+        "record_sha256": "b17bc0cc4c9a67d3993b95554471254cbf253c6ad0632354920a66ae2fc21353"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.31",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 31,
+      "ts_ns": "224562457136",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.reply.return",
+      "request_id": "req000008",
+      "span_id": "req000008.client",
+      "work_item_id": "item000008",
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "control.request",
+      "status": "ok",
+      "error_code": null,
+      "result": 17,
+      "qnx_context": {
+        "scoped_id": 4613656347559329794
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "reply_one",
+        "line": 161,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/50",
+        "record_index": 50,
+        "raw_line": null,
+        "record_sha256": "ecbfde8919076ff180e2e0d0e18f6baa73d6a6c70bdc926017fec4b7608b6739"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.controller.32",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "controller",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 32,
+      "ts_ns": "224795748209",
+      "pid": 1155074,
+      "tid": 4,
+      "process_name": "casebook_demo",
+      "event_type": "capture.summary",
+      "request_id": null,
+      "span_id": null,
+      "work_item_id": null,
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "capture",
+      "status": "ok",
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 0
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "flush_trace",
+        "line": 0,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "controller",
+        "dropped_events": 0,
+        "flush_complete": true,
+        "recorded_events": 32,
+        "pulse_count": 0,
+        "receive_errors": 0,
+        "reply_errors": 0
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/51",
+        "record_index": 51,
+        "raw_line": null,
+        "record_sha256": "708287f207b6a27ffd07a9fa99e8d5159e61f5d75368ea80a0a3063dbfe90e74"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.telemetry.0",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "telemetry",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 0,
+      "ts_ns": "224562385333",
+      "pid": 1155074,
+      "tid": 2,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.receive.return",
+      "request_id": "req000001",
+      "span_id": "req000001.telemetry",
+      "work_item_id": "item000001",
+      "parent_span_id": null,
+      "linked_request_id": "req000001",
+      "operation": "telemetry.write",
+      "status": "ok",
+      "error_code": null,
+      "result": 1,
+      "qnx_context": {
+        "scoped_id": 4611686027017453569
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "telemetry_main",
+        "line": 197,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "telemetry"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/52",
+        "record_index": 52,
+        "raw_line": null,
+        "record_sha256": "4749574245fbb08fe744526c5365d8e3f3bdc239f201a7391e25fa97c2819089"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.telemetry.1",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "telemetry",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 1,
+      "ts_ns": "224781498207",
+      "pid": 1155074,
+      "tid": 2,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.reply.enter",
+      "request_id": "req000001",
+      "span_id": "req000001.telemetry",
+      "work_item_id": "item000001",
+      "parent_span_id": null,
+      "linked_request_id": "req000001",
+      "operation": "telemetry.write",
+      "status": null,
+      "error_code": null,
+      "result": 1,
+      "qnx_context": {
+        "scoped_id": 4611686027017453569
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "reply_one",
+        "line": 158,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "telemetry"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/53",
+        "record_index": 53,
+        "raw_line": null,
+        "record_sha256": "660fc007eceb2baeba33b3e03c8ffadfccb9762b5e992b5bea8d392eeb0fa5b0"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.telemetry.2",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "telemetry",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 2,
+      "ts_ns": "224781512206",
+      "pid": 1155074,
+      "tid": 2,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.reply.return",
+      "request_id": "req000001",
+      "span_id": "req000001.telemetry",
+      "work_item_id": "item000001",
+      "parent_span_id": null,
+      "linked_request_id": "req000001",
+      "operation": "telemetry.write",
+      "status": "error",
+      "error_code": 3,
+      "result": 1,
+      "qnx_context": {
+        "scoped_id": 4611686027017453569
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "reply_one",
+        "line": 161,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "telemetry"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/54",
+        "record_index": 54,
+        "raw_line": null,
+        "record_sha256": "a6b3cb3ffe28337af6002694e74698c0dda8c55ba0af932687ace81aacd0ae30"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.telemetry.3",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "telemetry",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 3,
+      "ts_ns": "224795967395",
+      "pid": 1155074,
+      "tid": 2,
+      "process_name": "casebook_demo",
+      "event_type": "capture.summary",
+      "request_id": null,
+      "span_id": null,
+      "work_item_id": null,
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "capture",
+      "status": "ok",
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 0
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "flush_trace",
+        "line": 0,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "telemetry",
+        "dropped_events": 0,
+        "flush_complete": true,
+        "recorded_events": 3,
+        "pulse_count": 0,
+        "receive_errors": 0,
+        "reply_errors": 1
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/55",
+        "record_index": 55,
+        "raw_line": null,
+        "record_sha256": "3fb891a00899a994b85aee4212b77b0d0dd00aa5b4183a54f0360ff5d98c6b72"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.0",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 0,
+      "ts_ns": "224562378256",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.dequeue",
+      "request_id": "req000001",
+      "span_id": "req000001.telemetry",
+      "work_item_id": "item000001",
+      "parent_span_id": null,
+      "linked_request_id": "req000001",
+      "operation": "telemetry.write",
+      "status": "ok",
+      "error_code": null,
+      "result": 1,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "worker_main",
+        "line": 225,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/56",
+        "record_index": 56,
+        "raw_line": null,
+        "record_sha256": "5eb870c082d48718c61b25aba16b765b2c2bcfcb52ba98c1382564a269f7726d"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.1",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 1,
+      "ts_ns": "224562379069",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.enter",
+      "request_id": "req000001",
+      "span_id": "req000001.telemetry",
+      "work_item_id": "item000001",
+      "parent_span_id": null,
+      "linked_request_id": "req000001",
+      "operation": "telemetry.write",
+      "status": null,
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 113,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/57",
+        "record_index": 57,
+        "raw_line": null,
+        "record_sha256": "84a28caacdb472b01b7c13e3e18f59230ed8ba03d6ef8c05c08b9609fdf4f17e"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.2",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 2,
+      "ts_ns": "224574412826",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.return",
+      "request_id": "req000001",
+      "span_id": "req000001.telemetry",
+      "work_item_id": "item000001",
+      "parent_span_id": null,
+      "linked_request_id": "req000001",
+      "operation": "telemetry.write",
+      "status": "timeout",
+      "error_code": 260,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 116,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/58",
+        "record_index": 58,
+        "raw_line": null,
+        "record_sha256": "16e6b9d7a03d143b592f640c6c8a8d335010697797cf96814ebc59dd4af0aead"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.3",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 3,
+      "ts_ns": "224574414836",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.failed",
+      "request_id": "req000001",
+      "span_id": "req000001.telemetry",
+      "work_item_id": "item000001",
+      "parent_span_id": null,
+      "linked_request_id": "req000001",
+      "operation": "telemetry.write",
+      "status": "timeout",
+      "error_code": 260,
+      "result": 1,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "deliver_item",
+        "line": 216,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/59",
+        "record_index": 59,
+        "raw_line": null,
+        "record_sha256": "b006541ddbae4102768221e402db6e3c021a66892e8c7e940a99882758290068"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.4",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 4,
+      "ts_ns": "224574417155",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.dequeue",
+      "request_id": "req000002",
+      "span_id": "req000002.telemetry",
+      "work_item_id": "item000002",
+      "parent_span_id": null,
+      "linked_request_id": "req000002",
+      "operation": "telemetry.write",
+      "status": "ok",
+      "error_code": null,
+      "result": 2,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "worker_main",
+        "line": 225,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/60",
+        "record_index": 60,
+        "raw_line": null,
+        "record_sha256": "c128650ea1206fc24d31086a36acbe3b16c0e93a25b6cc779327f49706db884e"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.5",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 5,
+      "ts_ns": "224574418208",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.enter",
+      "request_id": "req000002",
+      "span_id": "req000002.telemetry",
+      "work_item_id": "item000002",
+      "parent_span_id": null,
+      "linked_request_id": "req000002",
+      "operation": "telemetry.write",
+      "status": null,
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 113,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/61",
+        "record_index": 61,
+        "raw_line": null,
+        "record_sha256": "e518bb2856d9b5568d0e6aaa74643693072b97f7e8f5e44d4cd70d334d611080"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.6",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 6,
+      "ts_ns": "224585736653",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.return",
+      "request_id": "req000002",
+      "span_id": "req000002.telemetry",
+      "work_item_id": "item000002",
+      "parent_span_id": null,
+      "linked_request_id": "req000002",
+      "operation": "telemetry.write",
+      "status": "timeout",
+      "error_code": 260,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 116,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/62",
+        "record_index": 62,
+        "raw_line": null,
+        "record_sha256": "7492b01181b3b57a8528416d1d154d697761a1efc05aa3689079786d85869e57"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.7",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 7,
+      "ts_ns": "224585739152",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.failed",
+      "request_id": "req000002",
+      "span_id": "req000002.telemetry",
+      "work_item_id": "item000002",
+      "parent_span_id": null,
+      "linked_request_id": "req000002",
+      "operation": "telemetry.write",
+      "status": "timeout",
+      "error_code": 260,
+      "result": 2,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "deliver_item",
+        "line": 216,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/63",
+        "record_index": 63,
+        "raw_line": null,
+        "record_sha256": "7237f4f3c126d66826fda5797a544e85b6c85898809471225bda1420f934fb94"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.8",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 8,
+      "ts_ns": "224585741012",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.dequeue",
+      "request_id": "req000003",
+      "span_id": "req000003.telemetry",
+      "work_item_id": "item000003",
+      "parent_span_id": null,
+      "linked_request_id": "req000003",
+      "operation": "telemetry.write",
+      "status": "ok",
+      "error_code": null,
+      "result": 3,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "worker_main",
+        "line": 225,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/64",
+        "record_index": 64,
+        "raw_line": null,
+        "record_sha256": "73b7317922444b6c0f650cb7304c200a87c07ba38b81a341615d65e420a3b3c4"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.9",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 9,
+      "ts_ns": "224585742396",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.enter",
+      "request_id": "req000003",
+      "span_id": "req000003.telemetry",
+      "work_item_id": "item000003",
+      "parent_span_id": null,
+      "linked_request_id": "req000003",
+      "operation": "telemetry.write",
+      "status": null,
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 113,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/65",
+        "record_index": 65,
+        "raw_line": null,
+        "record_sha256": "aaa2bd1d5cf594488d409ef87a542d86c45a8aba24564d16f3f1ac457bc50d08"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.10",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 10,
+      "ts_ns": "224596893696",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.return",
+      "request_id": "req000003",
+      "span_id": "req000003.telemetry",
+      "work_item_id": "item000003",
+      "parent_span_id": null,
+      "linked_request_id": "req000003",
+      "operation": "telemetry.write",
+      "status": "timeout",
+      "error_code": 260,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 116,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/66",
+        "record_index": 66,
+        "raw_line": null,
+        "record_sha256": "148c51a716c42b7a5bade1fcb78d443216e477d2bc710ef569cfee1480c0ebb6"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.11",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 11,
+      "ts_ns": "224596896612",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.failed",
+      "request_id": "req000003",
+      "span_id": "req000003.telemetry",
+      "work_item_id": "item000003",
+      "parent_span_id": null,
+      "linked_request_id": "req000003",
+      "operation": "telemetry.write",
+      "status": "timeout",
+      "error_code": 260,
+      "result": 3,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "deliver_item",
+        "line": 216,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/67",
+        "record_index": 67,
+        "raw_line": null,
+        "record_sha256": "effaf3d7b045583e3c9c0aaa7c2bb5d55aed2b4ef675b042d5e43a901828b994"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.12",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 12,
+      "ts_ns": "224596898859",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.dequeue",
+      "request_id": "req000004",
+      "span_id": "req000004.telemetry",
+      "work_item_id": "item000004",
+      "parent_span_id": null,
+      "linked_request_id": "req000004",
+      "operation": "telemetry.write",
+      "status": "ok",
+      "error_code": null,
+      "result": 4,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "worker_main",
+        "line": 225,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/68",
+        "record_index": 68,
+        "raw_line": null,
+        "record_sha256": "fa4ed9db0c1050678e25e999c894769b4cbb91dcda6081ddc1ed712e03ad29a9"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.13",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 13,
+      "ts_ns": "224596899714",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.enter",
+      "request_id": "req000004",
+      "span_id": "req000004.telemetry",
+      "work_item_id": "item000004",
+      "parent_span_id": null,
+      "linked_request_id": "req000004",
+      "operation": "telemetry.write",
+      "status": null,
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 113,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/69",
+        "record_index": 69,
+        "raw_line": null,
+        "record_sha256": "1b7deeca149067a011ebd2617df9f3de15d671a1befa2b446205326f8bd6bf32"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.14",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 14,
+      "ts_ns": "224608107174",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.return",
+      "request_id": "req000004",
+      "span_id": "req000004.telemetry",
+      "work_item_id": "item000004",
+      "parent_span_id": null,
+      "linked_request_id": "req000004",
+      "operation": "telemetry.write",
+      "status": "timeout",
+      "error_code": 260,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 116,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/70",
+        "record_index": 70,
+        "raw_line": null,
+        "record_sha256": "2f709f7813b6263d82d13c5b208c0d60a89d2f01ccebfabc94c3b28993720725"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.15",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 15,
+      "ts_ns": "224608108958",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.failed",
+      "request_id": "req000004",
+      "span_id": "req000004.telemetry",
+      "work_item_id": "item000004",
+      "parent_span_id": null,
+      "linked_request_id": "req000004",
+      "operation": "telemetry.write",
+      "status": "timeout",
+      "error_code": 260,
+      "result": 4,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "deliver_item",
+        "line": 216,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/71",
+        "record_index": 71,
+        "raw_line": null,
+        "record_sha256": "d6fc2cef306622afc6ef6d663295e63e34d23f7d9aa2deea883b3b62bb57bb10"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.16",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 16,
+      "ts_ns": "224608110416",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.dequeue",
+      "request_id": "req000005",
+      "span_id": "req000005.telemetry",
+      "work_item_id": "item000005",
+      "parent_span_id": null,
+      "linked_request_id": "req000005",
+      "operation": "telemetry.write",
+      "status": "ok",
+      "error_code": null,
+      "result": 5,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "worker_main",
+        "line": 225,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/72",
+        "record_index": 72,
+        "raw_line": null,
+        "record_sha256": "6c056b54faf1db8834c7b47de4845193ffb08a45f840e9b8434020f047fea557"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.17",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 17,
+      "ts_ns": "224608111364",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.enter",
+      "request_id": "req000005",
+      "span_id": "req000005.telemetry",
+      "work_item_id": "item000005",
+      "parent_span_id": null,
+      "linked_request_id": "req000005",
+      "operation": "telemetry.write",
+      "status": null,
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 113,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/73",
+        "record_index": 73,
+        "raw_line": null,
+        "record_sha256": "a73faff600d5cea424ebc2f89202c7196f4ab26e5896d3a848bc54c6ff93477f"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.18",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 18,
+      "ts_ns": "224620345878",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.return",
+      "request_id": "req000005",
+      "span_id": "req000005.telemetry",
+      "work_item_id": "item000005",
+      "parent_span_id": null,
+      "linked_request_id": "req000005",
+      "operation": "telemetry.write",
+      "status": "timeout",
+      "error_code": 260,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 116,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/74",
+        "record_index": 74,
+        "raw_line": null,
+        "record_sha256": "7e75a2ebdcaaad6a5bcd04908c66b2268500b87d13db88b1fa17300b7f82d905"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.19",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 19,
+      "ts_ns": "224620347130",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.failed",
+      "request_id": "req000005",
+      "span_id": "req000005.telemetry",
+      "work_item_id": "item000005",
+      "parent_span_id": null,
+      "linked_request_id": "req000005",
+      "operation": "telemetry.write",
+      "status": "timeout",
+      "error_code": 260,
+      "result": 5,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "deliver_item",
+        "line": 216,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/75",
+        "record_index": 75,
+        "raw_line": null,
+        "record_sha256": "5d49b5c09e7462882bd472a5eaed88973764a459e88263ce34814e504338e8c7"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.20",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 20,
+      "ts_ns": "224620348403",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.dequeue",
+      "request_id": "req000006",
+      "span_id": "req000006.telemetry",
+      "work_item_id": "item000006",
+      "parent_span_id": null,
+      "linked_request_id": "req000006",
+      "operation": "telemetry.write",
+      "status": "ok",
+      "error_code": null,
+      "result": 6,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "worker_main",
+        "line": 225,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/76",
+        "record_index": 76,
+        "raw_line": null,
+        "record_sha256": "a08d711e2969ca87b87673668f356fb17d284724ab2e4791b9f2f951f53c11b9"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.21",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 21,
+      "ts_ns": "224620349142",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.enter",
+      "request_id": "req000006",
+      "span_id": "req000006.telemetry",
+      "work_item_id": "item000006",
+      "parent_span_id": null,
+      "linked_request_id": "req000006",
+      "operation": "telemetry.write",
+      "status": null,
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 113,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/77",
+        "record_index": 77,
+        "raw_line": null,
+        "record_sha256": "87b3167837ff31e2ef65e313f64e6ca17a0cd6141c708b870abf547c40365992"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.22",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 22,
+      "ts_ns": "224631701323",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.return",
+      "request_id": "req000006",
+      "span_id": "req000006.telemetry",
+      "work_item_id": "item000006",
+      "parent_span_id": null,
+      "linked_request_id": "req000006",
+      "operation": "telemetry.write",
+      "status": "timeout",
+      "error_code": 260,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 116,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/78",
+        "record_index": 78,
+        "raw_line": null,
+        "record_sha256": "9f2f4a1c80c84b2ba095fde30fd422eaf902642053462d169f3254d41ad65be1"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.23",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 23,
+      "ts_ns": "224631702478",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.failed",
+      "request_id": "req000006",
+      "span_id": "req000006.telemetry",
+      "work_item_id": "item000006",
+      "parent_span_id": null,
+      "linked_request_id": "req000006",
+      "operation": "telemetry.write",
+      "status": "timeout",
+      "error_code": 260,
+      "result": 6,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "deliver_item",
+        "line": 216,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/79",
+        "record_index": 79,
+        "raw_line": null,
+        "record_sha256": "bf8c19be25d5c2df681262b5fa32bd9f9785b066c47fa7d76cba8ad23a53e4a2"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.24",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 24,
+      "ts_ns": "224631703719",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.dequeue",
+      "request_id": "req000007",
+      "span_id": "req000007.telemetry",
+      "work_item_id": "item000007",
+      "parent_span_id": null,
+      "linked_request_id": "req000007",
+      "operation": "telemetry.write",
+      "status": "ok",
+      "error_code": null,
+      "result": 7,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "worker_main",
+        "line": 225,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/80",
+        "record_index": 80,
+        "raw_line": null,
+        "record_sha256": "35e843e957eeb20156c821a3a2b49a1cb5af5834364723b5f0382b248f829880"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.25",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 25,
+      "ts_ns": "224631704499",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.enter",
+      "request_id": "req000007",
+      "span_id": "req000007.telemetry",
+      "work_item_id": "item000007",
+      "parent_span_id": null,
+      "linked_request_id": "req000007",
+      "operation": "telemetry.write",
+      "status": null,
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 113,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/81",
+        "record_index": 81,
+        "raw_line": null,
+        "record_sha256": "dd26145ed9d7745c4df891380000428cb97c14ede985b6467693543b31c37f7b"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.26",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 26,
+      "ts_ns": "224642930235",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.return",
+      "request_id": "req000007",
+      "span_id": "req000007.telemetry",
+      "work_item_id": "item000007",
+      "parent_span_id": null,
+      "linked_request_id": "req000007",
+      "operation": "telemetry.write",
+      "status": "timeout",
+      "error_code": 260,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 116,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/82",
+        "record_index": 82,
+        "raw_line": null,
+        "record_sha256": "2897ecace1515e9c9ebab328650ed1669ca2d98b2efe32b058b5a6d79e3085a8"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.27",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 27,
+      "ts_ns": "224642931542",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.failed",
+      "request_id": "req000007",
+      "span_id": "req000007.telemetry",
+      "work_item_id": "item000007",
+      "parent_span_id": null,
+      "linked_request_id": "req000007",
+      "operation": "telemetry.write",
+      "status": "timeout",
+      "error_code": 260,
+      "result": 7,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "deliver_item",
+        "line": 216,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/83",
+        "record_index": 83,
+        "raw_line": null,
+        "record_sha256": "0c6a33fff1fd8242cea73aabf6ba54360bd9741a7a5db6d60bc0ca5d59af3c38"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.28",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 28,
+      "ts_ns": "224642933132",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.dequeue",
+      "request_id": "req000008",
+      "span_id": "req000008.telemetry",
+      "work_item_id": "item000008",
+      "parent_span_id": null,
+      "linked_request_id": "req000008",
+      "operation": "telemetry.write",
+      "status": "ok",
+      "error_code": null,
+      "result": 8,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "worker_main",
+        "line": 225,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/84",
+        "record_index": 84,
+        "raw_line": null,
+        "record_sha256": "b8eaccf827ed0c41d8245b798e918986c553c761ea73c501e3aa185ab71d833e"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.29",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 29,
+      "ts_ns": "224642933911",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.enter",
+      "request_id": "req000008",
+      "span_id": "req000008.telemetry",
+      "work_item_id": "item000008",
+      "parent_span_id": null,
+      "linked_request_id": "req000008",
+      "operation": "telemetry.write",
+      "status": null,
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 113,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/85",
+        "record_index": 85,
+        "raw_line": null,
+        "record_sha256": "6948aa4cd769b0d7401babd6feecc2781a15d4bc2a0d9c25a8c497f70f8718f5"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.30",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 30,
+      "ts_ns": "224653958844",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "ipc.send.return",
+      "request_id": "req000008",
+      "span_id": "req000008.telemetry",
+      "work_item_id": "item000008",
+      "parent_span_id": null,
+      "linked_request_id": "req000008",
+      "operation": "telemetry.write",
+      "status": "timeout",
+      "error_code": 260,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "traced_send",
+        "line": 116,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/86",
+        "record_index": 86,
+        "raw_line": null,
+        "record_sha256": "ae241827d50aac540368ec8e590eb021de3bfdb3bd5313168939754f42886249"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.31",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 31,
+      "ts_ns": "224653959865",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "telemetry.failed",
+      "request_id": "req000008",
+      "span_id": "req000008.telemetry",
+      "work_item_id": "item000008",
+      "parent_span_id": null,
+      "linked_request_id": "req000008",
+      "operation": "telemetry.write",
+      "status": "timeout",
+      "error_code": 260,
+      "result": 8,
+      "qnx_context": {
+        "scoped_id": 1073741825
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "deliver_item",
+        "line": 216,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker"
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/87",
+        "record_index": 87,
+        "raw_line": null,
+        "record_sha256": "2807e7be703a30401e0a3b58cccff836991f30262d89b703bd73172d4ca6f3c2"
+      },
+      "validation_state": "accepted"
+    },
+    {
+      "schema_version": "casebook.capture.v1",
+      "event_id": "casebook-qnx8-s01-timeout.worker.32",
+      "run_id": "casebook-qnx8-s01-timeout",
+      "target_session_id": "casebook-qnx8-s01",
+      "clock_domain_id": "casebook-qnx8-s01:CLOCK_MONOTONIC",
+      "producer_id": "worker",
+      "process_instance_id": "casebook-qnx8-s01-timeout.pid1155074",
+      "sequence": 32,
+      "ts_ns": "224807201458",
+      "pid": 1155074,
+      "tid": 3,
+      "process_name": "casebook_demo",
+      "event_type": "capture.summary",
+      "request_id": null,
+      "span_id": null,
+      "work_item_id": null,
+      "parent_span_id": null,
+      "linked_request_id": null,
+      "operation": "capture",
+      "status": "ok",
+      "error_code": null,
+      "result": 0,
+      "qnx_context": {
+        "scoped_id": 0
+      },
+      "code_location": {
+        "path": "qnx-sample/casebook_demo.c",
+        "function": "flush_trace",
+        "line": 0,
+        "revision": "src-521b9cb5193969fdb0812e043046e7eb"
+      },
+      "attributes": {
+        "role": "worker",
+        "dropped_events": 0,
+        "flush_complete": true,
+        "recorded_events": 32,
+        "pulse_count": 0,
+        "receive_errors": 0,
+        "reply_errors": 0
+      },
+      "source_ref": {
+        "artifact_id": "capture",
+        "source_file": "capture.json",
+        "json_pointer": "/events/88",
+        "record_index": 88,
+        "raw_line": null,
+        "record_sha256": "e8bd2fafde40234ce4f658aab9d8050d1bc04da0dbb6744a1b8a1af3e15ef67f"
+      },
+      "validation_state": "accepted"
+    }
+  ],
+  "limitations": [
+    "Intervals are observed application-call elapsed time, not pure CPU time or exact kernel SEND/REPLY wait states.",
+    "A nested interval suggests a path to investigate; it does not prove deadlock, priority inversion, or a universal root cause.",
+    "Capture origin and target verification are operator assertions; hashes establish integrity, not authenticity.",
+    "Synthetic fixtures validate host behavior and do not establish a QNX build, target execution, or measured production performance.",
+    "Finite captures and emulator runs do not establish worst-case real-time bounds."
+  ],
+  "content_digest": "43d95bedc49e1435d88267bbbe1443d897c7aa83f822e510e3e57d191980c262"
+}

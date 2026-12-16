@@ -227,6 +227,25 @@ class UIDOMLogicTests(unittest.TestCase):
                                 text=True, capture_output=True, cwd=ROOT, timeout=20)
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
 
+    def test_runs_with_the_same_label_show_their_unique_ids(self):
+        self.check_javascript("""
+ui.state.runs = [
+  {run_id: payload.baseline.run_id, label: 'Deferred telemetry'},
+  {run_id: payload.candidate.run_id, label: 'Deferred telemetry'},
+  {run_id: 'unique', label: 'Unique capture', source_kind: 'synthetic_fixture'},
+];
+ui.setAnalysis(payload.baseline);
+for (const selectId of ['runSelect', 'baselineSelect', 'candidateSelect']) {
+  const options = $(selectId).querySelectorAll('option');
+  assert.deepEqual(options.map(option => option.textContent), [
+    `${payload.baseline.run_id} · Deferred telemetry`,
+    `${payload.candidate.run_id} · Deferred telemetry`,
+    'Unique capture · synthetic',
+  ]);
+  assert.deepEqual(options.map(option => option.value), [payload.baseline.run_id, payload.candidate.run_id, 'unique']);
+}
+""")
+
     def test_failed_run_switch_restores_the_displayed_run(self):
         self.check_javascript("""
 ui.setAnalysis(payload.baseline);

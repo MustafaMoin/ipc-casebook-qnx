@@ -281,6 +281,8 @@ class RecordedBuildTests(unittest.TestCase):
             self.assertFalse(record["target_execution_verified"])
             self.assertTrue((output / "build.json").is_file())
             self.assertTrue((output / "source/stop.h").is_file())
+            self.assertEqual((output / "source_revision.txt").read_bytes(),
+                             (record["source_revision"] + "\n").encode("ascii"))
 
     def test_recorded_build_refuses_unlisted_target_and_existing_output(self):
         inventory = {"qcc_available": True, "qcc_targets": ["gcc_ntoaarch64le"]}

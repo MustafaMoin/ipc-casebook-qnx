@@ -1,0 +1,237 @@
+{
+  "state": "pass",
+  "recorded_at_utc": "2026-12-16T18:27:53.077843+00:00",
+  "target": "QNX 8.0.0 x86-64 in VirtualBox",
+  "workload": {
+    "requests_per_variant": 64,
+    "telemetry_delay_ms": 20,
+    "request_budget_ms": 10
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "comparison_id": "comparison-3c0837f4894c388d93825368",
+      "state": "pass",
+      "metrics": {
+        "median_ns": {
+          "baseline": "22383694.5",
+          "candidate": "11999",
+          "delta_ns": "-22371695.5",
+          "change_percent": "-99.946394"
+        },
+        "p95_ns": {
+          "baseline": null,
+          "candidate": null,
+          "delta_ns": null,
+          "change_percent": null
+        },
+        "max_ns": {
+          "baseline": "66329517",
+          "candidate": "179179",
+          "delta_ns": "-66150338",
+          "change_percent": "-99.729865"
+        },
+        "budget_misses": {
+          "baseline": 64,
+          "candidate": 0,
+          "delta": -64
+        },
+        "error_requests": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": 0
+        },
+        "incomplete_requests": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": 0
+        },
+        "latency_sample_count": {
+          "baseline": 64,
+          "candidate": 64,
+          "delta": 0
+        }
+      },
+      "functional": {
+        "state": "pass",
+        "responses": {
+          "state": "pass",
+          "baseline_state": "pass",
+          "candidate_state": "pass",
+          "equivalent": true,
+          "changed_ids": []
+        },
+        "telemetry": {
+          "state": "pass",
+          "baseline_state": "pass",
+          "candidate_state": "pass",
+          "changed_expected_ids": [],
+          "baseline_completed": 64,
+          "candidate_completed": 64,
+          "candidate_outstanding_ids": [],
+          "candidate_duplicate_ids": {
+            "expected_ids": [],
+            "accepted_ids": [],
+            "completed_ids": [],
+            "failed_ids": [],
+            "rejected_ids": []
+          },
+          "candidate_failed_ids": [],
+          "candidate_rejected_ids": [],
+          "payload_comparison_state": "pass",
+          "changed_payload_ids": []
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "comparison_id": "comparison-9d6265940f310875318d7389",
+      "state": "pass",
+      "metrics": {
+        "median_ns": {
+          "baseline": "22486221.5",
+          "candidate": "3871",
+          "delta_ns": "-22482350.5",
+          "change_percent": "-99.982785"
+        },
+        "p95_ns": {
+          "baseline": null,
+          "candidate": null,
+          "delta_ns": null,
+          "change_percent": null
+        },
+        "max_ns": {
+          "baseline": "70337907",
+          "candidate": "62059",
+          "delta_ns": "-70275848",
+          "change_percent": "-99.911770"
+        },
+        "budget_misses": {
+          "baseline": 64,
+          "candidate": 0,
+          "delta": -64
+        },
+        "error_requests": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": 0
+        },
+        "incomplete_requests": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": 0
+        },
+        "latency_sample_count": {
+          "baseline": 64,
+          "candidate": 64,
+          "delta": 0
+        }
+      },
+      "functional": {
+        "state": "pass",
+        "responses": {
+          "state": "pass",
+          "baseline_state": "pass",
+          "candidate_state": "pass",
+          "equivalent": true,
+          "changed_ids": []
+        },
+        "telemetry": {
+          "state": "pass",
+          "baseline_state": "pass",
+          "candidate_state": "pass",
+          "changed_expected_ids": [],
+          "baseline_completed": 64,
+          "candidate_completed": 64,
+          "candidate_outstanding_ids": [],
+          "candidate_duplicate_ids": {
+            "accepted_ids": [],
+            "completed_ids": [],
+            "expected_ids": [],
+            "failed_ids": [],
+            "rejected_ids": []
+          },
+          "candidate_failed_ids": [],
+          "candidate_rejected_ids": [],
+          "payload_comparison_state": "pass",
+          "changed_payload_ids": []
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "comparison_id": "comparison-24b6b7871dae2441344b95c2",
+      "state": "pass",
+      "metrics": {
+        "median_ns": {
+          "baseline": "22291415.5",
+          "candidate": "12088.5",
+          "delta_ns": "-22279327",
+          "change_percent": "-99.945770"
+        },
+        "p95_ns": {
+          "baseline": null,
+          "candidate": null,
+          "delta_ns": null,
+          "change_percent": null
+        },
+        "max_ns": {
+          "baseline": "54675932",
+          "candidate": "1191424",
+          "delta_ns": "-53484508",
+          "change_percent": "-97.820935"
+        },
+        "budget_misses": {
+          "baseline": 64,
+          "candidate": 0,
+          "delta": -64
+        },
+        "error_requests": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": 0
+        },
+        "incomplete_requests": {
+          "baseline": 0,
+          "candidate": 0,
+          "delta": 0
+        },
+        "latency_sample_count": {
+          "baseline": 64,
+          "candidate": 64,
+          "delta": 0
+        }
+      },
+      "functional": {
+        "state": "pass",
+        "responses": {
+          "state": "pass",
+          "baseline_state": "pass",
+          "candidate_state": "pass",
+          "equivalent": true,
+          "changed_ids": []
+        },
+        "telemetry": {
+          "state": "pass",
+          "baseline_state": "pass",
+          "candidate_state": "pass",
+          "changed_expected_ids": [],
+          "baseline_completed": 64,
+          "candidate_completed": 64,
+          "candidate_outstanding_ids": [],
+          "candidate_duplicate_ids": {
+            "accepted_ids": [],
+            "completed_ids": [],
+            "expected_ids": [],
+            "failed_ids": [],
+            "rejected_ids": []
+          },
+          "candidate_failed_ids": [],
+          "candidate_rejected_ids": [],
+          "payload_comparison_state": "pass",
+          "changed_payload_ids": []
+        }
+      }
+    }
+  ]
+}

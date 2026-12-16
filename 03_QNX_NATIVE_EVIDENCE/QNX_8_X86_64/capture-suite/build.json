@@ -1,0 +1,121 @@
+{
+  "schema_version": "casebook.native-build.v1",
+  "recorded_at_utc": "2026-12-16T18:13:29.041832+00:00",
+  "status": "RECORDED",
+  "target": "gcc_ntox86_64",
+  "source_revision": "src-521b9cb5193969fdb0812e043046e7eb",
+  "source_files": [
+    {
+      "path": "qnx-sample/casebook_demo.c",
+      "size_bytes": 28891,
+      "sha256": "15f8df760cda91e348d1d3a5b0072168bea4baa984893ae82b6f0c0a67e620e6"
+    },
+    {
+      "path": "qnx-sample/queue.c",
+      "size_bytes": 2218,
+      "sha256": "0c7dd380f6798268b85042acd41979ac8d7214865e0f9c802295d60017dbc91b"
+    },
+    {
+      "path": "qnx-sample/queue.h",
+      "size_bytes": 1009,
+      "sha256": "18c43201cdc8ee6f41197af927f406be46a3d3e213164c1c546cfce5e2a955aa"
+    },
+    {
+      "path": "qnx-sample/stop.h",
+      "size_bytes": 1088,
+      "sha256": "2fed042442b8072a6293e401f7b9d88fb76c54a2bf0a3fd1b9d618f76285df27"
+    }
+  ],
+  "compiler_inventory": {
+    "schema_version": "casebook.doctor.v1",
+    "host_os": "Windows",
+    "host_architecture": "AMD64",
+    "python_version": "3.12.3",
+    "qcc_available": true,
+    "qcc_path": "D:/QNX/qnx800/host/win64/x86_64/usr/bin\\qcc.EXE",
+    "qcc_version": "Toolchain:  gcc\tVersion:  12.2.0",
+    "qcc_targets": [
+      "gcc_ntoaarch64le",
+      "gcc_ntoaarch64le_cxx",
+      "gcc_ntoaarch64le_gpp",
+      "gcc_ntox86_64",
+      "gcc_ntox86_64_cxx",
+      "gcc_ntox86_64_gpp"
+    ],
+    "qemu_x86_64_available": false,
+    "qemu_aarch64_available": false,
+    "native_build_verified": false,
+    "target_execution_verified": false,
+    "compiler_queries": [
+      {
+        "command": [
+          "D:/QNX/qnx800/host/win64/x86_64/usr/bin\\qcc.EXE",
+          "--version"
+        ],
+        "returncode": 0,
+        "output": "Toolchain:  gcc\tVersion:  12.2.0",
+        "output_truncated": false
+      },
+      {
+        "command": [
+          "D:/QNX/qnx800/host/win64/x86_64/usr/bin\\qcc.EXE",
+          "-V"
+        ],
+        "returncode": 0,
+        "output": "cc: targets available in D:/QNX/qnx800/host/win64/x86_64/etc/qcc:\n\t12.2.0,gcc_ntoaarch64le\n\t12.2.0,gcc_ntoaarch64le_cxx\n\t12.2.0,gcc_ntoaarch64le_gpp\n\t12.2.0,gcc_ntox86_64\t(default)\n\t12.2.0,gcc_ntox86_64_cxx\n\t12.2.0,gcc_ntox86_64_gpp",
+        "output_truncated": false
+      }
+    ],
+    "sdk_environment": {
+      "QNX_HOST": "D:/QNX/qnx800/host/win64/x86_64",
+      "QNX_TARGET": "D:/QNX/qnx800/target/qnx",
+      "QCC_CONF_PATH": null
+    },
+    "issues": [
+      "SDK presence is inventory only; build/run verification requires saved actual evidence."
+    ],
+    "qcc_target_query_output": "cc: targets available in D:/QNX/qnx800/host/win64/x86_64/etc/qcc:\n\t12.2.0,gcc_ntoaarch64le\n\t12.2.0,gcc_ntoaarch64le_cxx\n\t12.2.0,gcc_ntoaarch64le_gpp\n\t12.2.0,gcc_ntox86_64\t(default)\n\t12.2.0,gcc_ntox86_64_cxx\n\t12.2.0,gcc_ntox86_64_gpp"
+  },
+  "command": [
+    "D:/QNX/qnx800/host/win64/x86_64/usr/bin\\qcc.EXE",
+    "-Vgcc_ntox86_64",
+    "-std=c11",
+    "-D_QNX_SOURCE=1",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O2",
+    "-g",
+    "D:\\IPC_CASEBOOK_FINAL_DELIVERY\\.release-work\\native-qnx-8\\build01\\source\\casebook_demo.c",
+    "D:\\IPC_CASEBOOK_FINAL_DELIVERY\\.release-work\\native-qnx-8\\build01\\source\\queue.c",
+    "-o",
+    "D:\\IPC_CASEBOOK_FINAL_DELIVERY\\.release-work\\native-qnx-8\\build01\\casebook_demo"
+  ],
+  "returncode": 0,
+  "duration_seconds": 11.516,
+  "binary": {
+    "path": "casebook_demo",
+    "size_bytes": 91288,
+    "sha256": "fcb6c542e295d0a89dc1bc4d997012d828f000b02804f9c3f155aafec04ac3a1"
+  },
+  "native_build_verified": false,
+  "target_execution_verified": false,
+  "provenance_note": "Local command and byte records, not authenticated compiler or runtime attestation. Review the compiler, source snapshot and target evidence.",
+  "support_files": [
+    {
+      "path": "compiler.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "source_revision.txt",
+      "size_bytes": 37,
+      "sha256": "d73d38b572e2d2d91bd27703db3d23432c1470db05059b7ea3d9123a69686d6f"
+    },
+    {
+      "path": "run_verification.sh",
+      "size_bytes": 6165,
+      "sha256": "e91d43017be6085f3f81741ac00fa1ff5116ee036d09c2c17e9aca9eec0eb0f3"
+    }
+  ]
+}

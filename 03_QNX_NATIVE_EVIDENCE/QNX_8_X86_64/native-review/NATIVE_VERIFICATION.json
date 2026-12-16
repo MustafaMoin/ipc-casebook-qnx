@@ -1,0 +1,1274 @@
+{
+  "schema_version": "casebook.native-verification.v1",
+  "recorded_at_utc": "2026-12-16T18:25:54.904231+00:00",
+  "scope": "Host verification of supplied command, build and application records only",
+  "engine_version": "casebook.engine.v2",
+  "state": "pass",
+  "checks": [
+    {
+      "name": "suite_completed",
+      "state": "pass",
+      "detail": "A supported, fully collected suite is required."
+    },
+    {
+      "name": "declared_qnx_target",
+      "state": "pass",
+      "detail": "Recorded uname must declare QNX 8.x; this is consistency evidence, not OS authentication."
+    },
+    {
+      "name": "target_uname.txt",
+      "state": "pass",
+      "detail": "Preserve the actual target command output."
+    },
+    {
+      "name": "started_utc.txt",
+      "state": "pass",
+      "detail": "Preserve the actual target command output."
+    },
+    {
+      "name": "finished_utc.txt",
+      "state": "pass",
+      "detail": "Preserve the actual target command output."
+    },
+    {
+      "name": "collection_exit",
+      "state": "pass",
+      "detail": "The target collector must have finished every expected process outcome without its watchdog."
+    },
+    {
+      "name": "source_matches_this_release",
+      "state": "pass",
+      "detail": "Recorded native source hashes must match this checkout; verify older captures with their matching release."
+    },
+    {
+      "name": "recorded_compiler_success",
+      "state": "pass",
+      "detail": "Require the actual qcc command, selected installed target, compiler diagnostics and successful exit record."
+    },
+    {
+      "name": "executed_binary_matches_build",
+      "state": "pass",
+      "detail": "The target runner executes this preserved copy; its bytes must match the build descriptor."
+    },
+    {
+      "name": "binary_architecture",
+      "state": "pass",
+      "detail": "Require a 64-bit little-endian ELF for the selected architecture; an ELF header does not establish its OS."
+    },
+    {
+      "name": "build_support_inventory",
+      "state": "pass",
+      "detail": "Keep the compiler log and exact deployed runner with the build record."
+    },
+    {
+      "name": "build_support:compiler.log",
+      "state": "pass",
+      "detail": "Support bytes must agree with the build descriptor."
+    },
+    {
+      "name": "build_support:source_revision.txt",
+      "state": "pass",
+      "detail": "Support bytes must agree with the build descriptor."
+    },
+    {
+      "name": "build_support:run_verification.sh",
+      "state": "pass",
+      "detail": "Support bytes must agree with the build descriptor."
+    },
+    {
+      "name": "runner_matches_this_release",
+      "state": "pass",
+      "detail": "Use the target runner from this verifier's release."
+    },
+    {
+      "name": "runner_expectation:baseline",
+      "state": "pass",
+      "detail": "The negative-case expectation must not be edited to match an unrelated failure."
+    },
+    {
+      "name": "runner_expectation:async",
+      "state": "pass",
+      "detail": "The negative-case expectation must not be edited to match an unrelated failure."
+    },
+    {
+      "name": "runner_expectation:queue-full",
+      "state": "pass",
+      "detail": "The negative-case expectation must not be edited to match an unrelated failure."
+    },
+    {
+      "name": "runner_expectation:timeout",
+      "state": "pass",
+      "detail": "The negative-case expectation must not be edited to match an unrelated failure."
+    },
+    {
+      "name": "runner_expectation:drain-expiry",
+      "state": "pass",
+      "detail": "The negative-case expectation must not be edited to match an unrelated failure."
+    },
+    {
+      "name": "runner_expectation:interrupt",
+      "state": "pass",
+      "detail": "The negative-case expectation must not be edited to match an unrelated failure."
+    },
+    {
+      "name": "baseline_problem_observed",
+      "state": "pass",
+      "detail": "The deliberately delayed baseline must actually show over-budget calls and nested IPC before a fix is claimed."
+    },
+    {
+      "name": "before_after_verdict",
+      "state": "pass",
+      "detail": "Actual same-workload comparison is pass; candidate timing and functional checks must pass."
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "baseline",
+      "state": "pass",
+      "checks": [
+        {
+          "name": "fixture_metadata",
+          "state": "pass",
+          "detail": "The actual capture must match the scenario, source, target and session; no fixture is relabeled."
+        },
+        {
+          "name": "native_contract",
+          "state": "pass",
+          "detail": "Keep the emitted workload, response contract, instrumentation and 10 ms policy intact."
+        },
+        {
+          "name": "native_producers",
+          "state": "pass",
+          "detail": "Require the expected role threads and bounded event inventory from this producer."
+        },
+        {
+          "name": "recorded_command",
+          "state": "pass",
+          "detail": "The recorded argument vector must use this scenario's exact options and identities."
+        },
+        {
+          "name": "no_watchdog",
+          "state": "pass",
+          "detail": "A watchdog termination is not an expected native negative result."
+        },
+        {
+          "name": "process_exit",
+          "state": "pass",
+          "detail": "Recorded exit 0; expected 0. A negative exit alone is insufficient."
+        },
+        {
+          "name": "complete_capture",
+          "state": "pass",
+          "detail": "Core evidence quality is pass; loss, missing summaries or malformed events do not pass a negative case."
+        },
+        {
+          "name": "explicit_run_status",
+          "state": "pass",
+          "detail": "The capture's explicit run status must agree with the expected outcome."
+        },
+        {
+          "name": "admitted_work_accounted",
+          "state": "pass",
+          "detail": "Expected identities and all admission/terminal events must reconcile, including accepted work during cancellation."
+        },
+        {
+          "name": "sink_payloads_preserved",
+          "state": "pass",
+          "detail": "All observed sink values/delivery counts must be correct and every acknowledged completion must have a sink record; failed acknowledgements may still have a sink side effect."
+        },
+        {
+          "name": "functional_equivalence",
+          "state": "pass",
+          "detail": "Every response, telemetry identity, sink payload and runtime check must succeed."
+        }
+      ],
+      "analysis_id": "analysis-f62df2fa3b2d52ba96777cb0",
+      "summary": {
+        "state": "fail",
+        "total_requests": 64,
+        "complete_requests": 64,
+        "successful_requests": 64,
+        "incomplete_requests": 0,
+        "error_requests": 0,
+        "runtime_errors": 0,
+        "budget_misses": 64,
+        "median_ns": "22383694.5",
+        "p95_ns": null,
+        "max_ns": "66329517",
+        "budget_ns": "10000000",
+        "latency_sample_count": 64,
+        "warmup_requests": 0,
+        "metric_definition": "application_msgsend_elapsed_ns",
+        "sample_policy": "Complete successful root requests, excluding the declared warmup_count; errors and incomplete attempts remain in totals.",
+        "p95_method": "nearest_rank",
+        "p95_min_samples": 100
+      }
+    },
+    {
+      "name": "async",
+      "state": "pass",
+      "checks": [
+        {
+          "name": "fixture_metadata",
+          "state": "pass",
+          "detail": "The actual capture must match the scenario, source, target and session; no fixture is relabeled."
+        },
+        {
+          "name": "native_contract",
+          "state": "pass",
+          "detail": "Keep the emitted workload, response contract, instrumentation and 10 ms policy intact."
+        },
+        {
+          "name": "native_producers",
+          "state": "pass",
+          "detail": "Require the expected role threads and bounded event inventory from this producer."
+        },
+        {
+          "name": "recorded_command",
+          "state": "pass",
+          "detail": "The recorded argument vector must use this scenario's exact options and identities."
+        },
+        {
+          "name": "no_watchdog",
+          "state": "pass",
+          "detail": "A watchdog termination is not an expected native negative result."
+        },
+        {
+          "name": "process_exit",
+          "state": "pass",
+          "detail": "Recorded exit 0; expected 0. A negative exit alone is insufficient."
+        },
+        {
+          "name": "complete_capture",
+          "state": "pass",
+          "detail": "Core evidence quality is pass; loss, missing summaries or malformed events do not pass a negative case."
+        },
+        {
+          "name": "explicit_run_status",
+          "state": "pass",
+          "detail": "The capture's explicit run status must agree with the expected outcome."
+        },
+        {
+          "name": "admitted_work_accounted",
+          "state": "pass",
+          "detail": "Expected identities and all admission/terminal events must reconcile, including accepted work during cancellation."
+        },
+        {
+          "name": "sink_payloads_preserved",
+          "state": "pass",
+          "detail": "All observed sink values/delivery counts must be correct and every acknowledged completion must have a sink record; failed acknowledgements may still have a sink side effect."
+        },
+        {
+          "name": "functional_equivalence",
+          "state": "pass",
+          "detail": "Every response, telemetry identity, sink payload and runtime check must succeed."
+        }
+      ],
+      "analysis_id": "analysis-3a230bfd05d9e84fd50e0f7b",
+      "summary": {
+        "state": "pass",
+        "total_requests": 64,
+        "complete_requests": 64,
+        "successful_requests": 64,
+        "incomplete_requests": 0,
+        "error_requests": 0,
+        "runtime_errors": 0,
+        "budget_misses": 0,
+        "median_ns": "11999",
+        "p95_ns": null,
+        "max_ns": "179179",
+        "budget_ns": "10000000",
+        "latency_sample_count": 64,
+        "warmup_requests": 0,
+        "metric_definition": "application_msgsend_elapsed_ns",
+        "sample_policy": "Complete successful root requests, excluding the declared warmup_count; errors and incomplete attempts remain in totals.",
+        "p95_method": "nearest_rank",
+        "p95_min_samples": 100
+      }
+    },
+    {
+      "name": "queue-full",
+      "state": "pass",
+      "checks": [
+        {
+          "name": "fixture_metadata",
+          "state": "pass",
+          "detail": "The actual capture must match the scenario, source, target and session; no fixture is relabeled."
+        },
+        {
+          "name": "native_contract",
+          "state": "pass",
+          "detail": "Keep the emitted workload, response contract, instrumentation and 10 ms policy intact."
+        },
+        {
+          "name": "native_producers",
+          "state": "pass",
+          "detail": "Require the expected role threads and bounded event inventory from this producer."
+        },
+        {
+          "name": "recorded_command",
+          "state": "pass",
+          "detail": "The recorded argument vector must use this scenario's exact options and identities."
+        },
+        {
+          "name": "no_watchdog",
+          "state": "pass",
+          "detail": "A watchdog termination is not an expected native negative result."
+        },
+        {
+          "name": "process_exit",
+          "state": "pass",
+          "detail": "Recorded exit 1; expected 1. A negative exit alone is insufficient."
+        },
+        {
+          "name": "complete_capture",
+          "state": "pass",
+          "detail": "Core evidence quality is pass; loss, missing summaries or malformed events do not pass a negative case."
+        },
+        {
+          "name": "explicit_run_status",
+          "state": "pass",
+          "detail": "The capture's explicit run status must agree with the expected outcome."
+        },
+        {
+          "name": "admitted_work_accounted",
+          "state": "pass",
+          "detail": "Expected identities and all admission/terminal events must reconcile, including accepted work during cancellation."
+        },
+        {
+          "name": "sink_payloads_preserved",
+          "state": "pass",
+          "detail": "All observed sink values/delivery counts must be correct and every acknowledged completion must have a sink record; failed acknowledgements may still have a sink side effect."
+        },
+        {
+          "name": "failure_visible_to_engine",
+          "state": "pass",
+          "detail": "The analyzer must preserve the runtime/functional failure instead of treating it as successful timing."
+        },
+        {
+          "name": "no_unexpected_signal",
+          "state": "pass",
+          "detail": "Queue, timeout and drain cases must not be explained by an unrelated signal."
+        },
+        {
+          "name": "explicit_queue_rejection",
+          "state": "pass",
+          "detail": "At least one request must be explicitly rejected, while admitted work completes and drains."
+        }
+      ],
+      "analysis_id": "analysis-22e53c9f7565b35e84432362",
+      "summary": {
+        "state": "fail",
+        "total_requests": 64,
+        "complete_requests": 64,
+        "successful_requests": 2,
+        "incomplete_requests": 0,
+        "error_requests": 62,
+        "runtime_errors": 126,
+        "budget_misses": 0,
+        "median_ns": "32114.5",
+        "p95_ns": null,
+        "max_ns": "50849",
+        "budget_ns": "10000000",
+        "latency_sample_count": 2,
+        "warmup_requests": 0,
+        "metric_definition": "application_msgsend_elapsed_ns",
+        "sample_policy": "Complete successful root requests, excluding the declared warmup_count; errors and incomplete attempts remain in totals.",
+        "p95_method": "nearest_rank",
+        "p95_min_samples": 100
+      }
+    },
+    {
+      "name": "timeout",
+      "state": "pass",
+      "checks": [
+        {
+          "name": "fixture_metadata",
+          "state": "pass",
+          "detail": "The actual capture must match the scenario, source, target and session; no fixture is relabeled."
+        },
+        {
+          "name": "native_contract",
+          "state": "pass",
+          "detail": "Keep the emitted workload, response contract, instrumentation and 10 ms policy intact."
+        },
+        {
+          "name": "native_producers",
+          "state": "pass",
+          "detail": "Require the expected role threads and bounded event inventory from this producer."
+        },
+        {
+          "name": "recorded_command",
+          "state": "pass",
+          "detail": "The recorded argument vector must use this scenario's exact options and identities."
+        },
+        {
+          "name": "no_watchdog",
+          "state": "pass",
+          "detail": "A watchdog termination is not an expected native negative result."
+        },
+        {
+          "name": "process_exit",
+          "state": "pass",
+          "detail": "Recorded exit 1; expected 1. A negative exit alone is insufficient."
+        },
+        {
+          "name": "complete_capture",
+          "state": "pass",
+          "detail": "Core evidence quality is pass; loss, missing summaries or malformed events do not pass a negative case."
+        },
+        {
+          "name": "explicit_run_status",
+          "state": "pass",
+          "detail": "The capture's explicit run status must agree with the expected outcome."
+        },
+        {
+          "name": "admitted_work_accounted",
+          "state": "pass",
+          "detail": "Expected identities and all admission/terminal events must reconcile, including accepted work during cancellation."
+        },
+        {
+          "name": "sink_payloads_preserved",
+          "state": "pass",
+          "detail": "All observed sink values/delivery counts must be correct and every acknowledged completion must have a sink record; failed acknowledgements may still have a sink side effect."
+        },
+        {
+          "name": "failure_visible_to_engine",
+          "state": "pass",
+          "detail": "The analyzer must preserve the runtime/functional failure instead of treating it as successful timing."
+        },
+        {
+          "name": "no_unexpected_signal",
+          "state": "pass",
+          "detail": "Queue, timeout and drain cases must not be explained by an unrelated signal."
+        },
+        {
+          "name": "actual_timeout_recorded",
+          "state": "pass",
+          "detail": "Require an actual telemetry send timeout and failed work, not merely a nonzero exit."
+        }
+      ],
+      "analysis_id": "analysis-3bc2f29344e4e5b7c66a800b",
+      "summary": {
+        "state": "fail",
+        "total_requests": 8,
+        "complete_requests": 8,
+        "successful_requests": 8,
+        "incomplete_requests": 0,
+        "error_requests": 0,
+        "runtime_errors": 20,
+        "budget_misses": 0,
+        "median_ns": "9461",
+        "p95_ns": null,
+        "max_ns": "42843",
+        "budget_ns": "10000000",
+        "latency_sample_count": 8,
+        "warmup_requests": 0,
+        "metric_definition": "application_msgsend_elapsed_ns",
+        "sample_policy": "Complete successful root requests, excluding the declared warmup_count; errors and incomplete attempts remain in totals.",
+        "p95_method": "nearest_rank",
+        "p95_min_samples": 100
+      }
+    },
+    {
+      "name": "drain-expiry",
+      "state": "pass",
+      "checks": [
+        {
+          "name": "fixture_metadata",
+          "state": "pass",
+          "detail": "The actual capture must match the scenario, source, target and session; no fixture is relabeled."
+        },
+        {
+          "name": "native_contract",
+          "state": "pass",
+          "detail": "Keep the emitted workload, response contract, instrumentation and 10 ms policy intact."
+        },
+        {
+          "name": "native_producers",
+          "state": "pass",
+          "detail": "Require the expected role threads and bounded event inventory from this producer."
+        },
+        {
+          "name": "recorded_command",
+          "state": "pass",
+          "detail": "The recorded argument vector must use this scenario's exact options and identities."
+        },
+        {
+          "name": "no_watchdog",
+          "state": "pass",
+          "detail": "A watchdog termination is not an expected native negative result."
+        },
+        {
+          "name": "process_exit",
+          "state": "pass",
+          "detail": "Recorded exit 1; expected 1. A negative exit alone is insufficient."
+        },
+        {
+          "name": "complete_capture",
+          "state": "pass",
+          "detail": "Core evidence quality is pass; loss, missing summaries or malformed events do not pass a negative case."
+        },
+        {
+          "name": "explicit_run_status",
+          "state": "pass",
+          "detail": "The capture's explicit run status must agree with the expected outcome."
+        },
+        {
+          "name": "admitted_work_accounted",
+          "state": "pass",
+          "detail": "Expected identities and all admission/terminal events must reconcile, including accepted work during cancellation."
+        },
+        {
+          "name": "sink_payloads_preserved",
+          "state": "pass",
+          "detail": "All observed sink values/delivery counts must be correct and every acknowledged completion must have a sink record; failed acknowledgements may still have a sink side effect."
+        },
+        {
+          "name": "failure_visible_to_engine",
+          "state": "pass",
+          "detail": "The analyzer must preserve the runtime/functional failure instead of treating it as successful timing."
+        },
+        {
+          "name": "no_unexpected_signal",
+          "state": "pass",
+          "detail": "Queue, timeout and drain cases must not be explained by an unrelated signal."
+        },
+        {
+          "name": "actual_drain_expiry_recorded",
+          "state": "pass",
+          "detail": "Require deadline expiry, incomplete drain and explicit timed-out work identities."
+        }
+      ],
+      "analysis_id": "analysis-1af95d5531a2cf379d8a91ac",
+      "summary": {
+        "state": "fail",
+        "total_requests": 32,
+        "complete_requests": 32,
+        "successful_requests": 32,
+        "incomplete_requests": 0,
+        "error_requests": 0,
+        "runtime_errors": 33,
+        "budget_misses": 0,
+        "median_ns": "9524",
+        "p95_ns": null,
+        "max_ns": "1061645",
+        "budget_ns": "10000000",
+        "latency_sample_count": 32,
+        "warmup_requests": 0,
+        "metric_definition": "application_msgsend_elapsed_ns",
+        "sample_policy": "Complete successful root requests, excluding the declared warmup_count; errors and incomplete attempts remain in totals.",
+        "p95_method": "nearest_rank",
+        "p95_min_samples": 100
+      }
+    },
+    {
+      "name": "interrupt",
+      "state": "pass",
+      "checks": [
+        {
+          "name": "fixture_metadata",
+          "state": "pass",
+          "detail": "The actual capture must match the scenario, source, target and session; no fixture is relabeled."
+        },
+        {
+          "name": "native_contract",
+          "state": "pass",
+          "detail": "Keep the emitted workload, response contract, instrumentation and 10 ms policy intact."
+        },
+        {
+          "name": "native_producers",
+          "state": "pass",
+          "detail": "Require the expected role threads and bounded event inventory from this producer."
+        },
+        {
+          "name": "recorded_command",
+          "state": "pass",
+          "detail": "The recorded argument vector must use this scenario's exact options and identities."
+        },
+        {
+          "name": "no_watchdog",
+          "state": "pass",
+          "detail": "A watchdog termination is not an expected native negative result."
+        },
+        {
+          "name": "process_exit",
+          "state": "pass",
+          "detail": "Recorded exit 1; expected 1. A negative exit alone is insufficient."
+        },
+        {
+          "name": "complete_capture",
+          "state": "pass",
+          "detail": "Core evidence quality is pass; loss, missing summaries or malformed events do not pass a negative case."
+        },
+        {
+          "name": "explicit_run_status",
+          "state": "pass",
+          "detail": "The capture's explicit run status must agree with the expected outcome."
+        },
+        {
+          "name": "admitted_work_accounted",
+          "state": "pass",
+          "detail": "Expected identities and all admission/terminal events must reconcile, including accepted work during cancellation."
+        },
+        {
+          "name": "sink_payloads_preserved",
+          "state": "pass",
+          "detail": "All observed sink values/delivery counts must be correct and every acknowledged completion must have a sink record; failed acknowledgements may still have a sink side effect."
+        },
+        {
+          "name": "failure_visible_to_engine",
+          "state": "pass",
+          "detail": "The analyzer must preserve the runtime/functional failure instead of treating it as successful timing."
+        },
+        {
+          "name": "actual_signal_recorded",
+          "state": "pass",
+          "detail": "The runner and application must both record SIGTERM with interrupted or cancelled work."
+        }
+      ],
+      "analysis_id": "analysis-d4fbe8573846f2266631f8ad",
+      "summary": {
+        "state": "fail",
+        "total_requests": 64,
+        "complete_requests": 64,
+        "successful_requests": 64,
+        "incomplete_requests": 0,
+        "error_requests": 0,
+        "runtime_errors": 60,
+        "budget_misses": 0,
+        "median_ns": "22749.5",
+        "p95_ns": null,
+        "max_ns": "1257828",
+        "budget_ns": "10000000",
+        "latency_sample_count": 64,
+        "warmup_requests": 0,
+        "metric_definition": "application_msgsend_elapsed_ns",
+        "sample_policy": "Complete successful root requests, excluding the declared warmup_count; errors and incomplete attempts remain in totals.",
+        "p95_method": "nearest_rank",
+        "p95_min_samples": 100
+      }
+    }
+  ],
+  "native_build_verified": false,
+  "target_execution_verified": false,
+  "authenticity": "Not authenticated. Files, hashes, compiler names and uname records can be supplied or edited by an operator.",
+  "limitations": [
+    "A passing record check applies only to these captured scenarios.",
+    "This is application-call timing, not a kernel scheduler trace or a hard real-time guarantee.",
+    "Native execution remains a separate operator-reviewed claim; no verification flag is promoted by this script."
+  ],
+  "comparison": {
+    "comparison_id": "comparison-3c0837f4894c388d93825368",
+    "state": "pass",
+    "metrics": {
+      "median_ns": {
+        "baseline": "22383694.5",
+        "candidate": "11999",
+        "delta_ns": "-22371695.5",
+        "change_percent": "-99.946394"
+      },
+      "p95_ns": {
+        "baseline": null,
+        "candidate": null,
+        "delta_ns": null,
+        "change_percent": null
+      },
+      "max_ns": {
+        "baseline": "66329517",
+        "candidate": "179179",
+        "delta_ns": "-66150338",
+        "change_percent": "-99.729865"
+      },
+      "budget_misses": {
+        "baseline": 64,
+        "candidate": 0,
+        "delta": -64
+      },
+      "error_requests": {
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0
+      },
+      "incomplete_requests": {
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0
+      },
+      "latency_sample_count": {
+        "baseline": 64,
+        "candidate": 64,
+        "delta": 0
+      }
+    },
+    "functional": {
+      "state": "pass",
+      "responses": {
+        "state": "pass",
+        "baseline_state": "pass",
+        "candidate_state": "pass",
+        "equivalent": true,
+        "changed_ids": []
+      },
+      "telemetry": {
+        "state": "pass",
+        "baseline_state": "pass",
+        "candidate_state": "pass",
+        "changed_expected_ids": [],
+        "baseline_completed": 64,
+        "candidate_completed": 64,
+        "candidate_outstanding_ids": [],
+        "candidate_duplicate_ids": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "completed_ids": [],
+          "failed_ids": [],
+          "rejected_ids": []
+        },
+        "candidate_failed_ids": [],
+        "candidate_rejected_ids": [],
+        "payload_comparison_state": "pass",
+        "changed_payload_ids": []
+      }
+    }
+  },
+  "input_files": [
+    {
+      "path": "async/client.events.jsonl",
+      "size_bytes": 108730,
+      "sha256": "9203a12d60eaddbc20f2b7bdf1798fdd34887197308d30e356877c527b2b5f0a"
+    },
+    {
+      "path": "async/controller.events.jsonl",
+      "size_bytes": 219511,
+      "sha256": "7a399d89e4d6088c006617df3d836b6cea5f8729d5458d9f56cb7aa09dd34843"
+    },
+    {
+      "path": "async/responses.json",
+      "size_bytes": 9880,
+      "sha256": "4de842d23f479c6c0174819866964432a378fde6f4131e415b093d1f387f40ac"
+    },
+    {
+      "path": "async/run_meta.json",
+      "size_bytes": 1342,
+      "sha256": "b1a840e6130463e61e62e3f657618c1f5063202b78ba953e3eaabe83d8c899b3"
+    },
+    {
+      "path": "async/telemetry.events.jsonl",
+      "size_bytes": 166165,
+      "sha256": "c18ac94058bdc8d8b28e1ee11facf999341b2186636c909221dbb36ebc9ab6be"
+    },
+    {
+      "path": "async/telemetry.json",
+      "size_bytes": 8042,
+      "sha256": "dd632c99f9ef8b757745b820dc42b698e887e7c316d512c6251f263e558ed76f"
+    },
+    {
+      "path": "async/worker.events.jsonl",
+      "size_bytes": 216716,
+      "sha256": "1713a05f6d32b77cf7c62bc109d150663d773a4f4b4597b11ad08b7ab38de67b"
+    },
+    {
+      "path": "baseline/client.events.jsonl",
+      "size_bytes": 109909,
+      "sha256": "2a02ef6133cc3317336bd217efb5ad3685e1c0ae427ca3bc5a2570f04d841539"
+    },
+    {
+      "path": "baseline/controller.events.jsonl",
+      "size_bytes": 445157,
+      "sha256": "4f2b3ce099dcbdede7eb9ff98731df03614d80aca72bb3e349110ca5743ccb2f"
+    },
+    {
+      "path": "baseline/responses.json",
+      "size_bytes": 9880,
+      "sha256": "4de842d23f479c6c0174819866964432a378fde6f4131e415b093d1f387f40ac"
+    },
+    {
+      "path": "baseline/run_meta.json",
+      "size_bytes": 1320,
+      "sha256": "fed592e3e66f430a11b8b3c9f1a11710e3fef9bd80b4da5dbf7536489f4cd347"
+    },
+    {
+      "path": "baseline/telemetry.events.jsonl",
+      "size_bytes": 169246,
+      "sha256": "94ab2d70772f61f4d5d2359be9e975db467230ff4aa62ade8bd1a917fdabe40d"
+    },
+    {
+      "path": "baseline/telemetry.json",
+      "size_bytes": 8032,
+      "sha256": "e49ada5d49c7472c6d946be9777fc40e1f2d30532c60e470d7fe854cd1c1689b"
+    },
+    {
+      "path": "build.json",
+      "size_bytes": 4382,
+      "sha256": "45c4265b45a1c5db2a348219e5fde8ea37aa3538af453f25eae71bab9059045e"
+    },
+    {
+      "path": "collection_exit_code.txt",
+      "size_bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "compiler.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "drain-expiry/client.events.jsonl",
+      "size_bytes": 57073,
+      "sha256": "5a9a6db983e8229577947d4f9d699a17302e20627442b4ea81aa1ad16efb4890"
+    },
+    {
+      "path": "drain-expiry/controller.events.jsonl",
+      "size_bytes": 113040,
+      "sha256": "0873195fb88e7c98f7ba4468031b207a71d94c4e791afbdddb828bc645540e34"
+    },
+    {
+      "path": "drain-expiry/responses.json",
+      "size_bytes": 4922,
+      "sha256": "6796478ab20c2437e22061385477aefceca089a87f4e0a8984f64a0aed8a9c6b"
+    },
+    {
+      "path": "drain-expiry/run_meta.json",
+      "size_bytes": 1347,
+      "sha256": "30d71d6a55f5f54466d6ccef34ea8e572aa15ba2b5e30f155ab87afbfb5beaed"
+    },
+    {
+      "path": "drain-expiry/telemetry.events.jsonl",
+      "size_bytes": 3565,
+      "sha256": "8e2bb5c44caa06c207a8490d84c06add7e4052f030ab8304e6d9274a5d2c5780"
+    },
+    {
+      "path": "drain-expiry/telemetry.json",
+      "size_bytes": 1579,
+      "sha256": "aac5d1281a1f6325dd856fbf40238fbd4d99ce1ccc33169e7a65c2475b5810af"
+    },
+    {
+      "path": "drain-expiry/worker.events.jsonl",
+      "size_bytes": 58125,
+      "sha256": "5fd1268771ff4fb7e627a54749e753ea2bfb5b0c7f6ecd6de1675898b941140a"
+    },
+    {
+      "path": "executed_casebook_demo",
+      "size_bytes": 91288,
+      "sha256": "fcb6c542e295d0a89dc1bc4d997012d828f000b02804f9c3f155aafec04ac3a1"
+    },
+    {
+      "path": "finished_utc.txt",
+      "size_bytes": 29,
+      "sha256": "40e390ea5c1b4127faf55df8cb066a14f2485f47dcbefacbba04476bfc6aa57d"
+    },
+    {
+      "path": "interrupt/client.events.jsonl",
+      "size_bytes": 110564,
+      "sha256": "bb9e4a0dd08665a69e1a9870565455e2e28f834e202244ebd85596d579d6b01b"
+    },
+    {
+      "path": "interrupt/controller.events.jsonl",
+      "size_bytes": 223109,
+      "sha256": "528a2307077dcc178bed195ce19eca9d06070a2f3e69f68c95d2c21b287d0a3a"
+    },
+    {
+      "path": "interrupt/responses.json",
+      "size_bytes": 9880,
+      "sha256": "4de842d23f479c6c0174819866964432a378fde6f4131e415b093d1f387f40ac"
+    },
+    {
+      "path": "interrupt/run_meta.json",
+      "size_bytes": 1352,
+      "sha256": "2d64f04837e8907d6e0afc8fa9263925beefcd745ba94195ca0859c313e57c54"
+    },
+    {
+      "path": "interrupt/telemetry.events.jsonl",
+      "size_bytes": 24470,
+      "sha256": "1c62e560d6be53b66367e5eff9c46dda0b245dd32b0b3bd133fd939843a15944"
+    },
+    {
+      "path": "interrupt/telemetry.json",
+      "size_bytes": 3396,
+      "sha256": "ebec9c26c74b3e7f5b4ea92e1bfc3c8fdd8d2683f25425eb3c74956b106cfe83"
+    },
+    {
+      "path": "interrupt/worker.events.jsonl",
+      "size_bytes": 126044,
+      "sha256": "1ad1ee3ba42eab384f6cefa388140262ebf17567299d6feec1ea15154914f20d"
+    },
+    {
+      "path": "logs/async/argv.txt",
+      "size_bytes": 328,
+      "sha256": "2c828d2e556d0c242dfb9f477dab499c38d59c2d2796631ee417368e1cd2ee1a"
+    },
+    {
+      "path": "logs/async/finished_utc.txt",
+      "size_bytes": 29,
+      "sha256": "bd9a6a066948a1c8ec878b37561d126b44c855ff628ee9a90d79c701e136a9e9"
+    },
+    {
+      "path": "logs/async/started_utc.txt",
+      "size_bytes": 29,
+      "sha256": "3030eec98f77a4e1a4fcec9bffd29cf9fdabfb79bed28bd048c27fe33059caab"
+    },
+    {
+      "path": "logs/async/stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/async/stdout.log",
+      "size_bytes": 125,
+      "sha256": "86ca7ecb9e149e20c742dc2e45689cae48163353625b9dc8561c3a6a2fb7dfe7"
+    },
+    {
+      "path": "logs/baseline/argv.txt",
+      "size_bytes": 337,
+      "sha256": "b50d306de79106c99a9903f638992734d9461d9e0f192e7ab8b994d17b5a19d2"
+    },
+    {
+      "path": "logs/baseline/finished_utc.txt",
+      "size_bytes": 29,
+      "sha256": "3030eec98f77a4e1a4fcec9bffd29cf9fdabfb79bed28bd048c27fe33059caab"
+    },
+    {
+      "path": "logs/baseline/started_utc.txt",
+      "size_bytes": 29,
+      "sha256": "bf27de0fa319ab953d893639286d6fbf92decf856c24c7214a62748c404e283c"
+    },
+    {
+      "path": "logs/baseline/stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/baseline/stdout.log",
+      "size_bytes": 128,
+      "sha256": "ce5db53459ad40b6f0fb5e13fc773447e39f8ac9319682512b9f9719c8aa2a12"
+    },
+    {
+      "path": "logs/drain-expiry/argv.txt",
+      "size_bytes": 339,
+      "sha256": "f655e2891199a21266cc5c2698fc3fa17e6e593fe30c6f06070fde0eefab23c3"
+    },
+    {
+      "path": "logs/drain-expiry/finished_utc.txt",
+      "size_bytes": 29,
+      "sha256": "3702e3b4f0111bea3747a98495daf87237aa3510d4fc2d29673d83c529be8d22"
+    },
+    {
+      "path": "logs/drain-expiry/started_utc.txt",
+      "size_bytes": 29,
+      "sha256": "42790798e1ef148978e282117c9f7cfdab460cb2152fb71da76d2cfcee4ff3f5"
+    },
+    {
+      "path": "logs/drain-expiry/stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/drain-expiry/stdout.log",
+      "size_bytes": 154,
+      "sha256": "e3205cdfe9e743872031d76d9e4e7dc24849df74d7f08e9d40efbd8f5669aed7"
+    },
+    {
+      "path": "logs/interrupt/argv.txt",
+      "size_bytes": 337,
+      "sha256": "6f4a0d9707a20f8de27c0c05aee3564d7fb47e9001b021e455c5d89bf153afc5"
+    },
+    {
+      "path": "logs/interrupt/finished_utc.txt",
+      "size_bytes": 29,
+      "sha256": "40e390ea5c1b4127faf55df8cb066a14f2485f47dcbefacbba04476bfc6aa57d"
+    },
+    {
+      "path": "logs/interrupt/injected_signal.txt",
+      "size_bytes": 8,
+      "sha256": "ef75e4fe74dbe63a63031dfe801cbdb8d2d849df2276d9c2e1fe058f68ff81fc"
+    },
+    {
+      "path": "logs/interrupt/started_utc.txt",
+      "size_bytes": 29,
+      "sha256": "3702e3b4f0111bea3747a98495daf87237aa3510d4fc2d29673d83c529be8d22"
+    },
+    {
+      "path": "logs/interrupt/stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/interrupt/stdout.log",
+      "size_bytes": 151,
+      "sha256": "a95b45f3e675f07d8850f582fe1cb5a05cdeed8c8a6cb56800e6afe17f107ae1"
+    },
+    {
+      "path": "logs/queue-full/argv.txt",
+      "size_bytes": 338,
+      "sha256": "9472f0cd88c66811c61ee31044810e9e1725eb456640770e4a16a72344c58aac"
+    },
+    {
+      "path": "logs/queue-full/finished_utc.txt",
+      "size_bytes": 29,
+      "sha256": "2c686998f58fc406f9230f06fb25c0e09ef9f9cd2389f2b76f8661848d3d9d07"
+    },
+    {
+      "path": "logs/queue-full/started_utc.txt",
+      "size_bytes": 29,
+      "sha256": "bd9a6a066948a1c8ec878b37561d126b44c855ff628ee9a90d79c701e136a9e9"
+    },
+    {
+      "path": "logs/queue-full/stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/queue-full/stdout.log",
+      "size_bytes": 152,
+      "sha256": "ad476c9666d6d23c945cdc5db1ddba67f7dc24a6d0d91b9cbb3518e2c8ee847f"
+    },
+    {
+      "path": "logs/timeout/argv.txt",
+      "size_bytes": 328,
+      "sha256": "b3a99f7206aa37f6877ff8972c2a4d5c2615e578db49fad81e74e79334ae25c2"
+    },
+    {
+      "path": "logs/timeout/finished_utc.txt",
+      "size_bytes": 29,
+      "sha256": "42790798e1ef148978e282117c9f7cfdab460cb2152fb71da76d2cfcee4ff3f5"
+    },
+    {
+      "path": "logs/timeout/started_utc.txt",
+      "size_bytes": 29,
+      "sha256": "2c686998f58fc406f9230f06fb25c0e09ef9f9cd2389f2b76f8661848d3d9d07"
+    },
+    {
+      "path": "logs/timeout/stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/timeout/stdout.log",
+      "size_bytes": 149,
+      "sha256": "d3baf222a129805622ccb21ce7812573b264736aa5ef6e926814d9d7ad83a020"
+    },
+    {
+      "path": "queue-full/client.events.jsonl",
+      "size_bytes": 111081,
+      "sha256": "b3416da6f25dccb09dba51ba9fc1842e3d15ab17b7f92af259db646fa0e203cd"
+    },
+    {
+      "path": "queue-full/controller.events.jsonl",
+      "size_bytes": 224004,
+      "sha256": "f547af4d71f59af4cf81988250bf3e61e76644eea34d60553cc8d60327fa8adb"
+    },
+    {
+      "path": "queue-full/responses.json",
+      "size_bytes": 10252,
+      "sha256": "a4d622d53dcd680de26b1c7e7fc7a488c8d47e923c92f165ddc3fc33a0f3c24d"
+    },
+    {
+      "path": "queue-full/run_meta.json",
+      "size_bytes": 1348,
+      "sha256": "38ad689d9470da600db824a337364ceaa8ce1954b974f22adbc3c0049efb714e"
+    },
+    {
+      "path": "queue-full/telemetry.events.jsonl",
+      "size_bytes": 6163,
+      "sha256": "b17aa0b54b4e165d1b0f0662db526157c7be83d836b525bd641b559ccc608abd"
+    },
+    {
+      "path": "queue-full/telemetry.json",
+      "size_bytes": 2102,
+      "sha256": "6dc2d8a1a805e927e558055dbebeee24624f447ef55d9f9047752f10108458f6"
+    },
+    {
+      "path": "queue-full/worker.events.jsonl",
+      "size_bytes": 7760,
+      "sha256": "cde1ff7be1cb7a8e21f8b5b480550b807b13dd0ca922385ce76fbfaa43940b60"
+    },
+    {
+      "path": "results.tsv",
+      "size_bytes": 119,
+      "sha256": "1afd01a1f6cfcdd5738dbf3397cfa3dd328f63f364cb8ab81f4ac79ec1ddaba0"
+    },
+    {
+      "path": "run_verification.sh",
+      "size_bytes": 6165,
+      "sha256": "e91d43017be6085f3f81741ac00fa1ff5116ee036d09c2c17e9aca9eec0eb0f3"
+    },
+    {
+      "path": "session_id.txt",
+      "size_bytes": 18,
+      "sha256": "25fa70ab4db7d34cb153ec3cfbbaed1ad0641deb7e0946072a255368b472bcb8"
+    },
+    {
+      "path": "source_revision.txt",
+      "size_bytes": 37,
+      "sha256": "d73d38b572e2d2d91bd27703db3d23432c1470db05059b7ea3d9123a69686d6f"
+    },
+    {
+      "path": "started_utc.txt",
+      "size_bytes": 29,
+      "sha256": "bf27de0fa319ab953d893639286d6fbf92decf856c24c7214a62748c404e283c"
+    },
+    {
+      "path": "suite_complete.txt",
+      "size_bytes": 9,
+      "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+    },
+    {
+      "path": "suite_version.txt",
+      "size_bytes": 25,
+      "sha256": "f71c6776b45274ce290ec35d8bf0c8e0f954f9855d9fb0978647e95524c72f8b"
+    },
+    {
+      "path": "target_architecture.txt",
+      "size_bytes": 6,
+      "sha256": "2d5f9c1d986bea66fcd525620d1935407495a1ba1035c1a068609ea8cdecd784"
+    },
+    {
+      "path": "target_os.txt",
+      "size_bytes": 4,
+      "sha256": "33dffb677194fae6cd2a0cd4e0613c4a1aecc29bf81dc20661b0e4e8254aa46c"
+    },
+    {
+      "path": "target_release.txt",
+      "size_bytes": 6,
+      "sha256": "462c9aaa608fb2014cd9649af1c5c009485c60b9c8b15b89401fdc10cf6161c6"
+    },
+    {
+      "path": "target_uname.txt",
+      "size_bytes": 60,
+      "sha256": "1d841847186f0f5bda48bb1e9c8f8578c6ef9fb424c82d2516ea4493b3aa8f5b"
+    },
+    {
+      "path": "timeout/client.events.jsonl",
+      "size_bytes": 15844,
+      "sha256": "c802a19b068d80fa64f72637cb9d385990e146475fd1438fdc1c0214dec36d3a"
+    },
+    {
+      "path": "timeout/controller.events.jsonl",
+      "size_bytes": 28416,
+      "sha256": "f01a0e1f58a8e6430c88c57fe07545fc9c8d2e0b40b00262daf0b76d9c405561"
+    },
+    {
+      "path": "timeout/responses.json",
+      "size_bytes": 1226,
+      "sha256": "d42af03211c981ffbf736d318ffeeac241e6321ccfd42661a59bf8c11a05255c"
+    },
+    {
+      "path": "timeout/run_meta.json",
+      "size_bytes": 1338,
+      "sha256": "746bfee7f88d5eef74217a23defd21a8c8408f9d720e96358da2f3271936e0e0"
+    },
+    {
+      "path": "timeout/telemetry.events.jsonl",
+      "size_bytes": 3505,
+      "sha256": "80d0c4db0ffc7276c00eb1520cb431e5394a6026cf6546f520c0145b6a978206"
+    },
+    {
+      "path": "timeout/telemetry.json",
+      "size_bytes": 643,
+      "sha256": "108fba39ef054942da18e7763f2a908901a51b8f250c8d491a80bcfb800f7fc2"
+    },
+    {
+      "path": "timeout/worker.events.jsonl",
+      "size_bytes": 28108,
+      "sha256": "102d8f72aba02b9a25e05f00d0532c688af1643734f8c462c5c744b3f5343633"
+    }
+  ],
+  "output_files": [
+    {
+      "path": "baseline.capture.json",
+      "sha256": "e1e6708793a3725da0c3dd3c19291e95639001ac8afa637cb50adf604f14a1a1",
+      "size_bytes": 1000748
+    },
+    {
+      "path": "async.capture.json",
+      "sha256": "877752a59acd37cb900c2075f25b10a80b7bdefcab47f292ca7ae2fc02305593",
+      "size_bytes": 988172
+    },
+    {
+      "path": "queue-full.capture.json",
+      "sha256": "6605aa0d701f8f4b5b63c7f6e735c6faf4062b5be58a16ddb293ff314033193a",
+      "size_bytes": 490418
+    },
+    {
+      "path": "timeout.capture.json",
+      "sha256": "49fdb51341ee96ce4b933d81fd4e5cde962a8f8d359b7b26eb3e9ae551d6ab1e",
+      "size_bytes": 108494
+    },
+    {
+      "path": "drain-expiry.capture.json",
+      "sha256": "3c6bd61ddfc249f7aca68005882f56789e559d2d02181957bc227c19f2803fb8",
+      "size_bytes": 323871
+    },
+    {
+      "path": "interrupt.capture.json",
+      "sha256": "8254b8cc71c21899fca557562a1cecfafdc9cf82322001c4ee31982b2075d406",
+      "size_bytes": 673555
+    },
+    {
+      "path": "baseline.analysis.json",
+      "sha256": "18d7ad4eb1d2038a19e12ccb9b2c2be8e8efb82163a86432df4369fb5900540e",
+      "size_bytes": 1804615
+    },
+    {
+      "path": "baseline.report.html",
+      "sha256": "fedb209b9ac92bee85ae1f1beb6a2ded02ad7f099c053f032b22aec392b18a87",
+      "size_bytes": 249707
+    },
+    {
+      "path": "async.analysis.json",
+      "sha256": "8de7e1bfc47278aae20e619a6abf788270e6b1850b0799164292209417e51e9a",
+      "size_bytes": 1516456
+    },
+    {
+      "path": "async.report.html",
+      "sha256": "37ac6654bfb89934761af26406c33b676e3af57983945c2365c92cc6d002219f",
+      "size_bytes": 71633
+    },
+    {
+      "path": "queue-full.analysis.json",
+      "sha256": "dffcfc7630f37a7ffb11d6102cf2d40c093e2355e2294b85f6d3fb30b23e41df",
+      "size_bytes": 857802
+    },
+    {
+      "path": "queue-full.report.html",
+      "sha256": "ed04cf3d9b10e33a82d53b92e0a6cd5b53370512b7f99521ff7a50d90acad456",
+      "size_bytes": 83486
+    },
+    {
+      "path": "timeout.analysis.json",
+      "sha256": "ab93b7d5b287824a2ee5a1d152a854f9e21821b1a1f738bb428c1d8a9585ed1f",
+      "size_bytes": 179166
+    },
+    {
+      "path": "timeout.report.html",
+      "sha256": "f6bb4a0344bc227ab70ceb04fae572f00f582c2a99a02fd5c2563d6a97544ed4",
+      "size_bytes": 22536
+    },
+    {
+      "path": "drain-expiry.analysis.json",
+      "sha256": "936ae00b170729dc729aef58b749ed0e596e6b8709c488c7003de98bdb3faa7a",
+      "size_bytes": 522767
+    },
+    {
+      "path": "drain-expiry.report.html",
+      "sha256": "a6780c4bfb4a89e5097297dd74fbf5a4383f49d3ccf1cf8b14fee6342fb208b0",
+      "size_bytes": 39855
+    },
+    {
+      "path": "interrupt.analysis.json",
+      "sha256": "74f38536020676a47a76f79a6b0c5104bd7aacbd1a8e7ceabffb012a5ee61b64",
+      "size_bytes": 1078500
+    },
+    {
+      "path": "interrupt.report.html",
+      "sha256": "7c2edeb0ea248dece04b3348ce34a79e37cdb69588653e08914a63993aa34356",
+      "size_bytes": 65723
+    },
+    {
+      "path": "comparison.json",
+      "sha256": "26ecc99b773652f3810904f375c388aceee34a403a7d7af1a82cf9b5f357c78f",
+      "size_bytes": 11001
+    }
+  ]
+}

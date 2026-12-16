@@ -91,7 +91,7 @@ def record_build(output: Path, target: str, root: Path = ROOT) -> dict:
             raise ValueError("Native source changed during snapshotting; start again in a fresh output directory.")
     # These are this project's source/scripts only, never SDK or system images.
     shutil.copyfile(root / "qnx-sample/run_verification.sh", output / "run_verification.sh")
-    (output / "source_revision.txt").write_text(revision + "\n", encoding="utf-8")
+    (output / "source_revision.txt").write_text(revision + "\n", encoding="utf-8", newline="\n")
     record = {
         "schema_version": "casebook.native-build.v1",
         "recorded_at_utc": datetime.now(timezone.utc).isoformat(),

@@ -1,0 +1,3 @@
+Collection finished: /data/casebook-native-01/capture-suite
+Copy this entire directory to the host and run scripts/verify_qnx_capture.py.
+Expected exit codes alone do not establish valid outcomes or authentic QNX execution.

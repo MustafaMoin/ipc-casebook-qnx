@@ -1,8 +1,8 @@
 {
   "schema_version": "casebook.validation.v1",
   "product_version": "0.2.0",
-  "recorded_at_utc": "2026-12-15T17:38:04.675624+00:00",
-  "recorded_at_pakistan": "2026-12-15T22:38:04.675624+05:00",
+  "recorded_at_utc": "2026-12-16T19:12:16.360949+00:00",
+  "recorded_at_pakistan": "2026-12-17T00:12:16.360949+05:00",
   "environment": {
     "python": "3.12.3",
     "system": "Windows",
@@ -10,7 +10,7 @@
     "runtime_dependencies": "Python standard library only",
     "cc_available": false
   },
-  "source_sha256": "9690207a523d0e1ed73c5e7637eaf4dfdfab1a7f2d560952ebdd94fee190d803",
+  "source_sha256": "0b25bbe9de0e2cd81d78c60e41e2b6bd1bdcc332fddba2b5fb5b6515f5bad920",
   "source_files": [
     {
       "path": "ipc_casebook/__init__.py",
@@ -42,7 +42,7 @@
     },
     {
       "path": "ipc_casebook/static/app.js",
-      "sha256": "bdc0acbb7681df2630c45357946c512cbf9220b6412512e8ae39e92b6107fb09"
+      "sha256": "ac5efcb960436060025fc5a74d8155ad3d5319a7d2d1a3e9a8a7c60a8a7cab08"
     },
     {
       "path": "ipc_casebook/static/index.html",
@@ -114,7 +114,7 @@
     },
     {
       "path": "scripts/qnx_doctor.py",
-      "sha256": "859a62aa1d143ce4aefeff40870972dd1b7ae923ef267a928ada9d223f39e876"
+      "sha256": "e7f75889c83fec7e6149d167ba31fe47fccd429149008edd7b058ef10d0a9307"
     },
     {
       "path": "scripts/validate_release.py",
@@ -154,7 +154,7 @@
     },
     {
       "path": "tests/test_native_verification.py",
-      "sha256": "5812fdefecda62d4a5e09c6bcbe04d89f5110a4580192cd03c685dbb3657e870"
+      "sha256": "ae8d3200c9bd9e4dcc805c4f47ac16d1ed6031d09df9c33e1634aaf9aeb8c89a"
     },
     {
       "path": "tests/test_security_extra.py",
@@ -170,17 +170,17 @@
     },
     {
       "path": "tests/test_ui_static.py",
-      "sha256": "099a994a06d183f3e6c3d7673cc5dc772a6c32c3246fd9aeffc2aced536c64f6"
+      "sha256": "e8adc81b5cf6c134b248fb7cb7bfab2cd3930d6caaa1269073f212457bfcaa0c"
     }
   ],
   "automated_host_tests": {
     "status": "PASS",
-    "run": 187,
+    "run": 188,
     "passed": 184,
     "failed": 0,
     "errors": 0,
-    "skipped": 3,
-    "seconds": 121.766,
+    "skipped": 4,
+    "seconds": 98.578,
     "cases": [
       {
         "id": "tests.test_api.APITests.test_01_session_security_and_loopback_health",
@@ -711,7 +711,8 @@
       },
       {
         "id": "tests.test_native_verification.RecordedBuildTests.test_target_runner_refuses_host_execution",
-        "status": "PASS"
+        "status": "SKIP",
+        "reason": "This guard test requires a non-QNX POSIX host."
       },
       {
         "id": "tests.test_security_extra.EvidenceIntegrityExtraTests.test_bad_capture_manifest_is_a_controlled_input_error",
@@ -922,6 +923,10 @@
         "status": "PASS"
       },
       {
+        "id": "tests.test_ui_static.UIDOMLogicTests.test_runs_with_the_same_label_show_their_unique_ids",
+        "status": "PASS"
+      },
+      {
         "id": "tests.test_ui_static.UIDOMLogicTests.test_saved_comparison_matches_its_exact_selectors_policy_and_revision",
         "status": "PASS"
       },
@@ -948,7 +953,7 @@
       ],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.437,
+      "seconds": 0.265,
       "output": ""
     },
     {
@@ -958,7 +963,7 @@
       ],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.625,
+      "seconds": 0.266,
       "output": "{\n  \"schema_version\": \"casebook.ui-static.v1\",\n  \"html_ids\": 93,\n  \"checks\": {\n    \"unique_html_ids\": \"PASS\",\n    \"aria_and_label_targets_exist\": \"PASS\",\n    \"no_inline_event_handlers\": \"PASS\",\n    \"no_unsafe_html_assignment_or_eval\": \"PASS\",\n    \"no_remote_script_or_stylesheet_urls\": \"PASS\",\n    \"literal_js_element_ids_exist\": \"PASS\"\n  },\n  \"javascript_syntax\": {\n    \"status\": \"PASS\",\n    \"diagnostic\": \"\"\n  },\n  \"automated_css_parse\": {\n    \"status\": \"NOT_RUN\",\n    \"reason\": \"No CSS parser is available in the recorded development environment; CSS source was manually reviewed.\"\n  },\n  \"rendered_browser\": \"NOT_RUN\",\n  \"keyboard_and_screen_reader\": \"NOT_RUN\",\n  \"status\": \"PASS\"\n}\n"
     },
     {
@@ -969,40 +974,7 @@
       ],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.234,
-      "output": ""
-    },
-    {
-      "command": [
-        "sh",
-        "-n",
-        "start.sh"
-      ],
-      "status": "PASS",
-      "returncode": 0,
-      "seconds": 0.157,
-      "output": ""
-    },
-    {
-      "command": [
-        "sh",
-        "-n",
-        "qnx-sample/run_pair.sh"
-      ],
-      "status": "PASS",
-      "returncode": 0,
-      "seconds": 0.14,
-      "output": ""
-    },
-    {
-      "command": [
-        "sh",
-        "-n",
-        "qnx-sample/run_verification.sh"
-      ],
-      "status": "PASS",
-      "returncode": 0,
-      "seconds": 0.141,
+      "seconds": 0.109,
       "output": ""
     }
   ],

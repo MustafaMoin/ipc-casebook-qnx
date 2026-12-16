@@ -1,0 +1,314 @@
+{
+  "schema_version": "casebook.comparison.v1",
+  "comparison_id": "comparison-9d6265940f310875318d7389",
+  "state": "pass",
+  "comparable": true,
+  "compatibility": [
+    {
+      "field": "engine_version",
+      "baseline": "casebook.engine.v2",
+      "candidate": "casebook.engine.v2",
+      "match": true
+    },
+    {
+      "field": "workload_id",
+      "baseline": "control.v1.n64.delay20.timeout1000",
+      "candidate": "control.v1.n64.delay20.timeout1000",
+      "match": true
+    },
+    {
+      "field": "response_contract",
+      "baseline": "control.response.v1:value=2*request+1;telemetry_accepted=true",
+      "candidate": "control.response.v1:value=2*request+1;telemetry_accepted=true",
+      "match": true
+    },
+    {
+      "field": "instrumentation_version",
+      "baseline": "buffered-app-spans.v1",
+      "candidate": "buffered-app-spans.v1",
+      "match": true
+    },
+    {
+      "field": "target.os",
+      "baseline": "QNX",
+      "candidate": "QNX",
+      "match": true
+    },
+    {
+      "field": "target.version",
+      "baseline": "8.0.0",
+      "candidate": "8.0.0",
+      "match": true
+    },
+    {
+      "field": "target.architecture",
+      "baseline": "x86pc",
+      "candidate": "x86pc",
+      "match": true
+    },
+    {
+      "field": "target.profile",
+      "baseline": "one-process-private-native-channels",
+      "candidate": "one-process-private-native-channels",
+      "match": true
+    },
+    {
+      "field": "policy.operation",
+      "baseline": "control.request",
+      "candidate": "control.request",
+      "match": true
+    },
+    {
+      "field": "policy.budget_ns",
+      "baseline": "10000000",
+      "candidate": "10000000",
+      "match": true
+    },
+    {
+      "field": "policy.warmup_count",
+      "baseline": 0,
+      "candidate": 0,
+      "match": true
+    },
+    {
+      "field": "metric_definition",
+      "baseline": "application_msgsend_elapsed_ns",
+      "candidate": "application_msgsend_elapsed_ns",
+      "match": true
+    },
+    {
+      "field": "request_count",
+      "baseline": 64,
+      "candidate": 64,
+      "match": true
+    },
+    {
+      "field": "source_family",
+      "baseline": "recorded",
+      "candidate": "recorded",
+      "match": true
+    },
+    {
+      "field": "evidence_quality",
+      "baseline": "pass",
+      "candidate": "pass",
+      "match": true
+    }
+  ],
+  "baseline_run_id": "casebook-qnx8-r02-baseline",
+  "candidate_run_id": "casebook-qnx8-r02-async",
+  "baseline_analysis_id": "analysis-60f3880e96283050493a954d",
+  "candidate_analysis_id": "analysis-8df701e544598670c54575f4",
+  "source_kind": "qnx_app_capture",
+  "policy": {
+    "operation": "control.request",
+    "budget_ns": "10000000",
+    "nested_min_ns": "1000000",
+    "nested_share_threshold": 0.5,
+    "warmup_count": 0,
+    "comparison_metric": "median_ns",
+    "absolute_tolerance_ns": "1000000",
+    "relative_tolerance": 0.1
+  },
+  "policy_hash": "fdcb4a0530fa9da810332d328b73139edf9a03f2d158989d87dd2684de4b6d2a",
+  "metrics": {
+    "median_ns": {
+      "baseline": "22486221.5",
+      "candidate": "3871",
+      "delta_ns": "-22482350.5",
+      "change_percent": "-99.982785"
+    },
+    "p95_ns": {
+      "baseline": null,
+      "candidate": null,
+      "delta_ns": null,
+      "change_percent": null
+    },
+    "max_ns": {
+      "baseline": "70337907",
+      "candidate": "62059",
+      "delta_ns": "-70275848",
+      "change_percent": "-99.911770"
+    },
+    "budget_misses": {
+      "baseline": 64,
+      "candidate": 0,
+      "delta": -64
+    },
+    "error_requests": {
+      "baseline": 0,
+      "candidate": 0,
+      "delta": 0
+    },
+    "incomplete_requests": {
+      "baseline": 0,
+      "candidate": 0,
+      "delta": 0
+    },
+    "latency_sample_count": {
+      "baseline": 64,
+      "candidate": 64,
+      "delta": 0
+    }
+  },
+  "functional": {
+    "state": "pass",
+    "responses": {
+      "state": "pass",
+      "baseline_state": "pass",
+      "candidate_state": "pass",
+      "equivalent": true,
+      "changed_ids": []
+    },
+    "telemetry": {
+      "state": "pass",
+      "baseline_state": "pass",
+      "candidate_state": "pass",
+      "changed_expected_ids": [],
+      "baseline_completed": 64,
+      "candidate_completed": 64,
+      "candidate_outstanding_ids": [],
+      "candidate_duplicate_ids": {
+        "accepted_ids": [],
+        "completed_ids": [],
+        "expected_ids": [],
+        "failed_ids": [],
+        "rejected_ids": []
+      },
+      "candidate_failed_ids": [],
+      "candidate_rejected_ids": [],
+      "payload_comparison_state": "pass",
+      "changed_payload_ids": []
+    }
+  },
+  "findings": [
+    {
+      "analysis_id": "comparison-9d6265940f310875318d7389",
+      "rule_id": "R004",
+      "rule_version": 1,
+      "severity": "info",
+      "state": "pass",
+      "evidence_class": "observed",
+      "title": "Before/after verification",
+      "observation": "The candidate satisfies the declared timing checks and preserves the recorded response and telemetry identities in this experiment.",
+      "hypothesis": null,
+      "next_check": "Review compatibility, sample counts, raw events, response values and work-item accounting together.",
+      "request_id": null,
+      "span_id": null,
+      "event_ids": [
+        "casebook-qnx8-r02-async.client.1",
+        "casebook-qnx8-r02-async.client.10",
+        "casebook-qnx8-r02-async.client.11",
+        "casebook-qnx8-r02-async.client.12",
+        "casebook-qnx8-r02-async.client.13",
+        "casebook-qnx8-r02-async.client.14",
+        "casebook-qnx8-r02-async.client.15",
+        "casebook-qnx8-r02-async.client.16",
+        "casebook-qnx8-r02-async.client.2",
+        "casebook-qnx8-r02-async.client.3",
+        "casebook-qnx8-r02-async.client.4",
+        "casebook-qnx8-r02-async.client.5",
+        "casebook-qnx8-r02-async.client.6",
+        "casebook-qnx8-r02-async.client.7",
+        "casebook-qnx8-r02-async.client.8",
+        "casebook-qnx8-r02-async.client.9",
+        "casebook-qnx8-r02-async.controller.0",
+        "casebook-qnx8-r02-async.controller.10",
+        "casebook-qnx8-r02-async.controller.11",
+        "casebook-qnx8-r02-async.controller.12",
+        "casebook-qnx8-r02-async.controller.14",
+        "casebook-qnx8-r02-async.controller.15",
+        "casebook-qnx8-r02-async.controller.16",
+        "casebook-qnx8-r02-async.controller.18",
+        "casebook-qnx8-r02-async.controller.19",
+        "casebook-qnx8-r02-async.controller.2",
+        "casebook-qnx8-r02-async.controller.20",
+        "casebook-qnx8-r02-async.controller.22",
+        "casebook-qnx8-r02-async.controller.23",
+        "casebook-qnx8-r02-async.controller.24",
+        "casebook-qnx8-r02-async.controller.26",
+        "casebook-qnx8-r02-async.controller.27",
+        "casebook-qnx8-r02-async.controller.28",
+        "casebook-qnx8-r02-async.controller.3",
+        "casebook-qnx8-r02-async.controller.30",
+        "casebook-qnx8-r02-async.controller.31",
+        "casebook-qnx8-r02-async.controller.4",
+        "casebook-qnx8-r02-async.controller.6",
+        "casebook-qnx8-r02-async.controller.7",
+        "casebook-qnx8-r02-async.controller.8",
+        "casebook-qnx8-r02-baseline.client.1",
+        "casebook-qnx8-r02-baseline.client.10",
+        "casebook-qnx8-r02-baseline.client.11",
+        "casebook-qnx8-r02-baseline.client.12",
+        "casebook-qnx8-r02-baseline.client.13",
+        "casebook-qnx8-r02-baseline.client.14",
+        "casebook-qnx8-r02-baseline.client.15",
+        "casebook-qnx8-r02-baseline.client.16",
+        "casebook-qnx8-r02-baseline.client.2",
+        "casebook-qnx8-r02-baseline.client.3",
+        "casebook-qnx8-r02-baseline.client.4",
+        "casebook-qnx8-r02-baseline.client.5",
+        "casebook-qnx8-r02-baseline.client.6",
+        "casebook-qnx8-r02-baseline.client.7",
+        "casebook-qnx8-r02-baseline.client.8",
+        "casebook-qnx8-r02-baseline.client.9",
+        "casebook-qnx8-r02-baseline.controller.0",
+        "casebook-qnx8-r02-baseline.controller.14",
+        "casebook-qnx8-r02-baseline.controller.15",
+        "casebook-qnx8-r02-baseline.controller.16",
+        "casebook-qnx8-r02-baseline.controller.22",
+        "casebook-qnx8-r02-baseline.controller.23",
+        "casebook-qnx8-r02-baseline.controller.24",
+        "casebook-qnx8-r02-baseline.controller.30",
+        "casebook-qnx8-r02-baseline.controller.31",
+        "casebook-qnx8-r02-baseline.controller.32",
+        "casebook-qnx8-r02-baseline.controller.38",
+        "casebook-qnx8-r02-baseline.controller.39",
+        "casebook-qnx8-r02-baseline.controller.40",
+        "casebook-qnx8-r02-baseline.controller.46",
+        "casebook-qnx8-r02-baseline.controller.47",
+        "casebook-qnx8-r02-baseline.controller.48",
+        "casebook-qnx8-r02-baseline.controller.54",
+        "casebook-qnx8-r02-baseline.controller.55",
+        "casebook-qnx8-r02-baseline.controller.56",
+        "casebook-qnx8-r02-baseline.controller.6",
+        "casebook-qnx8-r02-baseline.controller.62",
+        "casebook-qnx8-r02-baseline.controller.63",
+        "casebook-qnx8-r02-baseline.controller.7",
+        "casebook-qnx8-r02-baseline.controller.8"
+      ],
+      "metrics": {
+        "comparison_metric": "median_ns",
+        "metric_regression": false,
+        "allowed_delta_ns": "2248622.15",
+        "baseline": "22486221.5",
+        "candidate": "3871",
+        "functional_state": "pass"
+      },
+      "limitations": [
+        "This verdict applies to the recorded workload, not all possible executions.",
+        "Separate boots are valid: only per-run durations, not absolute timestamps, are compared."
+      ],
+      "finding_id": "finding-37168745d1c06b1e721f680f"
+    }
+  ],
+  "limitations": [
+    "Intervals are observed application-call elapsed time, not pure CPU time or exact kernel SEND/REPLY wait states.",
+    "A nested interval suggests a path to investigate; it does not prove deadlock, priority inversion, or a universal root cause.",
+    "Capture origin and target verification are operator assertions; hashes establish integrity, not authenticity.",
+    "Synthetic fixtures validate host behavior and do not establish a QNX build, target execution, or measured production performance.",
+    "Finite captures and emulator runs do not establish worst-case real-time bounds."
+  ],
+  "execution": {
+    "baseline_state": "pass",
+    "candidate_state": "pass"
+  },
+  "timing": {
+    "state": "pass",
+    "comparison_metric": "median_ns",
+    "metric_regression": false,
+    "allowed_delta_ns": "2248622.15",
+    "expression": "candidate - baseline > max(absolute_tolerance_ns, baseline * relative_tolerance)"
+  },
+  "content_digest": "ab928ce713002129d2b500d67915b6a3c50f9a874c732542488ef0ca55883e6d"
+}

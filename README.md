@@ -1,10 +1,12 @@
 # IPC Casebook for QNX
 
+**Post-hackathon release.** Native evidence was recorded on **16 December 2026**, after the QNX Global Hackathon submission deadline. The submission-era source is commit [`fbf0be7`](https://github.com/MustafaMoin/ipc-casebook-qnx/commit/fbf0be7992c6970cde49e58cb8559002f27b4ef3). [Native evidence](03_QNX_NATIVE_EVIDENCE/QNX_8_X86_64/README.md) · [Complete release package](https://github.com/MustafaMoin/ipc-casebook-qnx/releases/tag/v0.2.0-posthackathon.1)
+
 **Inspect an IPC wait. Verify a change. Replay the evidence.**
 
 IPC Casebook is a working local host application for investigating versioned application instrumentation of QNX message passing. It combines an evidence-linked request timeline, deterministic analysis, guarded before/after comparisons and portable case bundles. It runs without an account, network service, frontend build step or Python runtime dependencies beyond the standard library.
 
-**Release status.** The Windows host workflow and Chrome browser checks passed. Open a labeled example to investigate, compare, export and replay a case. Native QNX compilation and target execution need an authorized SDP 8.0 installation and a QNX target. See [release evidence](docs/RELEASE_STATUS.md) and the [native verification procedure](docs/NATIVE_VERIFICATION.md).
+**Release status.** The Windows workflow, Chrome checks and the QNX 8.0.0 x86-64 native suite passed. Open a labeled example for a quick investigation or replay the genuine before/after pair from the delivery. [Release evidence](docs/RELEASE_STATUS.md) · [Native verification procedure](docs/NATIVE_VERIFICATION.md) · [Native results](03_QNX_NATIVE_EVIDENCE/QNX_8_X86_64/README.md)
 
 ## Start in under a minute
 

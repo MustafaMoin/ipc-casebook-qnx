@@ -2,9 +2,9 @@
 
 ## Verification status
 
-**Native build and execution: UNVERIFIED.** This development environment has no `qcc`, initialized QNX SDP environment or running QNX target. The source has received an independent API/concurrency review and the portable components have host tests. Actual SDK compilation and target execution remain required; host checks do not establish QNX compatibility.
+The Windows host built the native sample with QNX SDP 8.0. A QNX 8.0.0 x86-64 VirtualBox guest passed six scenarios and three before/after comparisons. The host imported, exported and replayed the actual captures. [Recorded QNX 8.0.0 results](../03_QNX_NATIVE_EVIDENCE/QNX_8_X86_64/README.md)
 
-The host application can analyze and replay its labeled synthetic examples without installing QNX. That is the immediate usable route. Do not relabel those examples as native captures.
+The host application also includes labeled synthetic examples for a quick walkthrough without an SDK.
 
 ## Windows host with an x86-64 VMware or VirtualBox target
 
@@ -12,6 +12,8 @@ The host application can analyze and replay its labeled synthetic examples witho
 2. Download the Windows installer from the [QNX Software Center](https://www.qnx.com/download/group.html?programid=29178). Use the official [installation guide](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.quickstart/topic/install_host.html) to install SDP 8.0. Choose a drive with sufficient free space for the SDK and target image. In a Windows command prompt, run the SDK's `qnxsdp-env.bat`.
 3. Use the [QNX VMware quickstart](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.quickstart/topic/create_target_system.html), or generate the VM with `mkqnximage --type=vmware --arch=x86_64 --run` from a new VM directory. QNX also supports an x86-64 VirtualBox target on Windows. Set up its virtual network and DHCP first, then use `--type=vbox`. Keep the development network private. [QNX VM platform and networking reference](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/m/mkqnximage.html)
 4. Find the VM address with `mkqnximage --getip` and confirm SSH connectivity and `uname -srm`. On the host, run `python scripts/qnx_doctor.py --require-sdk`, inspect the compiler target list, and follow the recorded verification procedure below. Transfer the binary and LF shell scripts without text conversion.
+
+If your Windows user path contains spaces, launch QNX Software Center with its `-data` option and a space-free workspace. Choose a space-free SDK destination, such as `D:\QNX\qnx800`, in the installation wizard.
 
 For QEMU, use the supported Ubuntu 22.04 or 24.04 host route. [QNX Quick Start Target Image for QEMU](https://qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.target_images/topic/qsti_qemu/about.html)
 
@@ -76,7 +78,7 @@ The Makefile invokes the installed `qcc`. On Windows, use the official SDK-initi
 qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE=1 -Wall -Wextra -O2 -g qnx-sample/casebook_demo.c qnx-sample/queue.c -o casebook_demo
 ```
 
-These are the supplied build instructions, **not commands verified with QNX in this environment**. Preserve actual compilation errors and correct them before claiming compatibility. `-pthread` is not used in the native command because QNX documents it as unnecessary. The separate host queue test needs the host compiler's thread option.
+The recorded Windows verification used the x86-64 `qcc` target through `qnx_doctor.py`. Save compiler diagnostics from any reproduction attempt. `-pthread` is not used in the native command because QNX documents it as unnecessary. The separate host queue test needs the host compiler's thread option.
 
 ## Manual positive-pair alternative
 
@@ -137,6 +139,6 @@ make -C qnx-sample host-test
 
 The first command covers packaging and the native-record workflow using explicit synthetic unit tests. The second checks only portable queue admission, concurrent FIFO, admission-before-publication, overflow, close/drain wakeup and real host signal-to-thread atomic visibility. It never compiles `casebook_demo.c` or substitutes for QNX IPC tests.
 
-## Native verification still required
+## Reproducing and extending verification
 
-Run the recorded build and target suite from [NATIVE_VERIFICATION.md](NATIVE_VERIFICATION.md), review its outcome report and reproduce the positive comparison through the host importer. Also measure instrumentation overhead and repeat target trials before generalizing performance. Virtualized sample results do not establish hardware deadlines, scheduler causation or production safety. Until the authorized SDK/target work is actually performed and reviewed, native build and execution remain unverified.
+Run the recorded build and target suite from [NATIVE_VERIFICATION.md](NATIVE_VERIFICATION.md), review its outcome report and reproduce the positive comparison through the host importer. Also measure instrumentation overhead and repeat target trials before generalizing performance. Virtualized sample results do not establish hardware deadlines, scheduler causation or production safety. [Recorded QNX 8.0.0 results](../03_QNX_NATIVE_EVIDENCE/QNX_8_X86_64/README.md).
